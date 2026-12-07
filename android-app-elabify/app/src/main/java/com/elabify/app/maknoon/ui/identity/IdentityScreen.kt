@@ -158,6 +158,7 @@ import com.elabify.app.maknoon.ui.settings.SettingsScreen
 import com.elabify.app.maknoon.ui.theme.Radii
 import com.elabify.app.maknoon.ui.theme.Spacing
 import com.elabify.musnad.data.CredentialEntity
+import com.elabify.musnad.data.upsertSuperseding
 import com.elabify.musnad.data.MaknoonStore
 import com.elabify.musnad.devices.DeviceRegistry
 import com.elabify.musnad.identity.IdentitySandwich
@@ -406,7 +407,7 @@ fun IdentityScreen(
                                     onStatus(context.getString(R.string.credential_already_in_wallet))
                                 } else {
                                     withContext(Dispatchers.IO) {
-                                        MaknoonStore.open(context).credentials().upsert(entity)
+                                        MaknoonStore.open(context).credentials().upsertSuperseding(entity)
                                     }
                                     onStatus(context.getString(R.string.credential_received))
                                 }

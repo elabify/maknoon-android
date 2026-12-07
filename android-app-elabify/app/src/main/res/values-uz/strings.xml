@@ -1,0 +1,1984 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Uzbek (uz). Awaiting translation: these are
+     English placeholders, present so key parity holds and the app
+     builds. The translation run replaces them. -->
+<resources>
+    <!-- ============================ common ============================ -->
+    <string name="common_cancel">Bekor qilish</string>
+    <string name="common_never_synced">Hech qachon sinxronlanmagan</string>
+    <string name="common_done">Tayyor</string>
+    <string name="common_save">Saqlash</string>
+    <string name="common_continue">Davom etish</string>
+    <string name="common_back">Orqaga</string>
+    <string name="common_close">Yopish</string>
+    <string name="common_ok">OK</string>
+    <string name="common_retry">Qayta urinish</string>
+    <string name="common_try_again">Qayta urinish</string>
+    <string name="common_see_all">Barchasini koʻrish</string>
+    <string name="common_remove">Olib tashlash</string>
+    <string name="common_name">Nomi</string>
+    <string name="common_label">Yorliq</string>
+    <string name="common_network">Tarmoq</string>
+    <string name="common_password">Parol</string>
+    <string name="common_settings">Sozlamalar</string>
+    <string name="common_start_over">Boshidan boshlash</string>
+    <string name="common_scan_again">Qayta skanerlash</string>
+    <string name="common_view_on_explorer">Explorerda koʻrish</string>
+
+    <!-- ===================== wallet (cross-chain) ===================== -->
+    <string name="walletc_found_accounts">Topilgan hisoblar</string>
+    <string name="walletc_wallet_label">Hamyon yorligʻi</string>
+    <string name="walletc_auto_discovery">Avtomatik topish</string>
+    <string name="walletc_account">Hisob %1$s</string>
+    <string name="walletc_transactions">Tranzaksiyalar</string>
+    <string name="walletc_rename_wallet">Hamyon nomini oʻzgartirish</string>
+    <string name="walletc_add_token">Token qoʻshish</string>
+    <string name="walletc_tokens">Tokenlar</string>
+    <string name="walletc_chain_to_scan">Skanerlanadigan zanjir</string>
+    <string name="walletc_custom">Maxsus</string>
+    <string name="walletc_send">Yuborish</string>
+    <string name="walletc_receive">Qabul qilish</string>
+    <string name="walletc_scan_address">Manzilni skanerlash</string>
+    <string name="walletc_scan_to_pay">Toʻlash uchun skanerlash</string>
+    <string name="walletc_testnet">Testnet</string>
+    <string name="walletc_token_not_found">Token topilmadi.</string>
+    <string name="walletc_amount">Miqdor</string>
+    <string name="walletc_address">Manzil</string>
+    <string name="walletc_balance">Balans</string>
+    <string name="walletc_max">Maks.</string>
+
+    <!-- settings -->
+    <string name="settings_local_key">Mahalliy kalit</string>
+    <string name="settings_identity">Shaxs</string>
+    <string name="settings_devices">Qurilmalar</string>
+    <string name="settings_networks">Tarmoqlar</string>
+    <string name="settings_apps">Ilovalar</string>
+    <string name="settings_address_book">Manzillar kitobi</string>
+    <string name="settings_currency">Valyuta</string>
+    <string name="settings_display">Ekran</string>
+    <string name="settings_about">Haqida</string>
+    <string name="settings_encrypted_backup">Shifrlangan zaxira nusxa</string>
+    <string name="settings_reset_maknoon">Maknoonni asliga qaytarish</string>
+    <string name="settings_default_apps_catalog">Standart Ilovalar katalogi</string>
+    <string name="settings_built_in">Ichki</string>
+    <string name="settings_default_catalog_footer">Maknoon Ilovalar katalogi Maknoon bilan birga keladi va olib tashlanmaydi.</string>
+    <string name="settings_additional_apps_catalogs">Qoʻshimcha Ilovalar kataloglari</string>
+    <string name="settings_no_additional_catalogs">Qoʻshimcha Ilovalar kataloglari sozlanmagan.</string>
+    <string name="settings_add_apps_catalog_action">Ilovalar katalogini qoʻshish…</string>
+    <string name="settings_beta_apps">Beta ilovalar</string>
+    <string name="settings_show_beta_apps">Beta ilovalarni koʻrsatish</string>
+    <string name="settings_add_apps_catalog_title">Ilovalar katalogini qoʻshish</string>
+    <string name="settings_catalog_name_placeholder">Katalog nomi (masalan, MyBank Apps)</string>
+    <string name="settings_catalog_url_placeholder">https://example.com/apps.json</string>
+    <string name="settings_add_catalog_footer">Ichki katalog yoniga qoʻshish uchun Ilovalar katalogining URL manzilini kiriting.</string>
+    <string name="settings_name_required_error">Nomi talab qilinadi.</string>
+    <string name="settings_url_scheme_error">URL http:// yoki https:// bilan boshlanishi kerak.</string>
+    <string name="settings_add">Qoʻshish</string>
+    <string name="settings_network_bitcoin_subtitle">Electrum, mempool.space, blok explorer, fiat</string>
+    <string name="settings_network_lightning">Bitcoin Lightning</string>
+    <string name="settings_network_lightning_subtitle">LNDHub bilan mos kastodial hisoblar (qoʻlda sozlash)</string>
+    <string name="settings_network_ethereum_subtitle">RPC, Etherscan turkumidagi API, explorer (mainnet hamda EVM-ga mos L2 lar)</string>
+    <string name="settings_network_solana_subtitle">RPC nuqtasi, Solana Explorer</string>
+    <string name="settings_network_tron_subtitle">TronGrid nuqtasi, TronScan explorer, TRC-20 katalogi</string>
+    <string name="settings_show_recovery_phrase">Tiklash iborasini koʻrsatish</string>
+    <string name="settings_show_recovery_phrase_subtitle">24 soʻzli tiklash iborasini koʻrsatish uchun tasdiqlang</string>
+    <string name="settings_could_not_read_recovery">Tiklash materialini oʻqish boʻlmadi.</string>
+    <string name="settings_unlock_second_factor_title">Ikkinchi omil bilan qulfni ochish</string>
+    <string name="settings_unlock_second_factor_message">Hamyoningiz ikkinchi omil bilan himoyalangan. 24 soʻzli tiklash iborangizni koʻrish uchun roʻyxatga olingan xavfsizlik kaliti bilan tasdiqlang.</string>
+    <string name="settings_settings_error">Sozlamalar xatosi</string>
+    <string name="settings_holder_did">Egasining DID-si</string>
+    <string name="settings_copied">Nusxalandi</string>
+    <string name="settings_copy">Nusxalash</string>
+    <string name="settings_recovery">Tiklash</string>
+    <string name="settings_show_seed_phrase">Tiklash iborasini koʻrsatish</string>
+    <string name="settings_verify_seed_phrase">Tiklash iborasini tekshirish</string>
+    <string name="settings_verify_encrypted_backup">Shifrlangan zaxira nusxani tekshirish</string>
+    <string name="settings_lockdown_enabled_note">Qatʼiy himoya yoqilgan. Tiklash iborasini bu telefonda endi koʻrish mumkin emas.</string>
+    <string name="settings_recovery_footer">24 soʻzli tiklash iborangizni qoʻshimcha yoki oflayn foydalanish uchun koʻrsatadi yoki tekshiradi. Shifrlangan zaxira nusxani tekshirish funksiyasi saqlangan zaxira nusxa fayli parolingiz bilan ochilishini bu telefonda hech narsani oʻzgartirmasdan sinab koʻradi.</string>
+    <string name="settings_lockdown">Qatʼiy himoya</string>
+    <string name="settings_lockdown_wallet">Hamyonni qatʼiy himoyalash…</string>
+    <string name="settings_lockdown_footer">Bu telefonda tiklash iborangizni koʻrish imkonini qaytarib boʻlmaydigan tarzda olib tashlaydi. Iborani yozib olib, xavfsiz joyda saqlaganingizdan keyin foydali. Qatʼiy himoyadan keyin tiklashning yagona yoʻli oflayn qogʻozdagi nusxa yoki shifrlangan zaxira nusxa.</string>
+    <string name="settings_seed_phrase">Tiklash iborasi</string>
+    <string name="settings_offline_only">Faqat oflayn</string>
+    <string name="settings_offline_only_body">Bu soʻzlarni qogʻozga yoki bosma metallga yozing. Oflayn saqlang. Ularni hech qachon kompyuterga kiritmang, hech qachon suratga olmang yoki ekran rasmini olmang.</string>
+    <string name="settings_hide_before_sharing">Ekranni ulashishdan oldin yashiring.</string>
+    <string name="settings_tap_grid_to_reveal">Koʻrsatish uchun panjaraga bosing.</string>
+    <string name="settings_also_have_password">Sizda parol ham bor</string>
+    <string name="settings_also_have_password_body">Boshlangʻich sozlash vaqtida parol oʻrnatgansiz. U bu yerda KOʻRSATILMAYDI. Uning parol menejeringizda (1Password, Bitwarden, iCloud Keychain) saqlanganiga va bu 24 soʻzli iboradan alohida turishiga ishonch hosil qiling. Ibora va parolning IKKALASI ham boʻlmasa, hamyonni tiklab boʻlmaydi.</string>
+    <string name="settings_verify_seed_phrase_subtitle">Kiritgan iborani tekshirish uchun tasdiqlang</string>
+    <string name="settings_could_not_load_phrase">Tiklash iborasini yuklash boʻlmadi.</string>
+    <string name="settings_phrase_verified">Ibora tekshirildi</string>
+    <string name="settings_phrase_verified_body">Siz kiritgan ibora shu telefondagi tiklash iborasiga mos keladi.</string>
+    <string name="settings_type_all_24_words">Barcha 24 soʻzni kiriting</string>
+    <string name="settings_separate_words_with_spaces">Soʻzlarni boʻsh joy bilan ajrating. Ular tiklash iborasiga aynan mos kelishi kerak.</string>
+    <string name="settings_phrase_mismatch">Kiritilgan ibora mos kelmadi. Qayta urinib koʻring.</string>
+    <string name="settings_wrong_password_or_tampered">notoʻgʻri parol yoki buzilgan maʼlumot</string>
+    <string name="settings_verify_backup_intro">Zaxira nusxa faylini tanlab, uning parolini kiriting. Bu fayl ochilishini tasdiqlash uchun uni xotirada shifrdan chiqaradi va bu telefonda hech narsani oʻzgartirmaydi.</string>
+    <string name="settings_choose_backup_file">Zaxira nusxa faylini tanlash…</string>
+    <string name="settings_verify_backup_action">Zaxira nusxani tekshirish</string>
+    <string name="settings_backup_verified">Zaxira nusxa tekshirildi</string>
+    <string name="settings_backup_verified_body">Fayl bu parol bilan ochildi. Shifrlangan zaxira nusxangiz yaroqli.</string>
+    <string name="settings_backup_did_not_open">Zaxira nusxa ochilmadi</string>
+    <string name="settings_lockdown_verify_phrase_subtitle">Iborani tekshirish uchun tasdiqlang</string>
+    <string name="settings_could_not_verify_phrase">Iborani tekshirib boʻlmadi.</string>
+    <string name="settings_could_not_verify_password">Parolni tekshirib boʻlmadi.</string>
+    <string name="settings_password_mismatch">Parol mos kelmadi. Qayta urinib koʻring.</string>
+    <string name="settings_cannot_be_undone">Buni qaytarib boʻlmaydi</string>
+    <string name="settings_lockdown_explain_body">Qatʼiy himoyani yoqish bu telefonda tiklash iborangizni koʻrish imkonini olib tashlaydi. Shundan keyin shaxsingizni tiklashning yagona yoʻllari:</string>
+    <string name="settings_lockdown_recovery_options">• 24 soʻzning oflayn qogʻoz yoki metall zaxira nusxasi\n• Shifrlangan zaxira nusxangiz, agar sozlagan boʻlsangiz</string>
+    <string name="settings_lockdown_prove_backups">Qatʼiy himoyani faqat zaxira nusxalaringiz xavfsiz va qoʻlingizda ekaniga toʻliq ishonch hosil qilganingizdan keyin ishlating. Buni isbotlash uchun keyingi qadamda barcha 24 soʻz va parolingizni qaytadan yozishingiz soʻraladi.</string>
+    <string name="settings_type_your_password">Parolingizni kiriting</string>
+    <string name="settings_must_match_onboarding_password">Dastlabki sozlash vaqtida belgilagan parolingizga mos kelishi kerak.</string>
+    <string name="settings_final_confirmation">Yakuniy tasdiqlash</string>
+    <string name="settings_lockdown_confirm_body">Qatʼiy himoyani hozir yoqish bu telefondan Tiklash iborasini koʻrsatish imkonini butunlay olib tashlaydi. Guvohnomalarni taqdim etishda va hamyondan odatdagidek foydalanishda davom etasiz, faqat bu telefonda tiklash iborasini boshqa koʻra olmaysiz.</string>
+    <string name="settings_enable_lockdown">Qatʼiy himoyani yoqish</string>
+    <string name="settings_unknown_error">nomaʼlum xato</string>
+    <string name="settings_saved_backup">%1$s saqlandi</string>
+    <string name="settings_save_failed">Saqlab boʻlmadi: %1$s</string>
+    <string name="settings_save_backup_intro">Parolingiz bilan shifrlangan zaxira nusxa saqlang, shunda shu telefonda yoki boshqasida tiklashingiz mumkin.</string>
+    <string name="settings_save_encrypted_backup_action">Shifrlangan zaxira nusxani saqlash…</string>
+    <string name="settings_no_password_no_backup">Dastlabki sozlashda parol belgilamagansiz, shuning uchun zaxira nusxani shifrlay olmaymiz. 24 oflayn soʻz yagona tiklash yoʻlingiz boʻlib qoladi.</string>
+    <string name="settings_backup_saved">Zaxira nusxa saqlandi</string>
+    <string name="settings_backup_includes">Bu zaxira nusxada:</string>
+    <string name="settings_bullet_item">• %1$s</string>
+    <string name="settings_compare_on_restore">Buni tiklashda koʻrsatiladigan tasdiq bilan solishtiring.</string>
+    <string name="settings_reset_maknoon_question">Maknoon asliga qaytarilsinmi?</string>
+    <string name="settings_reset_confirm_body">Bu telefondagi hamma narsani oʻchiradi. Tiklashning yagona yoʻli shifrlangan zaxira nusxa faylingiz va parolingizdan foydalanishdir. Maknoon qayta ishga tushadi va xush kelibsiz ekraniga qaytadi.</string>
+    <string name="settings_wipe_everything">Hammasini oʻchirish</string>
+    <string name="settings_maknoon_reset_done">Maknoon dastlabki holatga qaytarildi</string>
+    <string name="settings_reset_done_body">Hammasi oʻchirildi. Keyingi yuklanishda dastlabki sozlash ekraniga tushasiz va shu yerdan yangi shaxs sozlashingiz mumkin.</string>
+    <string name="settings_reset_footer">Bu telefondagi hamma narsani oʻchiradi: shaxsingiz, har bir zanjirdagi barcha hamyonlar, barcha yorliqlar, juftlangan barcha uskuna qurilmalari, manzillar kitobi, ID hujjatlar, Lightning hisoblari, oʻrnatilgan ilovalar va barcha sozlamalar. Ilovani oʻchirib qayta oʻrnatishga teng. Tiklashning yagona yoʻli shifrlangan zaxira nusxa faylingiz va parolingizdan foydalanishdir.</string>
+    <string name="settings_on_phone_authorization">Bu telefonda qanday tasdiqlaysiz</string>
+    <string name="settings_secure_enclave_signing">Telefonda imzolash</string>
+    <string name="settings_secure_enclave_signing_body">Siz tanlagan biometrika, telefon kodi yoki ixtiyoriy uskunali ikkinchi omil bilan ruxsat beriladi.</string>
+    <string name="settings_always_on_cannot_disable">Doim yoniq. Oʻchirib boʻlmaydi.</string>
+    <string name="settings_advanced">Qoʻshimcha</string>
+    <string name="settings_advanced_show">Koʻrsatish</string>
+    <string name="settings_advanced_hide">Yashirish</string>
+    <string name="settings_show_testnet_anchors">Testnet mahkamlashlarini koʻrsatish</string>
+    <!-- Deliberately does NOT name the test chains: the list changes as chains are
+         added, and a stale list here shipped in 30 locales. -->
+    <string name="settings_show_testnet_anchors_footer">Guvohnoma kartalarida Testnet zanjirlari uchun zanjirdagi mahkamlash nishonlarini koʻrsatish. Standart holatda oʻchirilgan; guvohnomaning oʻzi doim koʻrinadi.</string>
+    <string name="settings_hardware_second_factor">Uskunali ikkinchi omil</string>
+    <string name="settings_no_identity_devices">Shaxsni qoʻllab-quvvatlaydigan qurilmalar hali roʻyxatga olinmagan.</string>
+    <string name="settings_register_device_hint">Sozlamalar &gt; Qurilmalar boʻlimidan YubiKey yoki Ledger Nano X ni roʻyxatga oling, soʻng uni ikkinchi omil sifatida yoqish uchun shu yerga qaytib keling.</string>
+    <string name="settings_hardware_second_factor_footer">Uskuna qurilmani yoqish shaxsingiz va aktiv tranzaksiyalaringizga qoʻshimcha himoya beradi. Shundan soʻng qulfni ochish uchun qurilma talab qilinadi.</string>
+    <string name="settings_enabled">Yoqilgan</string>
+    <string name="settings_known_issuers">Maʼlum beruvchilar</string>
+    <string name="settings_issuer_host_placeholder">issuer.example.com</string>
+    <string name="settings_add_issuer">Beruvchi qoʻshish</string>
+    <string name="settings_passport_trust_list">Pasport ishonch roʻyxati (CSCA)</string>
+    <string name="settings_trust_list">Ishonch roʻyxati</string>
+    <plurals name="settings_certificates_count">
+        <item quantity="one">%1$s sertifikat</item>
+        <item quantity="other">%1$s sertifikat</item>
+    </plurals>
+    <string name="settings_not_downloaded">Yuklab olinmagan</string>
+    <string name="settings_version">Versiya</string>
+    <string name="settings_updated">Yangilandi</string>
+    <string name="settings_updating">Yangilanmoqda…</string>
+    <string name="settings_update_now">Hozir yangilash</string>
+    <string name="settings_presentation_relay">Taqdimot relayi</string>
+    <string name="settings_use_network_relay">Tarmoq relayini ishlatish</string>
+    <string name="settings_relay_host_url">Relay xost URL</string>
+    <string name="settings_use_default">Standartni ishlatish</string>
+    <string name="settings_presentation_relay_footer">Yoqilganda tasdiqlangan guvohnomani internet orqali maxfiy bir martalik havola bilan ulashishingiz mumkin. Faqat oflayn QR kod orqali ulashish uchun oʻchirib qoʻying.</string>
+    <string name="settings_no_saved_contacts">Hali %1$s kontaktlari yoʻq. Sozlamalar → Manzillar kitobida qoʻshing.</string>
+    <string name="settings_your_wallets">Hamyonlaringiz</string>
+    <string name="settings_contacts">Kontaktlar</string>
+    <string name="settings_add_contact">Kontakt qoʻshish</string>
+    <string name="settings_no_contacts_yet">Hozircha kontaktlar yoʻq. Qoʻshish uchun + ni bosing.</string>
+    <string name="settings_new_contact">Yangi kontakt</string>
+    <string name="settings_edit_contact">Kontaktni tahrirlash</string>
+    <string name="settings_pick_chain_footer">Bu kontakt joylashgan zanjirni tanlang. Har xil zanjirlarda manzil formatlari har xil.</string>
+    <string name="settings_name_optional">Nomi (ixtiyoriy)</string>
+    <string name="settings_paste">Qoʻyish</string>
+    <string name="settings_resolving">Aniqlanmoqda…</string>
+    <string name="settings_save_contact">Kontaktni saqlash</string>
+    <string name="settings_save_changes">Oʻzgarishlarni saqlash</string>
+    <string name="settings_show_reference_prices">Maʼlumot narxlarini koʻrsatish</string>
+    <string name="settings_reference_prices_footer">Har bir miqdor yonida siz tanlagan valyutada taxminiy qiymatni koʻrsatadi. Maknoonning narx xizmatlariga murojaat qilishini toʻxtatish uchun oʻchiring.</string>
+    <string name="settings_display_currency">Koʻrsatiladigan valyuta</string>
+    <string name="settings_display_currency_footer">Oʻsha taxminiy qiymatlar uchun ishlatiladigan valyuta.</string>
+    <string name="settings_price_data_sources">Narx maʼlumot manbalari</string>
+    <string name="settings_coingecko_base_url">CoinGecko asosiy URL</string>
+    <string name="settings_fx_rates_url">USD kurslari URL</string>
+    <string name="settings_use_defaults">Standartlarni ishlatish</string>
+    <string name="settings_price_sources_footer">Narx maʼlumot manbalari: standart manbalar oʻrniga oʻzingizning narx va valyuta kursi manbalaringizdan foydalaning.</string>
+    <string name="settings_preview">Namuna</string>
+    <string name="settings_preview_1_btc">1 BTC</string>
+    <string name="settings_preview_0001_btc">0.001 BTC</string>
+    <string name="settings_preview_1_eth">1 ETH</string>
+    <string name="settings_theme">Mavzu</string>
+    <string name="settings_theme_automatic_footer">Telefoningizdagi yorugʻ yoki qorongʻi koʻrinish sozlamasiga moslashadi.</string>
+    <string name="settings_auto_lock">Avto-qulflash</string>
+    <string name="settings_auto_lock_footer">Harakatsizlikdan soʻng Maknoonni qulflaydi. Barmoq izi, yuz yoki telefon PIN kodi bilan qulfni ochasiz.</string>
+    <string name="settings_language">Til</string>
+    <string name="settings_language_footer">Kelgusi yangilanishlarda yana tillar qoʻshiladi.</string>
+    <string name="settings_app">Ilova</string>
+    <string name="settings_app_name_value">Maknoon</string>
+    <string name="settings_build">Yigʻma</string>
+    <string name="settings_commit">Commit</string>
+    <string name="settings_commit_footer">Ikki tomon bir xil versiyada ishlayotganini tasdiqlash uchun tekshiruvchi serverdagi `/healthz` bilan `Commit` qiymatini solishtiring.</string>
+    <string name="settings_elabify">Elabify</string>
+    <string name="settings_source_code_link">Manba kodi va muammolar kuzatuvchisi</string>
+    <string name="settings_license_link">Litsenziya (Apache 2.0 / MIT)</string>
+    <string name="settings_privacy_policy_link">Maxfiylik siyosati</string>
+    <string name="settings_elabify_footer">Maknoon va ElabifyCore ikki litsenziya ostida tarqatiladi: Apache 2.0 yoki MIT, tanlov sizda. Analitika ham, telemetriya ham yoʻq: tiklash iborangiz, parolingiz va maxfiy kalitlaringiz bu telefonning kalit omboridan (StrongBox/TEE) hech qachon chiqmaydi, quyidagi har bir tarmoq nuqtasini esa oʻzgartirish yoki oʻzingizda joylashtirish mumkin. Funksiya soʻrovlari va xatolar haqidagi xabarlarni GitHubda yuboring.</string>
+    <string name="settings_default_services">Standart xizmatlar</string>
+    <string name="settings_default_services_footer">Maknoon shu xizmatlar bilan darhol ishlaydi. Ularning har birini Sozlamalar → Tarmoqlar boʻlimida oʻz nuqtangiz bilan almashtirishingiz mumkin.</string>
+    <string name="settings_open_source_components">Ochiq kodli komponentlar</string>
+    <string name="settings_diagnostics">Diagnostika</string>
+    <string name="settings_log_entries">Log yozuvlari</string>
+    <string name="settings_share_diagnostic_logs">Diagnostika loglarini ulashish</string>
+    <string name="settings_clear_logs">Loglarni tozalash</string>
+    <string name="settings_diagnostics_footer">Jurnallar qoʻllab-quvvatlashni osonlashtirish uchun soʻnggi xatolarni, BLE hodisalarini, RPC uzilishlarini va shaxs kalitini oʻrash amallarini qayd etadi. Siz ularni ulashmaguningizcha yoki tozalamaguningizcha ular faqat bu ilova xotirasida turadi.</string>
+    <string name="settings_share_logs_question">Diagnostika jurnallarini ulashish?</string>
+    <string name="settings_share_logs_warning">Jurnallarda tiklash iborangiz, parolingiz, maxfiy kalitlaringiz yoki oʻrash kalitlaringiz hech qachon boʻlmaydi: ular bu telefonning kalit omboridan (StrongBox/TEE) chiqmaydi.\n\nUlarda ommaviy, lekin sizni aniqlashga imkon beradigan maʼlumotlar bor: hamyon manzillari, tranzaksiya hashlari, siz foydalangan zanjirlar va xizmatlar, BLE qurilma identifikatorlari va vaqt belgilari. Jurnallarni oʻqigan har kim zanjirdagi harakatlaringizni bir-biriga bogʻlashi mumkin. Faqat ishonadigan odamlaringiz bilan ulashing.</string>
+    <string name="settings_understand_share_logs">Tushundim, jurnallarni ulash</string>
+    <string name="settings_clear_logs_question">Diagnostika loglari tozalansinmi?</string>
+    <string name="settings_clear_all_entries">Barcha yozuvlarni tozalash</string>
+
+    <!-- devices -->
+    <string name="devices_title">Qurilmalar</string>
+    <string name="devices_register_device">Qurilmani roʻyxatga olish</string>
+    <string name="devices_some_wallets_not_added">Ayrim hamyonlar qoʻshilmadi</string>
+    <string name="devices_device">Qurilma</string>
+    <string name="devices_remove_confirm_title">%1$s olib tashlansinmi?</string>
+    <string name="devices_remove_confirm_message">Bu qurilmani unutadi. Bu qurilmadan istalgan tarmoqda yaratilgan hamyonlar hamyonlar roʻyxatida qoladi (ularni faqat koʻrish rejimida koʻrishingiz mumkin), lekin qurilmani qaytadan roʻyxatga olmaguningizcha oʻsha hamyonlarda imzolash ishlamaydi.</string>
+    <string name="devices_no_longer_registered">Qurilma endi roʻyxatda emas.</string>
+    <string name="devices_device_info">Qurilma maʼlumoti</string>
+    <string name="devices_registered_on">Roʻyxatga olindi %1$s</string>
+    <string name="devices_serial">Seriya</string>
+    <string name="devices_rename">Nomini oʻzgartirish</string>
+    <string name="devices_second_factor">Ikkinchi omil</string>
+    <string name="devices_active_second_factor">Faol ikkinchi omil</string>
+    <string name="devices_enrolled_on">%1$s da roʻyxatga olingan</string>
+    <string name="devices_remove_from_second_factor">Ikkinchi omilni olib tashlash</string>
+    <string name="devices_add_as_second_factor">Ikkinchi omil sifatida qoʻshish</string>
+    <string name="devices_danger_zone">Xavfli hudud</string>
+    <string name="devices_remove_device">Qurilmani olib tashlash</string>
+    <string name="devices_remove_device_footer">Qurilmani Maknoondan olib tashlaydi. Bu qurilmadan istalgan tarmoqda yaratilgan hamyonlar hamyonlar roʻyxatida qoladi (ularni faqat koʻrish rejimida koʻrishingiz mumkin), lekin qurilmani qaytadan roʻyxatga olmaguningizcha oʻsha hamyonlarda imzolash ishlamaydi.</string>
+    <string name="devices_removal_failed">Olib tashlash muvaffaqiyatsiz</string>
+    <string name="devices_authorize_removal">Olib tashlashni tasdiqlash</string>
+    <string name="devices_authorize_removal_message">%1$s qurilmasini ikkinchi omil sifatida olib tashlash uchun roʻyxatga olingan xavfsizlik kalitlaringizdan biri tasdiqlashi kerak. Qoʻlingizda mavjud boʻlgani bilan tasdiqlang: olib tashlanayotgan qurilma yoki roʻyxatga olingan boshqa istalgan kalit.</string>
+    <string name="devices_confirm_with_enrolled_key">Roʻyxatga olingan kalit bilan tasdiqlash</string>
+    <string name="devices_confirm_with_enrolled_key_message">Bu %1$s ni yana bir ikkinchi omil sifatida qoʻshish uchun allaqachon roʻyxatga olingan xavfsizlik kalitlaringizdan biri bilan tasdiqlang.</string>
+    <string name="devices_add_as_second_factor_title">%1$s ni ikkinchi omil sifatida qoʻshish</string>
+    <string name="devices_promote_body_enrolled">Bu %1$s qurilmangizni yana bir ikkinchi omil sifatida qoʻshadi. Shundan keyin roʻyxatga olingan kalitlaringizdan istalgan biri hamyoningiz qulfini ochadi. Avval allaqachon ishlatadigan kalitingiz bilan tasdiqlaysiz, soʻng bu qurilmada imzoni tasdiqlaysiz.</string>
+    <string name="devices_promote_body_first">Bu %1$s qurilmangizni ikkinchi omilga aylantiradi: hamyoningiz asosiy sirini tiklaganida (tiklash iborasi, shifrlangan zaxira nusxa) har safar uni ulab, imzoni tasdiqlaysiz. Qurilmani yoʻqotsangiz ham, 24 soʻzli iborangiz zaxira sifatida ishlaydi.</string>
+    <string name="devices_promote_approve_ledger">Ledger qulfini ochib, Ethereum ilovasini oching, soʻng imzoni tasdiqlang.</string>
+    <string name="devices_promote_approve_trezor">Trezor qulfini oching, keyin qurilmada imzoni tasdiqlang.</string>
+    <string name="devices_promote_connecting">Ulanmoqda. %1$s da imzoni tasdiqlang…</string>
+    <string name="devices_connect_and_add">Ulanish va qoʻshish</string>
+    <string name="devices_none_registered_title">Hozircha qurilmalar roʻyxatga olinmagan</string>
+    <string name="devices_none_registered_body">Ledger yoki Trezorni aniqlash uchun Qurilmani roʻyxatga olish tugmasiga teging. Uni ikkinchi omil sifatida yoki muayyan tarmoqqa qoʻshish qurilma tafsilotlari ekranidagi alohida qadam.</string>
+    <string name="devices_badge_second_factor">Ikkinchi omil</string>
+    <string name="devices_badge_identity">Shaxs</string>
+    <string name="devices_vendor_yubikey_desc">Uskuna ikkinchi omil uchun xavfsizlik kaliti.</string>
+    <string name="devices_vendor_wallet_desc">Bluetooth uskuna hamyonlari</string>
+    <string name="devices_vendor_picker_footer">Maknoon qurilma seriyasini oʻqishi uchun qoʻllab-quvvatlanadigan ulanish usuli orqali ulang. Uni tarmoq hamyoniga qoʻshish qurilma tafsilotlari ekranidagi alohida qadam.</string>
+    <string name="devices_register_kind">%1$s ni roʻyxatga olish</string>
+    <string name="devices_register_card_body">Maknoon %1$s orqali ulanadi, qurilmaning oʻzgarmas seriyasini oʻqiydi va uni yozib qoʻyadi. Qurilmani hozircha Shaxsga yoki biror tarmoqqa qoʻshish shart emas.</string>
+    <string name="devices_unlock_ledger">Maknoon qurilma seriyasini mahalliy tasdiqlashi uchun Ledger Nano X qulfini ochib, Ethereum ilovasini oching.</string>
+    <string name="devices_unlock_trezor">Maknoon Bluetooth orqali seriya raqamini oʻqiy olishi uchun Trezor qulfini oching.</string>
+    <string name="devices_unlock_generic">Maknoon seriya raqamini oʻqiy olishi uchun qurilma qulfini oching.</string>
+    <string name="devices_connect_read_serial">Ulanib, seriya raqamini oʻqish</string>
+    <string name="devices_connecting_approve">Ulanmoqda… qurilmadagi barcha tasdiqlash soʻrovlarini qabul qiling.</string>
+    <string name="devices_label_hint">Yorliq (masalan, \"Vault Ledger\")</string>
+    <string name="devices_register_button">Roʻyxatga olish</string>
+    <string name="devices_register_dedup_note">Agar bu qurilmani avval roʻyxatga olgan boʻlsangiz, Maknoon uning seriyasini tanib, dublikat yaratmasdan mavjud yozuvni qaytaradi.</string>
+    <string name="devices_pair_trezor">Trezorni juftlash</string>
+    <string name="devices_pair_trezor_message">Trezorda koʻrsatilgan 6 xonali juftlash kodini kiriting.</string>
+    <string name="devices_pair_code_placeholder">000000</string>
+    <string name="devices_pair_button">Juftlash</string>
+    <string name="devices_discover_wallets">Hamyonlarni topish</string>
+    <string name="devices_discover_device_line">%1$s (%2$s)</string>
+    <string name="devices_discover_card_body">Maknoon bu qurilmadagi 0, 1, 2, ... hisoblarni ketma-ket %1$s ta boʻsh hisob topilguncha koʻrib chiqadi, soʻng toʻxtaydi. Har bir hisobning qabul qilish manzili qurilmadan oʻqiladi va tarmoq orqali zanjirdagi harakatlar boʻyicha tekshiriladi, shuning uchun faqat tarixi bor hisoblar koʻrsatiladi. %2$s qurilmasida kerakli zanjir ilovasini ochib, har qanday soʻrovni tasdiqlang.</string>
+    <string name="devices_chain">Zanjir</string>
+    <string name="devices_wallet">Hamyon</string>
+    <string name="devices_passphrase_standard">Standartlar</string>
+    <string name="devices_passphrase_on_trezor">Trezorda</string>
+    <string name="devices_passphrase_type_on_phone">Telefonda kiritish</string>
+    <string name="devices_passphrase">Parol iborasi</string>
+    <string name="devices_hide_passphrase">Parol iborasini yashirish</string>
+    <string name="devices_show_passphrase">Parol iborasini koʻrsatish</string>
+    <string name="devices_passphrase_help_ondevice">Soʻralganda parol iborasini Trezorda kiriting. Bu oʻsha yashirin hamyonni ochadi.</string>
+    <string name="devices_passphrase_help_host">Parol iborasini shu yerga yozing; u faqat shu skanerlash uchun ishlatiladi va hech qachon saqlanmaydi. Bu oʻsha yashirin hamyonni ochadi.</string>
+    <string name="devices_passphrase_help_standard">Standart hamyon (parol iborasi yoʻq), Ledger dagidek.</string>
+    <string name="devices_start_scan">Skanerlashni boshlash</string>
+    <string name="devices_found_accounts">Topilgan hisoblar</string>
+    <string name="devices_account_row">%1$s - hisob %2$s</string>
+    <string name="devices_add_selected_wallets">Tanlangan hamyonlarni qoʻshish</string>
+
+    <!-- present -->
+    <string name="present_remove_credential_note">Bu guvohnomani bu telefondan olib tashlaydi. Elabify beruvchilari tekshiruvingizni bajarishdan tashqari shaxsingizga oid maʼlumotni saqlamaydi, kuzatmaydi va ulashmaydi.</string>
+    <string name="present_privacy_qr">Maxfiylik QR</string>
+    <string name="present_attribute_qr">Atribut QR</string>
+    <string name="present_respond">Javob berish</string>
+    <string name="present_technical_details">Texnik tafsilotlar</string>
+    <string name="present_collapse">Yigʻish</string>
+    <string name="present_expand">Yoyish</string>
+    <string name="present_folder">Papka</string>
+    <string name="present_folder_help">Papkalar ildizda joylashadi va Shaxs boʻlimidagi kartalarni guruhlaydi.</string>
+    <string name="present_remove_credential">Tasdiqlangan guvohnomani olib tashlash</string>
+    <string name="present_scan_to_verify">Tekshirish uchun skanerlang</string>
+    <string name="present_static_qr_note">Statik QR. Bu kodga ega har kim guvohnoma mavjudligini va zanjirda mahkamlanganini tasdiqlashi mumkin, lekin undan shaxsiy maʼlumotlaringizni oʻqiy olmaydi.</string>
+    <string name="present_what_this_shares">Bu nimani ulashadi</string>
+    <string name="present_issuer">Beruvchi</string>
+    <string name="present_type">Turi</string>
+    <string name="present_issued">Berilgan</string>
+    <string name="present_expires">Tugaydi</string>
+    <string name="present_anchor_chain">Mahkamlash (%1$s)</string>
+    <string name="present_pii_stays_title">Shaxsiy maʼlumotlar bu telefonda qoladi</string>
+    <string name="present_pii_stays_body">Bu guvohnomadagi shaxsiy maʼlumotlarning hech biri, masalan ismingiz yoki tugʻilgan sanangiz, QR kodga joylanmaydi. Tekshiruvchi bilan muayyan atributlarni ulashish uchun \"Atribut QR\"-ga oʻting.</string>
+    <string name="present_header">Sarlavha</string>
+    <string name="present_cryptography">Kriptografiya</string>
+    <string name="present_set_nickname">Taxallus belgilash</string>
+    <string name="present_nickname_local_only">Faqat mahalliy. Imzolangan guvohnoma tarkibiga kirmaydi.</string>
+    <string name="present_rename">Nomini oʻzgartirish</string>
+    <string name="present_rename_credential_title">Guvohnoma nomini oʻzgartirish</string>
+    <string name="present_rename_credential_body">Bu guvohnomaga esda qoladigan nom bering. Faqat mahalliy; imzolangan yukning qismi emas.</string>
+    <string name="present_clear">Tozalash</string>
+    <string name="present_move_to_folder">Papkaga koʻchirish</string>
+    <string name="present_none_all_credentials_selected">Yoʻq (Barcha guvohnomalar) *</string>
+    <string name="present_none_all_credentials">Yoʻq (Barcha guvohnomalar)</string>
+    <string name="present_folder_selected">%1$s *</string>
+    <string name="present_protected_screen_title">Himoyalangan ekran</string>
+    <string name="present_protected_screen_body">Ulashish vaqtida ekran rasmi olish bloklanadi va har qanday maʼlumot yuborilishidan oldin telefon qulfi bilan tasdiqlanadi. Imzolash kalitlaringiz hech qachon bu telefondan chiqmaydi.</string>
+    <string name="present_responding_to_verifier">Tekshiruvchiga javob berilmoqda</string>
+    <string name="present_verifier">Tekshiruvchi</string>
+    <string name="present_verifier_lower">tekshiruvchi</string>
+    <string name="present_wants">Soʻraydi: %1$s</string>
+    <string name="present_attributes">Atributlar</string>
+    <string name="present_deselect_all">Tanlovni bekor qilish</string>
+    <string name="present_select_all">Barchasini tanlash</string>
+    <string name="present_required">talab qilinadi</string>
+    <string name="present_attributes_help">Barcha atributlar standart holatda tanlangan. QR kodni yaratishdan oldin istalgan maydonni olib tashlash uchun teging; talab qilinadigan maydonlar (tekshiruvchi ularni koʻrsatgan boʻlsa) yoqilgan qoladi.</string>
+    <string name="present_rebuild_qr">QR-ni qayta yaratish</string>
+    <string name="present_build_qr">QR yaratish</string>
+    <string name="present_build_help">Oshkor qilingan maʼlumotlar bilan Taqdimotni imzolaydi. Imzo yangi nonce ustidan olinadi va ~5 daqiqa amal qiladi.</string>
+    <string name="present_build_error">Yaratish xatosi: %1$s</string>
+    <string name="present_share">Ulashish</string>
+    <string name="present_send_to_verifier">%1$s ga yuborish</string>
+    <string name="present_send_callback_detail">Imzolangan taqdimotni toʻgʻridan-toʻgʻri tekshiruvchining callback manziliga POST qiladi. Ular natijani darhol koʻradi.</string>
+    <string name="present_share_secure_link">Xavfsiz havola bilan ulashish</string>
+    <string name="present_share_secure_link_detail">Bir martalik, 5 daqiqalik havolaga yuklaydi va tekshiruvchi skanerlaydigan kichik QR koʻrsatadi. Toʻliq taqdimot uchun, telefon yoki veb tekshiruvchilar bilan ishlaydi.</string>
+    <string name="present_copy_presentation">Taqdimotni nusxalash</string>
+    <string name="present_copy_presentation_detail">Tekshiruvchi vositaga yoki curl-ga qoʻying.</string>
+    <string name="present_send_to_url">URL-ga yuborish</string>
+    <string name="present_send_to_url_detail">Har qanday HTTPS tekshiruvchi nuqtasini qoʻying.</string>
+    <string name="present_signed_ready_help">Taqdimot imzolangan va tayyor. U qayerga ketishini siz belgilaysiz; Elabify tekshiruvchi bilan munosabatlarga hech qachon vositachi boʻlmaydi.</string>
+    <string name="present_copied">Nusxalandi. Imzolangan Taqdimot almashish buferida.</string>
+    <string name="present_link_error">Havola xatosi: %1$s</string>
+    <string name="present_verifier_response">Tekshiruvchi javobi</string>
+    <string name="present_http_status">HTTP %1$s</string>
+    <string name="present_callback_error">Qayta chaqiruv xatosi: %1$s</string>
+    <string name="present_send_to_url_body">Imzolangan Taqdimotni shu URL-ga joʻnatadi. Har qanday tekshiruvchi bilan ishlaydi; avval tekshirish uchun matnni alohida nusxalashingiz mumkin.</string>
+    <string name="present_url_placeholder">https://verifier.example.com/v1/verify</string>
+    <string name="present_send">Yuborish</string>
+    <string name="present_verifier_scans_this">Tekshiruvchi buni skanerlaydi</string>
+    <string name="present_drop_id">Drop ID</string>
+    <string name="present_expires_at">%1$s da tugaydi</string>
+    <string name="present_drop_scan_help">Tekshirish uchun Elabify Maknoon ilovasidan foydalaning: Shaxs → Guvohnomani tekshirish</string>
+    <string name="present_go">Oʻtish</string>
+    <string name="present_scan_verifier_prompt">Tekshiruvchining QR kodini skanerlang</string>
+    <string name="present_validating_signature">Tekshiruvchi imzosi tekshirilmoqda…</string>
+    <string name="present_no_matching_credential">Mos guvohnoma yoʻq</string>
+    <string name="present_no_matching_credential_body">Bu tekshiruvchiga sizda yoʻq guvohnoma kerak. Avval beruvchidan bittasini olib koʻring.</string>
+    <string name="present_no_qr_in_photo">Bu suratda QR kod topilmadi.</string>
+    <string name="present_request_rejected">Soʻrov rad etildi</string>
+    <string name="present_your_matching_credential">Mos keladigan guvohnomangiz</string>
+    <string name="present_you_will_share">Siz ulashasiz</string>
+    <string name="present_no_attributes_requested">Shaxsiy maʼlumotlar soʻralmadi.</string>
+    <string name="present_approve_help">Ruxsat berish bu atributlarni imzolab, tekshiruvchiga tarmoq orqali yuboradi. Kalitlaringiz hech qachon bu telefondan chiqmaydi.</string>
+    <string name="present_sending">Yuborilmoqda…</string>
+    <string name="present_approve_share">Ruxsat berish va ulashish</string>
+    <string name="present_reject">Rad etish</string>
+    <string name="present_shared_with">%1$s bilan ulashildi</string>
+    <string name="present_attributes_sent">Tasdiqlangan maʼlumotlaringiz yuborildi.</string>
+    <string name="present_registered_verifier">Roʻyxatga olingan tekshiruvchi</string>
+    <string name="present_self_signed_verifier">Oʻzi imzolagan tekshiruvchi</string>
+    <string name="present_unverified">Tasdiqlanmagan</string>
+    <string name="present_fetching_presentation">Taqdimot olinmoqda...</string>
+    <string name="present_scan_badge_drop_presentation">Nishon, Drop konverti yoki aylanuvchi QR-ni skanerlash</string>
+    <string name="present_badge">Nishon</string>
+    <string name="present_badge_no_pii_body">Hech qanday shaxsiy maʼlumot ulashilmadi. Nishon guvohnoma referensi mavjudligini isbotlaydi; toʻliq isbot uchun zanjirda tekshiring.</string>
+    <string name="present_what_this_shows">Bu nimani koʻrsatadi</string>
+    <string name="present_anchor_dash">Mahkamlash - %1$s</string>
+    <string name="present_scan_another">Boshqasini skanerlash</string>
+    <string name="present_verdict_self_attested">Oʻzi bergan, ilova asilligi tasdiqlanmagan</string>
+    <string name="present_verdict_deny">Rad</string>
+    <string name="present_verdict_locally_valid">Mahalliy jihatdan haqiqiy</string>
+    <string name="present_credential">Guvohnoma</string>
+    <string name="present_schema">Sxema</string>
+    <string name="present_cid">CID</string>
+    <string name="present_local_check_matrix">Mahalliy tekshiruv jadvali</string>
+    <string name="present_could_not_verify">Tekshirib boʻlmadi</string>
+
+    <!-- iddocument -->
+    <string name="id_anchoring_blurb">Guvohnomangiz yaratildi va yakunlanmoqda. Bu ekranni yopib, ilovadan foydalanishda davom etishingiz mumkin. U tez orada Shaxs boʻlimida koʻrinadi; boʻlim yuqorisidagi kutilayotgan element bekor qilish imkonini beradi. Pasport maʼlumotlaringiz hech qachon zanjirga yozilmaydi.</string>
+    <string name="id_anchoring_blurb_short">Guvohnomangiz fonda yakunlanmoqda. Pasport maʼlumotlaringiz hech qachon zanjirga yozilmaydi. Ilovalar guvohnoma haqiqiyligini tasdiqlashi uchun faqat maxfiy mahkamlash (shaxsiy maʼlumotlarsiz kod) yozib qoʻyiladi.</string>
+    <string name="id_cancel_scan">Skanerlashni bekor qilish</string>
+    <string name="id_change_document_type">Hujjat turini oʻzgartirish</string>
+    <string name="id_check_opensanctions">OpenSanctions boʻyicha tekshirish</string>
+    <string name="id_chip_authenticity">Chip haqiqiyligi</string>
+    <string name="id_chip_check_note">Bu chip tekshiruvi haqida</string>
+    <string name="id_chip_enabled_passport">Chipli pasport</string>
+    <string name="id_chip_failed">Muvaffaqiyatsiz</string>
+    <string name="id_chip_signer_expired">Haqiqiy, imzolovchi muddati tugagan</string>
+    <string name="id_chip_signer_not_in_list">Imzolovchi tanilmadi</string>
+    <string name="id_chip_unavailable">Mavjud emas</string>
+    <string name="id_chip_verified">Tasdiqlangan</string>
+    <string name="id_credential_value">Guvohnoma: %1$s</string>
+    <string name="id_dataset">Maʼlumot toʻplami</string>
+    <string name="id_date_of_birth">Tugʻilgan sana</string>
+    <string name="id_date_of_birth_field">Tugʻilgan sana (YYYY-MM-DD)</string>
+    <string name="id_date_of_expiry_field">Amal qilish muddati (YYYY-MM-DD)</string>
+    <string name="id_delete_document">Hujjatni oʻchirish</string>
+    <string name="id_delete_document_blurb">Pasportni bu telefondagi Maknoondan olib tashlaydi. Jismoniy pasportingizga taʼsir qilmaydi. Elabify beruvchilari tekshiruvingizni bajarishdan tashqari shaxsingizga oid maʼlumotni saqlamaydi, kuzatmaydi va ulashmaydi.</string>
+    <string name="id_details">Tafsilotlar</string>
+    <string name="id_discard">Voz kechish</string>
+    <string name="id_document_details">Hujjat tafsilotlari</string>
+    <string name="id_document_number">Hujjat raqami</string>
+    <string name="id_document_portrait">Hujjat surati</string>
+    <string name="id_document_saved_blurb">Hujjat tasdiqlandi va qurilmada saqlandi</string>
+    <string name="id_document_type">Hujjat turi</string>
+    <string name="id_done_keep_local_only">Tayyor, faqat lokal guvohnoma qoldirilsin</string>
+    <string name="id_edit_details">Tafsilotlarni tahrirlash</string>
+    <string name="id_expires">Tugaydi</string>
+    <string name="id_expires_value">%1$s da tugaydi</string>
+    <string name="id_family_name">Familiyasi</string>
+    <string name="id_folder">Papka</string>
+    <string name="id_folder_name_selected">%1$s *</string>
+    <string name="id_folders_blurb">Papkalar ildizda joylashadi va Shaxs boʻlimidagi kartalarni guruhlaydi.</string>
+    <string name="id_form_accuracy_note">Pasportni faqat pasport raqami, tugʻilgan sana va amal qilish muddati toʻgʻri kiritilgan boʻlsa oʻqish mumkin.</string>
+    <string name="id_form_intro_other">ID hujjatingizning maʼlumot sahifasidagi tafsilotlarni yozing, soʻng tizimning NFC oynasi paydo boʻlganda telefonni unga tutib turing.</string>
+    <string name="id_form_intro_passport">Old muqovasida shu belgi boʻlgan pasportlarni qoʻshish mumkin. Pasportingizga xavfsiz ulanish uchun pasport ichidagi maʼlumotlaringizni aniq kiritishingiz kerak.</string>
+    <string name="id_get_verified_credential">Tasdiqlangan guvohnoma olish</string>
+    <string name="id_given_name">Ismi</string>
+    <string name="id_hold_passport_to_phone">Pasportni telefonga tutib turing</string>
+    <string name="id_identity_verified_credential">Shaxsni tasdiqlovchi guvohnoma</string>
+    <string name="id_issue_detail_blurb">Pasportingizning chip tomonidan imzolangan maʼlumotlarini tekshirish va sanksiyalar boʻyicha tekshiruv uchun Elabifyning Musnad xizmatiga yuboring. Javob sifatida hamyoningizga tasdiqlangan guvohnoma keladi va uni har qanday mos ilova bilan ulashishingiz mumkin. Pasport maʼlumotlaringiz hech qachon zanjirga yozilmaydi; faqat maxfiy mahkamlash (shaxsiy maʼlumotlarsiz kod) yoziladi.</string>
+    <string name="id_issue_idle_blurb">Pasport maʼlumotlaringizni tekshirish va sanksiyalar boʻyicha tekshiruv uchun Elabifyning Musnad xizmatiga yuboring. Javob sifatida har qanday mos ilova tekshira oladigan tasdiqlangan guvohnoma olasiz. Pasport maʼlumotlaringiz hech qachon zanjirga yozilmaydi.</string>
+    <string name="id_issue_purpose">Maqsad: pasportingizni tekshirish va guvohnomangizni berish.</string>
+    <string name="id_issue_no_retention">Elabify beruvchilari shaxs maʼlumotlaringizni tekshiruvni bajarishdan boshqa maqsadda saqlamaydi, kuzatmaydi va ulashmaydi.</string>
+    <string name="id_issue_optional_hint">Ixtiyoriy, bir oz vaqt oladi. Yuborishdan oldin Sozlamalarda (Shaxs, Tanilgan beruvchilar) beruvchini tanlang.</string>
+    <string name="id_issue_verified_credential">Tasdiqlangan guvohnoma berish</string>
+    <string name="id_issued_by">Kim bergan</string>
+    <string name="id_kind_picker_prompt">Qanday hujjatni tegizmoqchisiz?</string>
+    <string name="id_last_screened">Oxirgi tekshiruv</string>
+    <string name="id_move_slowly_find_chip">Pasportlar har xil boʻladi. Telefonni pasportning orqa muqovasi ichki tomonining oʻrtasiga, yoki suratli sahifaga, yoki old muqovaga qoʻyib koʻring.</string>
+    <string name="id_move_to_folder">Papkaga koʻchirish</string>
+    <string name="id_nationality">Fuqaroligi</string>
+    <string name="id_native_name">Asl tildagi ism</string>
+    <string name="id_nfc_unavailable">Bu telefonda NFC oʻqish mavjud emas. Tafsilotlarni baribir kiritishingiz mumkin, lekin skanerlash bosqichi bu yerda ishlamaydi.</string>
+    <string name="id_nickname">Taxallus</string>
+    <string name="id_nickname_hint">\"Shaxsiy pasport\" yoki \"Ish ID\" kabi tushunarli yorliq ishlating.</string>
+    <string name="id_nickname_optional">Taxallus (ixtiyoriy)</string>
+    <string name="id_no_presentable_fields">Bu hujjatda uni taqdim etish uchun kerakli maydonlar yoʻq.</string>
+    <string name="id_none_all">Yoʻq (Barchasi)</string>
+    <string name="id_none_all_selected">Yoʻq (Barchasi) *</string>
+    <string name="id_not_checked">Tekshirilmagan</string>
+    <string name="id_passport_chip">Pasport chipi</string>
+    <string name="id_passport_symbol_required">Pasportingiz muqovasida bu belgi boʻlishi kerak. U boʻlmasa, pasportni skanerlab boʻlmaydi.</string>
+    <string name="id_pending_id_value">Kutilayotgan ID: %1$s</string>
+    <string name="id_pending_pre_verified_blurb">Musnad pasportingizning chip tomonidan imzolangan maʼlumotini qabul qildi va u tan olingan milliy pasport idorasiga borib taqalishini tasdiqladi. Hozir u koʻrib chiqilishi kutilmoqda; koʻrib chiquvchi tez orada uni tasdiqlaydi.</string>
+    <string name="id_pending_pre_verified_blurb_short">Musnad pasportingizning chip tomonidan imzolangan maʼlumotini qabul qildi va u tan olingan milliy pasport idorasiga borib taqalishini tasdiqladi. Koʻrib chiquvchi tez orada uni tasdiqlaydi.</string>
+    <string name="id_personal_number">Shaxsiy raqam</string>
+    <string name="id_place_of_birth">Tugʻilgan joyi</string>
+    <string name="id_pre_verification_failed">Avtomatik tekshiruvlar tugamadi (%1$s). Koʻrib chiquvchi arizangizni tez orada koʻradi; bu ekranni yopishingiz mumkin.</string>
+    <string name="id_pre_verification_failed_short">Avtomatik tekshiruvlar tugamadi (%1$s). Koʻrib chiquvchi arizangizni tez orada koʻradi.</string>
+    <string name="id_present">Taqdim etish</string>
+    <string name="id_present_blurb">Bu pasportni oʻzi-oʻzini imzolagan guvohnoma sifatida taqdim eting: boshqa Maknoon foydalanuvchisi joyida, toʻliq oflayn tekshira oladigan QR kod. U post-kvant kalitingiz bilan imzolangan. Beruvchi ham, tarmoq ham kerak emas.</string>
+    <string name="id_present_show_qr">Taqdim etish (QR koʻrsatish)</string>
+    <string name="id_reading_chip_hold">Chip oʻqilmoqda. Bu tugamaguncha pasportni telefonga tutib turing.</string>
+    <string name="id_recheck_chip">Chipni qayta tekshirish</string>
+    <string name="id_recheck_sanctions">Sanksiyalarni qayta tekshirish</string>
+    <string name="id_retap_needed">Chipni qaytadan oʻqing</string>
+    <string name="id_retap_needed_body">Chipning imzolangan maʼlumotlari olinmadi. Maknoon uni saqlashi uchun pasportni telefonga yana tutib turing; beruvchiga tekshirish uchun u kerak.</string>
+    <string name="id_sanctions_no_match">Mos kelmadi</string>
+    <string name="id_sanctions_error">Tekshiruv xatosi</string>
+    <string name="id_sanctions_footer_note">Sanksiya tekshiruvi uchun Musnad by Elabify xizmatiga faqat ismingiz va tugʻilgan sanangiz yuboriladi. Suratingiz va chip maʼlumotlari shu telefonda qoladi.</string>
+    <string name="id_sanctions_inconclusive">Aniq emas</string>
+    <string name="id_sanctions_pep_match">PEP mosligi</string>
+    <string name="id_sanctions_sanctioned">Sanksiyada</string>
+    <string name="id_save_to_wallet">Hamyonga saqlash</string>
+    <string name="id_saved">Saqlandi</string>
+    <string name="id_saved_docs_stay_on_phone">Saqlangan hujjatlar shu telefonda qoladi. Koʻrish uchun Shaxs boʻlimida biriga bosing.</string>
+    <string name="id_saved_title">Saqlandi</string>
+    <string name="id_scan_didnt_finish">Skanerlash tugallanmadi</string>
+    <string name="id_schema_version">ID sxemasi %1$s</string>
+    <string name="id_screened_over_30_days">Oxirgi tekshiruv 30 kundan koʻproq vaqt oldin oʻtgan. Qayta tekshirish tavsiya etiladi.</string>
+    <string name="id_screening_result">Tekshiruv natijasi</string>
+    <string name="id_sex">Jinsi</string>
+    <string name="id_something_went_wrong">Nimadir xato ketdi.</string>
+    <string name="id_submitted_anchoring">Yuborildi. Yakunlanmoqda.</string>
+    <string name="id_submitted_awaiting_review">Yuborildi, qoʻlda koʻrib chiqish kutilmoqda</string>
+    <string name="id_submitted_pre_verified">Yuborildi, oldindan tekshirilgan</string>
+    <string name="id_submitting_to_host">%1$s ga yuborilmoqda…</string>
+    <string name="id_tap_document_title">ID hujjatni telefonga tutib turing</string>
+    <string name="id_uploaded_fields_note">Musnad bilan ulashiladi: ismingiz, hujjat raqami, sanalar, fuqaroligingiz va jinsingiz. Ulashilmaydi: pasport suratingiz va chip maʼlumotlari bu telefonda qoladi.</string>
+
+    <!-- miniapp -->
+    <string name="app_scan_to_pay">Toʻlash uchun skanerlash</string>
+    <string name="app_mark_received">Qabul qilindi deb belgilash</string>
+    <string name="app_web3_connect">Ulanish</string>
+    <string name="app_web3_sign_message">Xabarni imzolash</string>
+    <string name="app_web3_confirm_send">Yuborishni tasdiqlash</string>
+    <string name="app_web3_sign">Imzolash</string>
+    <string name="app_web3_send">Yuborish</string>
+    <string name="app_web3_connect_body">Bu ilova Ethereum manzilingizni koʻrmoqchi.</string>
+    <string name="app_web3_sign_body">Bu ilova xabarni imzolashingizni soʻraydi. Hech qanday tranzaksiya yuborilmaydi.</string>
+    <string name="app_amount">Miqdor</string>
+    <string name="app_to">Kimga</string>
+    <string name="app_web3_sign_typed_data">Tipli maʼlumotni imzolash</string>
+    <string name="app_web3_sign_typed_body">Bu ilova sizdan tuzilmali maʼlumotni (EIP-712) imzolashni soʻraydi. Hech qanday tranzaksiya yuborilmaydi.</string>
+    <string name="app_web3_domain">Domen</string>
+    <string name="app_web3_action">Amal</string>
+    <string name="app_web3_advanced_data">Kontrakt maʼlumoti (qoʻshimcha)</string>
+    <string name="app_web3_advanced_data_warn">Bu hamyon dekodlay olmagan kontrakt murojaati. Faqat bu ilovaga ishonsangiz davom eting.</string>
+    <string name="app_web3_switch_chain">Zanjirni oʻzgartirish</string>
+    <string name="app_web3_switch">Zanjirni oʻzgartirish</string>
+    <string name="app_web3_switch_body">Bu ilova faol zanjirni oʻzgartirmoqchi.</string>
+    <string name="common_from">Kimdan</string>
+    <string name="app_could_not_open_app">Ilovani ochib boʻlmadi</string>
+    <string name="app_payment_status_lightning">Lightning hisob-fakturalari mini ilovalarda hozircha mavjud emas. Toʻlangach, Qabul qilindi deb belgilash tugmasini bosing.</string>
+    <string name="app_payment_status_watching">Toʻlov kuzatilmoqda. Tushgach, Qabul qilindi deb belgilash tugmasini bosing.</string>
+    <string name="app_preparing">Tayyorlanmoqda…</string>
+    <string name="app_requesting">Soʻralmoqda: %1$s</string>
+    <string name="app_customer_scans_identity_verifier">Mijoz buni Shaxs → Tekshiruvchini skanerlash orqali skanerlaydi</string>
+    <string name="app_scan_a_code">Kodni skanerlash</string>
+    <string name="app_camera_access_needed">Skanerlash uchun kameraga ruxsat kerak.</string>
+    <string name="app_allow_camera">Kameraga ruxsat</string>
+    <string name="app_choose_qr_photo">QR rasmini tanlang</string>
+    <string name="app_verify_and_pay">Tekshirish va toʻlash</string>
+    <string name="app_payment">Toʻlov</string>
+    <string name="app_you_will_share">Siz ulashasiz</string>
+    <string name="app_no_matching_credential">Bu soʻrovga mos tasdiqlangan guvohnomangiz yoʻq.</string>
+    <string name="app_no_personal_attributes">Shaxsiy maʼlumotlar yoʻq, faqat toʻlov.</string>
+    <string name="app_pay_from">Kimdan toʻlash</string>
+    <string name="app_no_wallet_can_pay">Hamyonlaringizdan hech biri soʻralgan aktiv/tarmoqda toʻlay olmaydi.</string>
+    <string name="app_gas_balance">Gas: %1$s</string>
+    <string name="app_payment_sent">Toʻlov yuborildi</string>
+    <string name="app_reference">Referens: %1$s…</string>
+    <string name="app_view_in_wallet">Hamyonda koʻrish</string>
+    <string name="app_signed_awaiting_broadcast">Uskuna hamyoningizda imzolandi. Tarqatish avval shaxsingizni savdogarga yuboradi, soʻng toʻlovni zanjirga.</string>
+    <string name="app_broadcast">Tarqatish</string>
+    <string name="app_confirm_and_pay">Tasdiqlash va toʻlash</string>
+    <string name="app_requesting_proof">hamyoningizdan isbot soʻrayapti.</string>
+    <string name="app_purpose">Maqsad: %1$s</string>
+    <string name="app_will_disclose">Oshkor qilinadi</string>
+    <string name="app_sending_to">Kimga yuborilmoqda</string>
+    <string name="app_wallet_shared_title">Hamyon manzili ulashildi</string>
+    <string name="app_wallet_shared_warning">Bu hamyon beruvchi bilan ulashilgan va zanjirda bu tasdiqlangan shaxsga doimiy bogʻlangan.</string>
+    <string name="app_claim_indent">"  %1$s"</string>
+    <string name="app_requires_fresh_screening">%1$s dan oshmagan tekshiruv talab qiladi.</string>
+    <string name="app_approve">Ruxsat berish</string>
+    <string name="app_ask_customer_present">Mijozdan guvohnomasini taqdim etishni soʻrang</string>
+    <string name="app_customer_scans_this">Mijoz buni skanerlaydi</string>
+    <string name="app_or_scan_the_customer">…yoki mijozni skanerlang</string>
+    <string name="app_decline">Rad etish</string>
+    <string name="app_back_to_apps">Ilovalarga qaytish</string>
+    <string name="app_dismiss">Yopish</string>
+    <string name="app_update_available">Yangi versiya mavjud. Yangilash tavsiya etiladi.</string>
+    <string name="app_update">Yangilash</string>
+    <string name="app_apps">Ilovalar</string>
+    <string name="app_add_app">Ilova qoʻshish</string>
+    <string name="app_installed">Oʻrnatilgan</string>
+    <string name="app_manage">Boshqarish</string>
+    <string name="app_no_apps_installed">Hozircha ilovalar oʻrnatilmagan</string>
+    <string name="app_no_apps_subtitle">Maknoon Ilovalar katalogini (va Sozlamalar &gt; Ilovalar boʻlimida qoʻshgan kataloglaringizni) koʻrish uchun + tugmasini bosing.</string>
+    <string name="app_connected_verifiers">Ulangan tekshiruvchilar</string>
+    <string name="app_no_verifiers">Hali tekshiruvchilar yoʻq. Guvohnomani ulashganingizdan soʻng tekshiruvchi shu yerda siz oshkor qilgan maʼlumotlar va oxirgi ulashish vaqti bilan koʻrinadi.</string>
+    <string name="app_last_share">Oxirgi ulashish %1$s</string>
+    <string name="app_permissions">Ruxsatlar</string>
+    <string name="app_revoke_note">Ruxsatni bekor qilish ilova keyingi ishga tushganda kuchga kiradi.</string>
+    <string name="app_open">Ochish</string>
+    <string name="app_uninstall">Oʻchirib tashlash</string>
+    <string name="app_browse_apps">Ilovalarni koʻrish</string>
+    <string name="app_apps_catalogs">Ilovalar kataloglari</string>
+    <string name="app_add_catalogs_hint">Qoʻshimcha Ilovalar kataloglarini Sozlamalar &gt; Ilovalarda qoʻshing.</string>
+    <plurals name="app_app_count">
+        <item quantity="one">%1$s ilova</item>
+        <item quantity="other">%1$s ilova</item>
+    </plurals>
+    <string name="app_back_to_catalogs">Kataloglarga qaytish</string>
+    <string name="app_catalog_empty">Bu katalogda hozircha ilovalar yoʻq.</string>
+    <string name="app_beta_hidden">Beta ilovalar yashirilgan. Tajriba ilovalarini koʻrish uchun Ilovalar sozlamalarida “Beta ilovalarni koʻrsatish” ni yoqing.</string>
+    <string name="app_this_app_can">Bu ilova nimalarni qila oladi</string>
+    <string name="app_asks_each_time">har safar soʻraydi</string>
+    <string name="app_install_to_apps_tab">Ilovalar boʻlimiga oʻrnatish</string>
+    <string name="app_channel_stable">Barqaror</string>
+    <string name="app_channel_beta">Beta</string>
+    <string name="app_switch_to_channel">%1$s ga oʻtish</string>
+    <string name="app_requires_maknoon">Maknoon %1$s talab qilinadi</string>
+    <string name="app_needs_update_superseded">Bu ilova Maknoon uchun yangilanishi kerak (%1$s da almashtirilgan)</string>
+
+    <!-- identity -->
+    <string name="identity_all">Barchasi</string>
+    <string name="identity_all_credentials">Barcha guvohnomalar</string>
+    <string name="identity_rename">Nomini oʻzgartirish</string>
+    <string name="identity_delete">Oʻchirish</string>
+    <string name="identity_new">Yangi</string>
+    <string name="identity_new_folder">Yangi papka</string>
+    <string name="identity_rename_folder">Papka nomini oʻzgartirish</string>
+    <string name="identity_folder_name">Papka nomi</string>
+    <string name="identity_delete_folder">Papkani oʻchirish</string>
+    <plurals name="identity_delete_folder_message">
+        <item quantity="one">%1$s guvohnoma Barchasi boʻlimiga qaytariladi. Guvohnomaning oʻzi oʻchirilmaydi.</item>
+        <item quantity="other">%1$s guvohnoma Barchasi boʻlimiga qaytariladi. Guvohnomalarning oʻzi oʻchirilmaydi.</item>
+    </plurals>
+    <string name="identity_move_to_folder">Papkaga koʻchirish</string>
+    <string name="identity_none_all_current">Yoʻq (Barchasi) *</string>
+    <string name="identity_none_all">Yoʻq (Barchasi)</string>
+    <string name="identity_folder_name_current">%1$s *</string>
+    <string name="identity_receive_credential">Guvohnoma qabul qilish</string>
+    <string name="identity_scan_qr_hint">Kamerani beruvchining olish QR kodiga qaratib turing.</string>
+    <string name="identity_no_qr_in_photo">Bu suratda QR kod topilmadi.</string>
+    <string name="identity_paste_pickup_url_instead">Buning oʻrniga olish URL ini qoʻyish</string>
+    <string name="identity_pickup_url">Olish URL</string>
+    <string name="identity_pickup_url_placeholder">https://issuer…/v1/issuance/pickup/…</string>
+    <string name="identity_fetch_credential">Guvohnomani olish</string>
+    <string name="identity_scan_qr_instead">Buning oʻrniga QR kodni skanerlash</string>
+    <string name="identity_anchoring_hint">Beruvchi guvohnomalarni toʻplam-toʻplam mahkamlaydi, shuning uchun bu bir oz vaqt olishi mumkin. Bu ekranni ochiq qoldiring.</string>
+    <string name="identity_credential_received">Guvohnoma qabul qilindi</string>
+    <string name="identity_couldnt_receive">Qabul qilib boʻlmadi</string>
+    <string name="identity_title">Shaxs</string>
+    <string name="identity_quick_actions">Tezkor amallar</string>
+    <string name="identity_scan_verifier">Tekshiruvchini skanerlash</string>
+    <string name="identity_verify_someone">Guvohnomani tekshirish</string>
+    <!-- NFC. The user holds the document against the phone until the chip is read;
+         this is NOT a touchscreen tap. English says "Tap" because that is the verb
+         people know from contactless payments, but translate it as HOLD AGAINST /
+         PRESS TO THE PHONE. Two translators independently reported that rendering
+         the touchscreen sense here tells someone to press their passport on the
+         screen. -->
+    <string name="identity_tap_id_document">ID hujjatni telefonga tegizing</string>
+    <string name="identity_error">Xato</string>
+    <string name="identity_no_credentials_yet">Hozircha guvohnomalar yoʻq</string>
+    <string name="identity_empty_subtitle">Birinchi guvohnomangizni qabul qilish yoki ID hujjatga tegizish uchun + menyusidan foydalaning.</string>
+    <string name="identity_nothing_in_folder">Bu papkada hozircha hech narsa yoʻq</string>
+    <string name="identity_folder_empty_hint">Guvohnoma yoki ID hujjatni ochib, uni shu yerga qoʻshish uchun \"Papka\" ostidan bu papkani tanlang.</string>
+    <string name="identity_show_all_credentials">Barcha guvohnomalarni koʻrsatish</string>
+    <string name="identity_credentials">Guvohnomalar</string>
+    <string name="identity_id_documents">Shaxsiy hujjatlar</string>
+    <string name="identity_pending_pickups">Olinmagan guvohnomalar</string>
+    <string name="identity_anchoring">Mahkamlanmoqda…</string>
+    <string name="identity_cancel_pending_pickup">Kutilayotgan olishni bekor qilish</string>
+    <string name="identity_verify_and_pay_unavailable">Tekshirish va toʻlash mavjud emas</string>
+    <string name="identity_verify_and_pay_expired">Bu Tekshirish va toʻlash kodi muddati tugagan yoki allaqachon ishlatilgan. Savdogardan yangi kod koʻrsatishni soʻrang.</string>
+    <string name="identity_unlock_second_factor_title">Ikkinchi omil bilan qulfni ochish</string>
+    <string name="identity_unlock_second_factor_message">Bu pasport shaxs kalitingiz bilan imzolangan, oʻzi-oʻzini imzolagan guvohnoma sifatida taqdim etiladi, kalit esa ikkinchi omilingiz bilan himoyalangan. Davom etish uchun roʻyxatga olingan xavfsizlik kaliti bilan tasdiqlang.</string>
+    <string name="identity_present_passport">Pasportni taqdim etish</string>
+    <string name="identity_present_passport_subtitle">Koʻrsatish uchun oʻzi imzolagan guvohnoma yaratish</string>
+    <string name="identity_saved_on_this_phone">Bu telefonda saqlangan</string>
+
+    <!-- btc -->
+<string name="btc_no_wallet">Hamyon yoʻq</string>
+<string name="btc_hardware_wallet">Uskuna hamyon</string>
+<string name="btc_pay_to">Kimga toʻlash</string>
+<string name="btc_bech32_placeholder">bc1q… (Bech32 manzil)</string>
+<string name="btc_label_optional">Yorliq (ixtiyoriy)</string>
+<string name="btc_available_from_selected">Mavjud: %1$s BTC (%2$s sats), %3$s tanlangan UTXO-dan</string>
+<string name="btc_available">Mavjud: %1$s BTC (%2$s sats)</string>
+<string name="btc_available_loading">Mavjud: yuklanmoqda…</string>
+<string name="btc_unit">Birlik</string>
+<string name="btc_fee">Komissiya</string>
+<string name="btc_sats_per_vb">sats/vB</string>
+<string name="btc_n_sats_per_vb">%1$s sats/vB</string>
+<!-- i18n: compact under-100k-sats balance/address label. -->
+<string name="btc_sats_compact">%1$s sats</string>
+<string name="btc_loading_recommended_fees">Tavsiya etilgan komissiyalar yuklanmoqda…</string>
+<string name="btc_advanced_collapse">Qoʻshimcha ▲</string>
+<string name="btc_advanced_expand">Qoʻshimcha ▼</string>
+<string name="btc_signal_rbf">RBF signalini berish (replace-by-fee)</string>
+<string name="btc_coin_control">Tanga nazorati (UTXO qoʻlda tanlash)</string>
+<string name="btc_select_utxos">UTXOlarni tanlash…</string>
+    <plurals name="btc_n_utxos_selected">
+        <item quantity="one">%1$s UTXO tanlandi</item>
+        <item quantity="other">%1$s UTXO tanlandi</item>
+    </plurals>
+<string name="btc_review">Koʻrib chiqish</string>
+<string name="btc_max_fee">Maks. komissiya</string>
+<string name="btc_total">Jami</string>
+<string name="btc_total_exceeds_balance">Jami mavjud balansdan oshadi.</string>
+<string name="btc_broadcast_txid">Tarqatildi. txid %1$s…</string>
+<string name="btc_sign">Imzolash</string>
+<string name="btc_sign_using_hardware">Uskuna hamyon bilan imzolash, %1$s</string>
+<string name="btc_sign_on_another_device">Boshqa qurilmada imzolash…</string>
+<string name="btc_sign_offline_psbt_qr">Yoki oflayn imzolash (PSBT QR)…</string>
+<string name="btc_signing_locally">Bu telefonda imzolanmoqda…</string>
+<string name="btc_signing_on_device">Qurilmada imzolash</string>
+<string name="btc_broadcast_transaction">Tranzaksiyani tarqatish</string>
+<string name="btc_broadcasting">Tarqatilmoqda…</string>
+<string name="btc_retry_broadcast">Tarqatishni qayta urinish</string>
+<string name="btc_device_no_longer_registered">Bu hamyonning uskuna qurilmasi endi roʻyxatda emas. Uni Sozlamalar, Qurilmalar boʻlimida qayta qoʻshing.</string>
+<string name="btc_scan_bitcoin_address">Bitcoin manzilini skanerlash</string>
+<string name="btc_bitcoin_wallets">Bitcoin hamyonlari</string>
+<string name="btc_add_wallet">Hamyon qoʻshish</string>
+<string name="btc_active">Faol</string>
+<string name="btc_rename">Nomini oʻzgartirish</string>
+<string name="btc_no_transactions">Hozircha tranzaksiyalar yoʻq</string>
+<string name="btc_fund_to_see_history">Tarixni koʻrish uchun bu hamyonga mablagʻ kiriting.</string>
+<string name="btc_edit_label">Yorliqni tahrirlash</string>
+<string name="btc_label_example">Yorliq (masalan, Alice bilan tushlik)</string>
+<string name="btc_label_applies_to">%1$s ga tegishli. Yorliqlar faqat shu telefonda saqlanadi.</string>
+<string name="btc_scan_or_copy">Skanerlang yoki nusxalang. Yuborilgan hamma narsa shu hamyonga tushadi.</string>
+<string name="btc_address_index">Manzil (indeks %1$s)</string>
+<string name="btc_copy_address">Manzilni nusxalash</string>
+<string name="btc_amount_btc_optional">Miqdor BTC-da (ixtiyoriy)</string>
+<string name="btc_bump_fee">Komissiyani oshirish</string>
+<string name="btc_replacing_tx">tx almashtirilmoqda</string>
+<string name="btc_original_fee">Asl komissiya</string>
+<string name="btc_replacement_fee">Almashtirish komissiyasi</string>
+<string name="btc_approx_sats_per_vb">Hozirgi mempool holatida taxminan %1$s sats/vB.</string>
+<string name="btc_signing">Imzolanmoqda…</string>
+<string name="btc_replaced_new_txid">Almashtirildi. Yangi txid %1$s…</string>
+<string name="btc_sign_replacement">Almashtirishni imzolash</string>
+<string name="btc_broadcast_replacement">Almashtirishni tarqatish</string>
+<string name="btc_add_bitcoin_wallet">Bitcoin hamyoni qoʻshish</string>
+<string name="btc_software_needs_identity">Dasturiy hamyonlar asosiy seedingizdan hosil boʻladi va shaxsingiz qulfi ochilgan boʻlishi kerak. Qulfni Shaxs boʻlimida oching yoki Manbani Uskunaga oʻzgartiring.</string>
+<string name="btc_account_exists">%1$s hisob %2$s da allaqachon mavjud. Takrorlanmasligi uchun boshqasini tanlang.</string>
+<string name="btc_setting_up">Sozlanmoqda…</string>
+<string name="btc_scanning">Skanerlanmoqda…</string>
+<string name="btc_discover_existing">Mavjud hamyonlarni topish</string>
+<string name="btc_software_discover_caption">%1$s da tarixi boʻlgan Bitcoin hisoblaringizni skanerlaydi, shunda avval yaratilgan hamyonlarni qayta qoʻsha olasiz.</string>
+<string name="btc_already_in_wallets">Allaqachon hamyonlaringizda</string>
+<string name="btc_balance_txs">%1$s sats · %2$s tx</string>
+<string name="btc_adding">Qoʻshilmoqda…</string>
+<string name="btc_add_selected">Tanlanganlarni qoʻshish</string>
+<string name="btc_no_device_registered">Hali Ledger yoki xavfsizlik kaliti roʻyxatga olinmagan. Uning Bitcoin hamyonini qoʻshish uchun bittasini roʻyxatga oling.</string>
+<string name="btc_add_new_device">Yangi qurilma qoʻshish</string>
+<string name="btc_account_zero">Hisob 0.</string>
+<string name="btc_account_added">%1$s hisob %2$s da allaqachon qoʻshilgan. Takrorlanmasligi uchun boshqasini tanlang.</string>
+<string name="btc_ledger_add_hint">Ledger qulfini ochib, Bitcoin ilovasini oching (Testnet3 / Signet uchun Bitcoin Test), keyin Hamyon qoʻshish tugmasini bosing.</string>
+<string name="btc_trezor_add_hint">Trezor qulfini ochib, Hamyon qoʻshish tugmasini bosing.</string>
+<string name="btc_generic_add_hint">Qurilmani ulab, soʻrovlarni tasdiqlang, keyin Hamyon qoʻshish tugmasini bosing.</string>
+<string name="btc_connecting">Ulanmoqda…</string>
+<string name="btc_hardware_discover_caption">Bu qurilmada %1$s da tarixi boʻlgan Bitcoin hisoblaringizni skanerlaydi, shunda avval yaratilgan hamyonlarni qayta qoʻsha olasiz.</string>
+<string name="btc_already_added_device">Bu telefonga allaqachon qoʻshilgan</string>
+<string name="btc_chain">Zanjir</string>
+<string name="btc_select_utxos_title">UTXOlarni tanlash</string>
+<string name="btc_use_selection">Tanlovni qoʻllash</string>
+<string name="btc_selected">Tanlangan</string>
+<string name="btc_needed">Kerak</string>
+<string name="btc_add_more_fee_excluded">Kirishlaringizdan yana %1$s tanlang, komissiya hisobga olinmagan.</string>
+<string name="btc_selection_covers">Tanlov qabul qiluvchi miqdorini qoplaydi. Hamyon komissiyani qaytimdan ushlab qoladi.</string>
+<string name="btc_no_spendable_utxos">Bu hamyonda hozircha sarflanadigan UTXOlar yoʻq.</string>
+<string name="btc_addresses">Manzillar</string>
+<string name="btc_change">Qaytim</string>
+<string name="btc_no_addresses">Hozircha manzillar yoʻq</string>
+<string name="btc_show_qr">QR koʻrsatish</string>
+<string name="btc_open_in_explorer">Explorerda ochish</string>
+    <plurals name="btc_utxo_count">
+        <item quantity="one">%1$s UTXO</item>
+        <item quantity="other">%1$s UTXO</item>
+    </plurals>
+<string name="btc_unused">Ishlatilmagan</string>
+<string name="btc_receive_to_address">Bu manzilga qabul qilish</string>
+<string name="btc_sign_offline">Oflayn imzolash</string>
+<string name="btc_recipient">Qabul qiluvchi</string>
+<string name="btc_fee_rate">Komissiya darajasi</string>
+<string name="btc_rbf">RBF</string>
+<string name="btc_enabled">Yoqilgan</string>
+<string name="btc_disabled">Oʻchirilgan</string>
+<string name="btc_step_unsigned_psbt">1. Imzolanmagan PSBT</string>
+<string name="btc_building_unsigned_psbt">Imzolanmagan PSBT tuzilmoqda…</string>
+<string name="btc_copy">Nusxalash</string>
+<string name="btc_psbt_too_long">PSBT bitta QR uchun juda uzun (%1$s belgi). Buning oʻrniga Nusxalash yoki Ulashishdan foydalaning, yoki imzolovchingizda Animated QR / BBQr bilan boʻling.</string>
+<string name="btc_take_psbt_to_signer">Bu base64ni (yoki QR kodni) imzolovchi qurilmangizga olib boring. Sparrow / Trezor Suite / Ledger Live / Specter barchasi BIP174 PSBT-ni qabul qiladi.</string>
+<string name="btc_step_signed_psbt">2. Imzolangan PSBT</string>
+<string name="btc_paste_signed_psbt">Imzolangan PSBT-ni qoʻyish (base64)…</string>
+<string name="btc_paste">Qoʻyish</string>
+<string name="btc_broadcast">Tarqatish</string>
+<string name="btc_broadcast_short">%1$s ni tarqatish…</string>
+<string name="btc_copy_tx_id">Tranzaksiya ID sini nusxalash</string>
+<string name="btc_unconfirmed">Tasdiqlanmagan</string>
+<string name="btc_confirmed">Tasdiqlandi</string>
+<string name="btc_open_in_block_explorer">Blok explorerda ochish</string>
+<string name="btc_create_identity_first">Avval shaxs yarating (Shaxs boʻlimi), keyin Bitcoin hamyonini qoʻshing.</string>
+<string name="btc_manage_wallets">Hamyonlarni boshqarish</string>
+<string name="btc_local_cache_rebuilt">Mahalliy kesh qayta tuzildi</string>
+<string name="btc_local_cache_rebuilt_body">Hamyoningizning mahalliy indeksini oʻqib boʻlmadi, shuning uchun Maknoon uni tozalab, hozir toʻliq qayta skanerlash qilmoqda. Zanjirdagi mablagʻingiz xavfsiz va tegilmagan.</string>
+<string name="btc_next_receive">Keyingi manzil</string>
+<string name="btc_fund_to_see_here">Bu yerda koʻrish uchun hamyonni toʻldiring. Depozit manzilini nusxalash uchun Qabul qilishdan foydalaning.</string>
+<string name="btc_switch_wallet">Hamyonni oʻzgartirish</string>
+<string name="btc_bitcoin_settings">Bitcoin sozlamalari</string>
+<string name="btc_chain_for_settings">Bu sozlamalar uchun zanjir</string>
+<string name="btc_electrum">Electrum</string>
+<string name="btc_pinned_cert">Biriktirilgan sertifikat SHA-256 (ixtiyoriy)</string>
+<string name="btc_use_public_default">Ommaviy standartni ishlatish</string>
+<string name="btc_electrum_default_hint">%1$s dagi standart ommaviy nuqtadan foydalanish uchun boʻsh qoldiring.</string>
+<string name="btc_mempool_fee_oracle">Mempool / komissiya orakuli</string>
+<string name="btc_use_mempool_default">Standart mempool.space-ni ishlatish</string>
+<string name="btc_block_explorer">Blok explorer</string>
+<string name="btc_same_as_mempool">mempool URL bilan bir xil (standart)</string>
+<string name="btc_explorer_caption">Manzillar + Tranzaksiyalar ekranlari havola qiladigan HTML explorer. /address/&lt;bech32&gt; va /tx/&lt;txid&gt; sahifalarini koʻrsatishi kerak.</string>
+<string name="btc_price_sources_caption">Narx maʼlumot manbalari (CoinGecko + FX) va koʻrsatiladigan valyuta Sozlamalar &gt; Valyuta boʻlimida butun ilova uchun belgilanadi.</string>
+<string name="btc_save_changes">Oʻzgarishlarni saqlash</string>
+<string name="btc_use_default_settings">Standart Bitcoin sozlamalaridan foydalanish</string>
+<string name="btc_saved">Saqlandi</string>
+
+    <!-- eth -->
+<string name="eth_add_ethereum_wallet">Ethereum hamyoni qoʻshish</string>
+<string name="eth_software_needs_identity">Dasturiy hamyonlar asosiy seedingizdan hosil boʻladi va shaxsingiz qulfi ochilgan boʻlishi kerak. Qulfni Shaxs boʻlimida oching yoki Manbani Uskunaga oʻzgartiring.</string>
+<string name="eth_account_in_use">%1$s hisobi allaqachon hamyonlaringizda. Takrorlanmasligi uchun boshqasini tanlang.</string>
+<string name="eth_setting_up">Sozlanmoqda…</string>
+<string name="eth_add_wallet">Hamyon qoʻshish</string>
+<string name="eth_same_address_every_network">Xuddi shu manzil har bir EVM zanjirida ishlaydi; zanjirlarni hamyon ekranidan oʻzgartirasiz.</string>
+<string name="eth_scanning">Skanerlanmoqda…</string>
+<string name="eth_discover_existing_wallets">Mavjud hamyonlarni topish</string>
+<string name="eth_software_discover_caption">%1$s da tarixi boʻlgan Ethereum hisoblaringizni skanerlaydi, shunda avval yaratilgan hamyonlarni qayta qoʻsha olasiz.</string>
+<string name="eth_already_in_your_wallets">Allaqachon hamyonlaringizda</string>
+<string name="eth_adding">Qoʻshilmoqda…</string>
+<string name="eth_add_selected">Tanlanganlarni qoʻshish</string>
+<string name="eth_no_device_registered">Hali Ledger yoki xavfsizlik kaliti roʻyxatga olinmagan. Uning Ethereum hamyonini qoʻshish uchun bittasini roʻyxatga oling.</string>
+<string name="eth_add_new_device">Yangi qurilma qoʻshish</string>
+<string name="eth_account_zero">Hisob 0.</string>
+<string name="eth_hardware_account_in_use">%2$s dagi %1$s hisobi allaqachon hamyonlaringizda. Takrorlanmasligi uchun boshqasini tanlang.</string>
+<string name="eth_ledger_unlock_open_app">Ledger qulfini ochib, Ethereum ilovasini oching, keyin Hamyon qoʻshish tugmasini bosing.</string>
+<string name="eth_trezor_unlock">Trezor qulfini ochib, Hamyon qoʻshish tugmasini bosing.</string>
+<string name="eth_connect_device_approve">Qurilmani ulab, soʻrovlarni tasdiqlang, keyin Hamyon qoʻshish tugmasini bosing.</string>
+<string name="eth_connecting">Ulanmoqda…</string>
+<string name="eth_hardware_discover_caption">Bu qurilmada %1$s da tarixi boʻlgan Ethereum hisoblaringizni skanerlaydi, shunda avval yaratilgan hamyonlarni qayta qoʻsha olasiz.</string>
+<string name="eth_already_added_on_device">Bu telefonga allaqachon qoʻshilgan</string>
+<string name="eth_edit_chain">Zanjirni tahrirlash</string>
+<string name="eth_add_custom_chain">Maxsus zanjir qoʻshish</string>
+<string name="eth_custom_name_hint">Nomi (masalan, Aurora Mainnet)</string>
+<string name="eth_custom_chain_id_hint">Zanjir ID (masalan, 1313161554)</string>
+<string name="eth_custom_ticker_hint">Ticker (masalan, ETH)</string>
+<string name="eth_rpc_endpoint">RPC nuqtasi</string>
+<string name="eth_rpc_url_hint">https://mainnet.aurora.dev</string>
+<string name="eth_block_explorer_html">Blok explorer (HTML)</string>
+<string name="eth_explorer_url_hint">https://aurorascan.dev (ixtiyoriy)</string>
+<string name="eth_explorer_links_note">Manzillar va tranzaksiyalardagi \"Explorerda koʻrish\" havolalari uchun ishlatiladi.</string>
+<string name="eth_explorer_api_history">Explorer API (tranzaksiya tarixi)</string>
+<string name="eth_explorer_api_url_hint">https://api.aurorascan.dev/api (ixtiyoriy)</string>
+<string name="eth_api_key_optional">API kaliti (ixtiyoriy)</string>
+<string name="eth_save_changes">Oʻzgarishlarni saqlash</string>
+<string name="eth_add_chain">Zanjir qoʻshish</string>
+<string name="eth_add_erc20_token">ERC-20 token qoʻshish</string>
+<string name="eth_tokens_builtin_only_long">ERC-20 tokenlari har bir ichki zanjir uchun alohida boshqariladi. Token qoʻshish uchun ichki zanjirga (maxsus zanjirga emas) oʻting.</string>
+<string name="eth_contract_address_label">Kontrakt manzili (0x…)</string>
+<string name="eth_network_caption">Zanjir: %1$s</string>
+<string name="eth_testnet_catalog_note">%1$s testnet. Tasdiqlangan katalog faqat mainnet kontraktlarini qamraydi, shuning uchun testnet tokenlari doim maxsus yoʻlga tushadi.</string>
+<string name="eth_reading_metadata">Belgi, nomi, kasr xonalari zanjirdan oʻqilmoqda…</string>
+<string name="eth_badge_verified">Tasdiqlangan</string>
+<string name="eth_symbol">Belgi</string>
+<string name="eth_decimals">Kasr xonalari</string>
+<string name="eth_badge_detected">Zanjirda aniqlandi</string>
+<string name="eth_badge_not_in_catalog">Katalogda yoʻq</string>
+<string name="eth_custom_token_warning">Tasdiqlangan tokenlar siz sozlagan katalog metamaʼlumotlaridan foydalanadi (standart holatda Jupiter strict roʻyxati). Qoʻlda qoʻshilganlar uchun javobgarlik sizda, unga qiymat yuborishdan oldin mint manzilini ishonchli manba orqali qayta tekshirib oling.</string>
+<string name="eth_symbol_hint">Belgi (masalan, USDC)</string>
+<string name="eth_decimals_hint">Kasr xonalari (odatda 6 yoki 18)</string>
+<string name="eth_select_chain">Zanjirni tanlash</string>
+    <string name="eth_chain">Zanjir</string>
+<string name="eth_mainnets">Mainnet zanjirlari</string>
+<string name="eth_testnets">Testnet zanjirlari</string>
+<string name="eth_custom_section">Maxsus</string>
+<string name="eth_add_custom_network_ellipsis">Maxsus zanjir qoʻshish</string>
+<string name="eth_selected">Tanlangan</string>
+<string name="eth_chain_id_ticker">Zanjir ID %1$s · %2$s</string>
+<string name="eth_edit">Tahrirlash</string>
+<string name="eth_delete">Oʻchirish</string>
+<string name="eth_no_derived_address">Hamyonda hosil qilingan manzil yoʻq.</string>
+<string name="eth_scan_or_copy">Skanerlang yoki nusxalang. Bu manzilga yuborilgan hamma narsa shu hamyonga tushadi.</string>
+<string name="eth_copied">Nusxalandi</string>
+<string name="eth_copy_address">Manzilni nusxalash</string>
+<string name="eth_private_key_owns_address">Maxfiy kalitingiz bu manzilga har bir EVM zanjirida egalik qiladi. Zanjir: %1$s</string>
+<!-- i18n: "<ticker> (native)" asset-picker label; chain-neutral wording, so
+     shared by the Solana and Tron send screens too despite the eth_ key name
+     (kept to avoid re-keying an already-translated string). -->
+<string name="eth_asset_native">%1$s (native)</string>
+<string name="eth_ethereum_wallet">Yangi Ethereum hamyoni</string>
+<string name="eth_token">Token</string>
+<string name="eth_pay_to">Kimga toʻlash</string>
+<string name="eth_recipient_placeholder">0x… yoki vitalik.eth</string>
+<string name="eth_resolving_ens">ENS nomi aniqlanmoqda…</string>
+<string name="eth_resolves_to">Manzili: %1$s</string>
+<string name="eth_address_invalid">Manzil 0x va undan keyin 40 hex belgidan, yoki vitalik.eth kabi ENS nomidan iborat boʻlishi kerak.</string>
+<string name="eth_self_send_warning">Bu sizning oʻz manzilingiz. Oʻzingizga yuborish mablagʻni shu hamyon ichida koʻchiradi va baribir komissiya oladi.</string>
+<string name="eth_unit">Birlik</string>
+<string name="eth_network_fee">Tarmoq komissiyasi</string>
+<string name="eth_fetching_gas">Joriy gas narxlari olinmoqda…</string>
+<string name="eth_base_fee">Asosiy komissiya</string>
+<string name="eth_priority_tip">Ustuvorlik komissiyasi</string>
+<string name="eth_max_fee_per_gas">Gas uchun maks. komissiya</string>
+<string name="eth_gas_units">Gas birliklari</string>
+<string name="eth_max_network_fee">Maks. tarmoq komissiyasi</string>
+<string name="eth_gas_unavailable">Gas hisob-kitoblari mavjud emas. Sozlamalar → Tarmoqlar → Ethereum boʻlimida RPC-ni oʻzgartiring yoki Standart variantini sinab koʻring.</string>
+<string name="eth_review">Koʻrib chiqish</string>
+<string name="eth_worst_case_total">Koʻpi bilan toʻlaysiz</string>
+<string name="eth_worst_case_exceeds">Toʻlashingiz mumkin boʻlgan eng katta summa balansingizdan oshadi. Miqdorni kamaytiring yoki gas arzonlashishini kutib turing.</string>
+<string name="eth_retry_broadcast">Tarqatishni qayta urinish</string>
+<string name="eth_sign_using_device">Qurilma bilan imzolash</string>
+<string name="eth_confirm_on_device">Soʻralganda tranzaksiyani uskuna qurilmangizda tasdiqlang. Qurilma imzolashdan oldin qabul qiluvchini, qiymatni va gas chegarasini ekranda tekshiradi.</string>
+<string name="eth_signed_ready">Imzolandi, tarqatishga tayyor</string>
+<string name="eth_signed_body">Tranzaksiya imzolangan, lekin YUBORILMAGAN. Uni koʻrib chiqing, soʻng tarqating.</string>
+<string name="eth_broadcast_transaction">Tranzaksiyani tarqatish</string>
+<string name="eth_working">Bajarilmoqda…</string>
+<string name="eth_broadcast">Tarqatish</string>
+<string name="eth_device_not_registered">Bu hamyonni saqlaydigan qurilma endi roʻyxatda emas. Uni Sozlamalar, Qurilmalar boʻlimida qayta roʻyxatga oling.</string>
+<string name="eth_networks_overrides_note">Har bir Tron zanjirining oʻz TronGrid nuqtasi va TronScan Explorer nuqtasi bor. Hamyonlar zanjirlar boʻylab nuqta jihatidan mos; bu tanlagich faqat qaysi almashtiruvlar toʻplamini tahrirlayotganingizni oʻzgartiradi.</string>
+<string name="eth_manage_chains">Zanjirlarni boshqarish…</string>
+<string name="eth_json_rpc_url">JSON-RPC URL</string>
+<string name="eth_default_value">Standart: %1$s</string>
+<string name="eth_block_explorer">Blok explorer</string>
+<string name="eth_explorer_url">Explorer URL</string>
+<string name="eth_explorer_api_history_short">Explorer API (tx tarixi)</string>
+<string name="eth_etherscan_family_url">Etherscan turkumi API URL</string>
+<string name="eth_none_history_disabled">yoʻq (tarix oʻchirilgan)</string>
+<string name="eth_explorer_api_key">Explorer API kaliti</string>
+<string name="eth_explorer_key_note">Ayrim explorerlar yuqori soʻrov chegarasi uchun har bir hisobga alohida kalit talab qiladi.</string>
+<string name="eth_ens_gateway">ENS shlyuzi</string>
+<string name="eth_mainnet_rpc_for_ens">ENS qidiruvi uchun Mainnet JSON-RPC</string>
+<string name="eth_ens_note">ENS qidiruvlari doim Ethereum mainnetda ishlaydi. Boʻsh qoldirilsa yuqoridagi mainnet RPC ishlatiladi.</string>
+<string name="eth_token_catalog">Token katalogi</string>
+<string name="eth_tokenlist_url">TokenList URL</string>
+<string name="eth_catalog_last_refreshed">%1$s oldin yangilangan, %2$s tasdiqlangan token keshda.</string>
+<string name="eth_not_yet_fetched">Hali olinmadi.</string>
+<!-- i18n: "Refresh now" result status, chain-neutral so the Ethereum and Tron
+     token-catalog settings screens share one copy. -->
+<string name="wallet_catalog_refreshed_now">%1$s token yangilandi.</string>
+<string name="eth_refreshing">Yangilanmoqda…</string>
+<string name="eth_refresh_now">Darhol yangilash</string>
+<string name="eth_token_logos">Token logotiplari</string>
+<string name="eth_logo_url_template">Logotip shabloni</string>
+<string name="eth_logo_note">{chain} + {address} oʻrin egalaridan foydalanadi. Boʻsh qoldirilsa Trust Wallet standarti tiklanadi.</string>
+<string name="eth_advanced">Qoʻshimcha</string>
+<string name="eth_wc_relay">Oʻz serveringizdagi WalletConnect relay</string>
+<string name="net_wc_relay_title">WalletConnect Relay</string>
+<string name="eth_wc_relay_placeholder">relay.walletconnect.com</string>
+<string name="eth_wc_relay_note">Standart WalletConnect relayi ishlatilishi uchun boʻsh qoldiring. Faqat host (masalan, relay.example.com). Barcha tarmoqlarga taalluqli; ilova keyingi ishga tushganda kuchga kiradi.</string>
+<string name="eth_saved">Saqlandi</string>
+<string name="eth_contract">Kontrakt</string>
+<string name="eth_copy_contract_address">Kontrakt manzilini nusxalash</string>
+<string name="eth_no_transactions">Hozircha tranzaksiyalar yoʻq</string>
+<string name="eth_history_needs_explorer">Tarix bu zanjir uchun blok explorer API-sini talab qiladi. Sozlamalar → Ethereum boʻlimida belgilang.</string>
+<string name="eth_contract_creation">Kontrakt yaratish</string>
+<string name="eth_received">Qabul qilindi</string>
+<string name="eth_sent">Yuborildi</string>
+<string name="eth_failed">Muvaffaqiyatsiz</string>
+<string name="eth_receiving_pending">Qabul qilinmoqda (kutilmoqda)</string>
+<string name="eth_sending_pending">Yuborilmoqda (kutilmoqda)</string>
+<string name="eth_last_sync">Oxirgi sinxronlash %1$s</string>
+<string name="eth_identity_locked">Shaxs qulflangan</string>
+<string name="eth_identity_locked_body">Bu dasturiy hamyonni oʻqish uchun Shaxs boʻlimidan qulfni oching.</string>
+<string name="eth_wallet_orphaned">Hamyon boshqa shaxsga tegishli</string>
+<string name="eth_wallet_orphaned_body">Bu hamyon boshqa shaxs ostida yaratilgan (masalan, tiklash iborasi kirmagan zaxira nusxadan tiklangan), shuning uchun u tranzaksiyalarni imzolay olmaydi. Undan foydalanish uchun uni yaratgan zaxira nusxani tiklang. Eʼtibor bering, tiklash bu telefondagi hamma narsani almashtiradi (tiklash iborasi, guvohnomalar, hamyonlar va sozlamalar). Aks holda uni olib tashlashingiz mumkin; mablagʻi zanjirda qoladi.</string>
+<string name="eth_no_wallet_yet">Hozircha Ethereum hamyoni yoʻq</string>
+<string name="eth_add_an_ethereum_wallet">Ethereum hamyoni qoʻshish</string>
+<string name="eth_tokens_builtin_only">ERC-20 tokenlari har bir ichki zanjir uchun alohida boshqariladi. Token qoʻshish uchun ichki zanjirga oʻting.</string>
+<string name="eth_no_tokens_yet">Hozircha ERC-20 tokenlar yoʻq.</string>
+<string name="eth_loading">Yuklanmoqda…</string>
+<string name="eth_fund_wallet_history">Tarixni koʻrish uchun bu hamyonga mablagʻ kiriting.</string>
+<string name="eth_ethereum_wallets">Ethereum hamyonlari</string>
+
+    <!-- sol -->
+<string name="sol_no_active_wallet">Faol Solana hamyoni yoʻq.</string>
+<string name="sol_software_account">Dasturiy · Hisob %1$s</string>
+<string name="sol_create_identity_first">Avval shaxs yarating (Shaxs boʻlimi), shundan soʻng Solana hamyoningiz tiklash iborangizdan hosil qilinadi.</string>
+<string name="sol_rpc_unreachable">Solana RPC-ga ulanib boʻlmadi. Ommaviy nuqta koʻpincha soʻrovlarni cheklaydi; yuqoridagi klasterni oʻzgartiring yoki Sozlamalar boʻlimida maxsus RPC belgilang.</string>
+<string name="sol_sol_ticker">SOL</string>
+<string name="sol_last_sync">Oxirgi sinxronlash %1$s</string>
+<string name="sol_no_spl_tokens">%1$s da kuzatilayotgan SPL tokenlar yoʻq.</string>
+    <plurals name="sol_unrecognized_tokens">
+        <item quantity="one">%1$s tanilmagan token bor. Uni mint boʻyicha import qilish uchun Token qoʻshish dan foydalaning.</item>
+        <item quantity="other">%1$s tanilmagan token bor. Birini mint boʻyicha import qilish uchun Token qoʻshish dan foydalaning.</item>
+    </plurals>
+<string name="sol_recent_activity">Soʻnggi harakatlar</string>
+<string name="sol_no_recent_transactions">Soʻnggi tranzaksiyalar yoʻq</string>
+<string name="sol_fund_wallet_to_see_activity">Harakatlarni koʻrish uchun bu hamyonga mablagʻ kiriting.</string>
+<string name="sol_status_failed">Muvaffaqiyatsiz</string>
+<string name="sol_status_confirmed">Tasdiqlandi</string>
+<string name="sol_status_pending">Kutilmoqda</string>
+<string name="sol_test_cluster_no_value">Test klaster (bozor qiymati yoʻq)</string>
+<string name="sol_refreshing">Yangilanmoqda…</string>
+<string name="sol_synced">Sinxronlandi</string>
+<string name="sol_refresh">Yangilash</string>
+<string name="sol_token">Token</string>
+<string name="sol_contract">Kontrakt</string>
+<string name="sol_cluster">Klaster</string>
+<string name="sol_symbol">Belgi</string>
+<string name="sol_decimals">Kasr xonalari</string>
+<string name="sol_mint">Mint</string>
+<string name="sol_copy_mint_address">Mint manzilini nusxalash</string>
+<string name="sol_add_spl_token">SPL token qoʻshish</string>
+<string name="sol_cluster_label">Klaster: %1$s</string>
+<string name="sol_mint_address_base58">Mint manzili (base58)</string>
+<string name="sol_look_up">Qidirish</string>
+<string name="sol_error_prefix">Xato: %1$s</string>
+<string name="sol_activity">Harakatlar</string>
+<string name="sol_no_transactions_cluster">Bu klasterda hozircha tranzaksiyalar yoʻq.</string>
+<string name="sol_receive_sol">SOL qabul qilish</string>
+<string name="sol_receive_description">%1$s da SOL yoki har qanday SPL tokenni bu manzilga yuboring.</string>
+<string name="sol_copy_address">Manzilni nusxalash</string>
+<string name="sol_solana_settings">Solana sozlamalari</string>
+<string name="sol_default_rpc">Standart RPC: %1$s</string>
+<string name="sol_rpc_override">RPC almashtirish (%1$s)</string>
+<string name="sol_default_explorer">Standart explorer: %1$s</string>
+<string name="sol_explorer_override">Explorer oʻzgartirilgan (%1$s)</string>
+<string name="sol_verified_token_catalog_url">Tasdiqlangan tokenlar katalogi URL</string>
+<string name="sol_token_list_url">Token roʻyxati URL</string>
+<string name="sol_saved">Saqlandi</string>
+<string name="sol_solana_wallets">Solana hamyonlari</string>
+<string name="sol_add_wallet">Hamyon qoʻshish</string>
+<string name="sol_no_wallet_yet">Hozircha Solana hamyoni yoʻq</string>
+<string name="sol_available_sol">Mavjud: %1$s</string>
+<string name="sol_available_token">Mavjud: %1$s %2$s</string>
+<string name="sol_rent_exempt_caption">Diqqat: Solana butunlay yangi hisobni ochish uchun kamida 0.00089088 SOL talab qiladi (ijaradan ozodlik). Agar bu qabul qiluvchi hali mavjud boʻlmasa, tarmoq oʻtkazmani rad etadi.</string>
+<string name="sol_hardware_device">Uskuna qurilma</string>
+<string name="sol_recipient">Qabul qiluvchi</string>
+<string name="sol_recipient_placeholder">Solana manzili yoki name.sol</string>
+<string name="sol_resolving_name">.sol nomi aniqlanmoqda…</string>
+<string name="sol_resolves_to">Manzili: %1$s</string>
+<string name="sol_invalid_address">Yaroqli Solana base58 manzili yoki name.sol emas.</string>
+<string name="sol_unit">Birlik</string>
+<string name="sol_advanced">Qoʻshimcha</string>
+<string name="sol_hide_priority_fee">Ustuvorlik komissiyasini yashirish</string>
+<string name="sol_show_priority_fee">Ustuvorlik komissiyasini koʻrsatish</string>
+<string name="sol_priority_fee_label">Ustuvorlik komissiyasi (hisoblash birligiga mikro-lamports)</string>
+<string name="sol_priority_fee_help">Tiqilinch vaqtida tranzaksiya ustuvorligini oshiradi. Oddiy yuborishlar uchun 0 yetarli. Tiqilinchdagi odatiy qiymatlar: 10000 dan 100000 gacha.</string>
+<string name="sol_review">Koʻrib chiqish</string>
+<string name="sol_pay_to">Kimga toʻlash</string>
+<string name="sol_network_fee">Tarmoq komissiyasi</string>
+<!-- i18n: priority-fee review-row value. "µ-lamports / CU" (micro-lamports per
+     compute unit) is Solana's own unit abbreviation, kept English. -->
+<string name="sol_priority_fee_default">standart (ustuvorliksiz)</string>
+<string name="sol_priority_fee_value">%1$s µ-lamports / CU</string>
+<string name="sol_broadcast_failed">Tarqatish amalga oshmadi</string>
+<string name="sol_send_failed">Yuborish muvaffaqiyatsiz</string>
+<string name="sol_retry_broadcast">Tarqatishni qayta urinish</string>
+<string name="sol_sign_using_device">Qurilma bilan imzolash</string>
+<string name="sol_signed_ready">Imzolandi, tarqatishga tayyor</string>
+<string name="sol_signed_ready_body">Tranzaksiya imzolangan, lekin YUBORILMAGAN. Uni koʻrib chiqing, soʻng tarqating.</string>
+<string name="sol_broadcast_transaction">Tranzaksiyani tarqatish</string>
+<string name="sol_building_signing_broadcasting">Yaratilmoqda, imzolanmoqda va tarqatilmoqda…</string>
+<string name="sol_sent">Yuborildi</string>
+<string name="sol_copy_signature">Imzoni nusxalash</string>
+<string name="sol_scan_address">Solana manzilini skanerlash</string>
+<string name="sol_add_solana_wallet">Solana hamyoni qoʻshish</string>
+<string name="sol_software_needs_identity">Dasturiy hamyonlar asosiy seedingizdan hosil boʻladi va shaxsingiz qulfi ochilgan boʻlishi kerak. Qulfni Shaxs boʻlimida oching yoki Manbani Uskunaga oʻzgartiring.</string>
+<string name="sol_account_in_use">%1$s hisobi allaqachon hamyonlaringizda. Takrorlanmasligi uchun boshqasini tanlang.</string>
+<string name="sol_setting_up">Sozlanmoqda…</string>
+<string name="sol_same_wallet_every_cluster">Xuddi shu hamyon har bir Solana klasterida ishlaydi; zanjirlarni hamyon ekranidan oʻzgartirasiz.</string>
+<string name="sol_scanning_inline">Skanerlanmoqda…</string>
+<string name="sol_discover_existing_inline">Mavjud hamyonlarni topish</string>
+<string name="sol_software_discover_help">%1$s da tarixi boʻlgan Solana hisoblaringizni skanerlaydi, shunda avval yaratilgan hamyonlarni qayta qoʻsha olasiz.</string>
+<string name="sol_already_in_wallets">Allaqachon hamyonlaringizda</string>
+<string name="sol_adding">Qoʻshilmoqda…</string>
+<string name="sol_add_selected">Tanlanganlarni qoʻshish</string>
+<string name="sol_no_device_registered">Hali Ledger yoki xavfsizlik kaliti roʻyxatga olinmagan. Uning Solana hamyonini qoʻshish uchun bittasini roʻyxatga oling.</string>
+<string name="sol_add_new_device">Yangi qurilma qoʻshish</string>
+<string name="sol_account_zero">Hisob 0.</string>
+<string name="sol_account_on_device_in_use">%2$s dagi %1$s hisobi allaqachon hamyonlaringizda. Takrorlanmasligi uchun boshqasini tanlang.</string>
+<string name="sol_unlock_ledger">Ledger qulfini ochib, Solana ilovasini oching, keyin Hamyon qoʻshish tugmasini bosing.</string>
+<string name="sol_unlock_trezor">Trezor qulfini ochib, Hamyon qoʻshish tugmasini bosing.</string>
+<string name="sol_connect_device">Qurilmani ulab, soʻrovlarni tasdiqlang, keyin Hamyon qoʻshish tugmasini bosing.</string>
+<string name="sol_connecting">Ulanmoqda…</string>
+<string name="sol_hardware_discover_help">Bu qurilmada %1$s da tarixi boʻlgan Solana hisoblaringizni skanerlaydi, shunda avval yaratilgan hamyonlarni qayta qoʻsha olasiz.</string>
+<string name="sol_already_added_device">Bu telefonga allaqachon qoʻshilgan</string>
+
+    <!-- ln -->
+<string name="ln_lightning_settings">Lightning sozlamalari</string>
+<string name="ln_lndhub_accounts">LNDHub hisoblari</string>
+<string name="ln_settings_accounts_note">Har bir hisob bitta LNDHub bilan mos hisob maʼlumotlari toʻplami (server URL + foydalanuvchi nomi + parol). Bir nechta hisob qoʻllab-quvvatlanadi; qaysi biri faol boʻlishini Lightning hamyonining hisob tanlagichida oʻzgartirasiz. Har bir hisob uchun server URL va TLS tekshiruvi kaliti (Lightningdagi RPC/explorer almashtiruvining muqobili) Hisobni tahrirlash ekranida joylashgan.</string>
+<string name="ln_manage_accounts">Hisoblarni boshqarish</string>
+<string name="ln_security">Xavfsizlik</string>
+<string name="ln_security_note">Lightning parollari bu telefonning kalit ombori (StrongBox/TEE) ichida qulflanadi. Hisob metamaʼlumotlari (yorliq, server, foydalanuvchi nomi) sozlamalar zaxira nusxasiga kiritiladi; parollar hech qachon eksport qilinmaydi.</string>
+<string name="ln_receive_lightning">Lightning qabul qilish</string>
+<string name="ln_invoice">Hisob-faktura</string>
+<string name="ln_amount_sat">Miqdor (sat)</string>
+<string name="ln_amount_any">0 (har qanday)</string>
+<string name="ln_memo_optional">Izoh (ixtiyoriy)</string>
+<string name="ln_amountless_note">Miqdorsiz hisob-faktura uchun miqdorni 0 qoldiring. Toʻlovchi toʻlash vaqtida miqdorni tanlaydi.</string>
+<string name="ln_create_invoice">Hisob-faktura yaratish</string>
+<string name="ln_bolt11">BOLT11</string>
+<string name="ln_copy_invoice">Hisob-fakturani nusxalash</string>
+<string name="ln_error_prefix">Xato: %1$s</string>
+<string name="ln_send_lightning">Lightning orqali yuborish</string>
+<string name="ln_invoice_or_lnurl">Hisob-faktura yoki LNURL</string>
+<string name="ln_send_placeholder">lnbc…, lnurl1… yoki you@domain.tld</string>
+<string name="ln_send_supporting">BOLT11 hisob-fakturalari darhol toʻlanadi. LNURL manzillari avval olinadi; beruvchi ruxsat etgan oraliqdan miqdorni siz tanlaysiz.</string>
+<string name="ln_lightning_payment">Lightning toʻlovi</string>
+<string name="ln_lnurl_details">LNURL tafsilotlari</string>
+<string name="ln_min">Min.</string>
+<string name="ln_max">Maks.</string>
+<string name="ln_sat_value">%1$s sat</string>
+<string name="ln_comment_optional_max">Izoh (ixtiyoriy, maks. %1$s belgi)</string>
+<string name="ln_pay">Toʻlash</string>
+<string name="ln_routing_payment">Toʻlov yoʻnaltirilmoqda…</string>
+<string name="ln_paid">Toʻlangan</string>
+<string name="ln_fee">Komissiya</string>
+<string name="ln_preimage">Preimage</string>
+<string name="ln_preimage_value">%1$s…</string>
+<string name="ln_scan_invoice_or_lnurl">Hisob-faktura yoki LNURL-ni skanerlash</string>
+<string name="ln_withdraw_lnurl">Yechib olish (LNURL)</string>
+<string name="ln_withdraw_voucher">Vaucherni yechib olish</string>
+<string name="ln_withdraw_voucher_label">lnurl1… yechib olish vaucheri</string>
+<string name="ln_paste">Qoʻyish</string>
+<string name="ln_withdraw_note">LNURL-withdraw vaucherini skanerlang yoki qoʻying. Bu hisobda hisob-faktura yaratilib, vaucherga yuboriladi, shunda beruvchi mablagʻni shu hisobga oʻtkazadi.</string>
+<string name="ln_min_sat">Min.: %1$s sat</string>
+<string name="ln_max_sat">Maks.: %1$s sat</string>
+<string name="ln_withdraw">Yechib olish</string>
+<string name="ln_submitting">Yuborilmoqda…</string>
+<string name="ln_withdraw_submitted">Yechib olish yuborildi</string>
+<string name="ln_withdraw_submitted_note">Beruvchi hisob-fakturangizni toʻlayapti. Marshrutlanganidan soʻng balansingizda paydo boʻladi.</string>
+<string name="ln_lightning_accounts">Lightning hisoblari</string>
+<string name="ln_add_account">Hisob qoʻshish</string>
+<string name="ln_no_account_yet">Hozircha Lightning hisobi yoʻq</string>
+<!-- i18n: account-subtitle badge shown when the LNDHub server's TLS check is
+     disabled ("TLS" stays English, like NFC/USB-C elsewhere). -->
+<string name="ln_insecure_tls_badge">himoyalanmagan TLS</string>
+<string name="ln_add_lightning_account">Lightning hisobi qoʻshish</string>
+<string name="ln_import">Import</string>
+<string name="ln_import_note">lndhub:// ulanish URL manzilini skanerlang yoki qoʻying. Bu amalda BlueWallet standarti boʻlib, Zeus, LNbits (LNDHub kengaytmasi), Alby va boshqalar tomonidan eksport qilinadi. Import qilingan qiymatlar quyidagi maydonlarni toʻldiradi; saqlash uchun Hisob qoʻshish tugmasiga teging.</string>
+<string name="ln_scan_lndhub_qr">lndhub:// QR-ni skanerlash</string>
+<string name="ln_paste_lndhub_url">lndhub:// URL-ni qoʻying</string>
+<string name="ln_server_credentials">Serverga kirish</string>
+<string name="ln_label_hint">Yorliq (masalan, Shaxsiy hub)</string>
+<string name="ln_server_url">Server URL (https://...)</string>
+<string name="ln_username">Foydalanuvchi nomi</string>
+<string name="ln_validate_tls">TLS sertifikatini tekshirish</string>
+<string name="ln_tls_note">TLS tekshiruvini faqat hubingiz siz ishonadigan oʻzi imzolagan sertifikatdan foydalansa oʻchiring.</string>
+<string name="ln_scan_lndhub_qr_title">lndhub:// QR-ni skanerlang</string>
+<string name="ln_scan_lndhub_qr_note">LNDHub ulanish QR kodiga toʻgʻrilang (masalan, LNbits -&gt; LNDHub kengaytmasi yoki BlueWallet/Zeus eksporti).</string>
+<string name="ln_edit_account">Hisobni tahrirlash</string>
+<string name="ln_server_value">Server: %1$s</string>
+<string name="ln_username_value">Foydalanuvchi nomi: %1$s</string>
+<string name="ln_rotate_password">Parolni almashtirish</string>
+<string name="ln_new_password">Yangi parol (hozirgisini qoldirish uchun boʻsh qoldiring)</string>
+<string name="ln_no_account">Hisob yoʻq</string>
+<string name="ln_switch_account">Hisobni oʻzgartirish</string>
+<string name="ln_no_account_subtitle">Lightning orqali yuborish va qabul qilish uchun LNDHub hisobini qoʻshing.</string>
+<string name="ln_synced">Sinxronlandi</string>
+<string name="ln_sync_error">Sinxronlash xatosi</string>
+<string name="ln_recent_payments">Soʻnggi toʻlovlar</string>
+<string name="ln_no_payments_yet">Hozircha toʻlovlar yoʻq</string>
+<string name="ln_no_payments_subtitle">Yuborilgan va qabul qilingan Lightning toʻlovlaringiz shu yerda koʻrinadi.</string>
+<string name="ln_outgoing_payment">Chiquvchi toʻlov</string>
+<string name="ln_incoming_payment">Kiruvchi toʻlov</string>
+<string name="ln_fee_value">komissiya %1$s sat</string>
+<!-- i18n: signed satoshi amount on a history row; %1$s is "+" or "-". -->
+<string name="ln_amount_sat_signed">%1$s%2$s sat</string>
+
+    <!-- trx -->
+    <string name="trx_account_in_use">%1$s hisobi allaqachon hamyonlaringizda. Takrorlanmasligi uchun boshqasini tanlang.</string>
+    <string name="trx_account_on_device_in_use">%2$s dagi %1$s hisobi allaqachon hamyonlaringizda. Takrorlanmasligi uchun boshqasini tanlang.</string>
+    <string name="trx_account_zero">Hisob 0.</string>
+    <string name="trx_add_a_wallet">Tron hamyoni qoʻshish</string>
+    <string name="trx_add_as_custom">Maxsus sifatida qoʻshish…</string>
+    <string name="trx_add_new_device">Yangi qurilma qoʻshish</string>
+    <string name="trx_add_selected">Tanlanganlarni qoʻshish</string>
+    <string name="trx_add_token_footer">Tasdiqlangan tokenlar siz sozlagan katalog metamaʼlumotlaridan foydalanadi (standart holatda Jupiter strict roʻyxati). Qoʻlda qoʻshilganlar uchun javobgarlik sizda, unga qiymat yuborishdan oldin mint manzilini ishonchli manba orqali qayta tekshirib oling.</string>
+    <string name="trx_add_trc20_token">TRC-20 token qoʻshish</string>
+    <string name="trx_add_tron_wallet">Tron hamyoni qoʻshish</string>
+    <string name="trx_add_wallet">Hamyon qoʻshish</string>
+    <string name="trx_adding">Qoʻshilmoqda…</string>
+    <string name="trx_advanced">Qoʻshimcha</string>
+    <string name="trx_already_added_device">Bu telefonga allaqachon qoʻshilgan</string>
+    <string name="trx_already_in_wallets">Allaqachon hamyonlaringizda</string>
+    <string name="trx_block_explorer">Blok explorer</string>
+    <string name="trx_broadcast">Tarqatish</string>
+    <string name="trx_broadcast_relative">%1$s oldin tarqatildi</string>
+    <string name="trx_broadcast_transaction">Tranzaksiyani tarqatish</string>
+    <string name="trx_catalog_url">Katalog URL</string>
+    <string name="trx_connect_device_prompt">Qurilmani ulab, soʻrovlarni tasdiqlang, keyin Hamyon qoʻshish tugmasini bosing.</string>
+    <string name="trx_connecting">Ulanmoqda…</string>
+    <string name="trx_contract">Kontrakt</string>
+    <string name="trx_contract_address_label">Kontrakt manzili (T bilan boshlanadi)</string>
+    <string name="trx_copied">Nusxalandi</string>
+    <string name="trx_copy_address">Manzilni nusxalash</string>
+    <string name="trx_copy_contract_address">Kontrakt manzilini nusxalash</string>
+    <string name="trx_decimals">Kasr xonalari</string>
+    <string name="trx_decimals_hint">Kasr xonalari (odatda 6 yoki 18)</string>
+    <string name="trx_default_value">Standart: %1$s</string>
+    <string name="trx_deriving_address">Manzil hosil qilinmoqda…</string>
+    <string name="trx_detected_on_chain">Zanjirda aniqlandi</string>
+    <string name="trx_discover_existing_wallets">Mavjud hamyonlarni topish</string>
+    <string name="trx_explorer_url">Explorer URL</string>
+    <string name="trx_failed">Muvaffaqiyatsiz</string>
+    <string name="trx_fee_at_most">≤ %1$s TRX</string>
+    <string name="trx_fee_limit_help">Energiya / tarmoqli kenglik uchun yoqishga tayyor maksimal TRX. Oddiy oʻtkazma uchun 1 TRX yetarli; TRC-20 oʻtkazmalariga 10 dan 100 gacha kerak boʻlishi mumkin.</string>
+    <string name="trx_fee_limit_trx">Komissiya chegarasi (TRX)</string>
+    <string name="trx_fund_wallet_history">Tarixni koʻrish uchun bu hamyonga mablagʻ kiriting.</string>
+    <string name="trx_hardware_discover_help">Bu qurilmada %1$s da tarixi boʻlgan Tron hisoblaringizni skanerlaydi, shunda avval yaratilgan hamyonlarni qayta qoʻsha olasiz.</string>
+    <string name="trx_identity_locked">Shaxs qulflangan</string>
+    <string name="trx_identity_locked_body">Bu dasturiy hamyonni oʻqish uchun Shaxs boʻlimidan qulfni oching.</string>
+    <string name="trx_ignore">Eʼtiborsiz qoldirish</string>
+    <string name="trx_invalid_tron_address">Notoʻgʻri Tron base58check manzili.</string>
+    <string name="trx_last_refreshed">%1$s oldin yangilangan, %2$s tasdiqlangan token keshda.</string>
+    <string name="trx_last_sync">Oxirgi sinxronlash %1$s</string>
+    <string name="trx_loading">Yuklanmoqda…</string>
+    <string name="trx_logo_base_url">Logotip asosiy URL</string>
+    <string name="trx_network_fee">Tarmoq komissiyasi</string>
+    <string name="trx_network_label">Zanjir: %1$s</string>
+    <string name="trx_network_settings_help">Har bir Tron zanjirining oʻz TronGrid nuqtasi va TronScan Explorer nuqtasi bor. Hamyonlar zanjirlar boʻylab nuqta jihatidan mos; bu tanlagich faqat qaysi almashtiruvlar toʻplamini tahrirlayotganingizni oʻzgartiradi.</string>
+    <string name="trx_no_device_registered">Hali Ledger yoki xavfsizlik kaliti roʻyxatga olinmagan. Uning Tron hamyonini qoʻshish uchun bittasini roʻyxatga oling.</string>
+    <string name="trx_no_transactions_yet">Hozircha tranzaksiyalar yoʻq</string>
+    <string name="trx_no_trc20_tokens">Hozircha TRC-20 tokenlar yoʻq.</string>
+    <string name="trx_no_wallet_yet">Hozircha Tron hamyoni yoʻq</string>
+    <string name="trx_not_in_catalog">Katalogda yoʻq</string>
+    <string name="trx_not_yet_fetched">Hali olinmadi.</string>
+    <string name="trx_open_in_tronscan">TronScanda ochish</string>
+    <string name="trx_pay_to">Kimga toʻlash</string>
+    <string name="trx_pending">Kutilmoqda</string>
+    <string name="trx_private_key_owns_address">Maxfiy kalitingiz bu manzilga Tron bilan mos barcha zanjirlarda egalik qiladi.</string>
+    <string name="trx_reading_onchain">Belgi, nomi, kasr xonalari zanjirdan oʻqilmoqda…</string>
+    <string name="trx_recipient">Qabul qiluvchi</string>
+    <string name="trx_refresh_now">Darhol yangilash</string>
+    <string name="trx_refreshing">Yangilanmoqda…</string>
+    <string name="trx_retry_broadcast">Tarqatishni qayta urinish</string>
+    <string name="trx_review">Koʻrib chiqish</string>
+    <string name="trx_rpc_endpoint">RPC nuqtasi</string>
+    <string name="trx_same_wallet_all_networks">Xuddi shu hamyon har bir Tron zanjirida ishlaydi; zanjirlarni hamyon ekranidan oʻzgartirasiz.</string>
+    <string name="trx_saved">Saqlandi</string>
+    <string name="trx_scan_or_copy">Skanerlang yoki nusxalang. Bu manzilga yuborilgan hamma narsa shu hamyonga tushadi.</string>
+    <string name="trx_scanning">Skanerlanmoqda…</string>
+    <string name="trx_setting_up">Sozlanmoqda…</string>
+    <string name="trx_sign_using_device">Qurilma bilan imzolash</string>
+    <string name="trx_signed_ready">Imzolandi, tarqatishga tayyor. Tranzaksiya imzolangan, lekin YUBORILMAGAN. Uni koʻrib chiqing, soʻng tarqating.</string>
+    <string name="trx_software_discover_help">%1$s da tarixi boʻlgan Tron hisoblaringizni skanerlaydi, shunda avval yaratilgan hamyonlarni qayta qoʻsha olasiz.</string>
+    <string name="trx_software_locked_help">Dasturiy hamyonlar asosiy seedingizdan hosil boʻladi va shaxsingiz qulfi ochilgan boʻlishi kerak. Qulfni Shaxs boʻlimida oching yoki Manbani Uskunaga oʻzgartiring.</string>
+    <string name="trx_symbol">Belgi</string>
+    <string name="trx_symbol_hint">Belgi (masalan, USDT)</string>
+    <string name="trx_t_prefixed_address">T bilan boshlanadigan manzil</string>
+    <string name="trx_testnet_catalog_help">%1$s Tron testneti. Katalog faqat mainnet kontraktlarini qamraydi, shuning uchun testnet tokenlari doim maxsus yoʻlga tushadi.</string>
+    <string name="trx_token">Token</string>
+    <string name="trx_token_catalog">Token katalogi</string>
+    <string name="trx_token_logos">Token logotiplari</string>
+    <string name="trx_tron_wallet">Tron hamyoni</string>
+    <string name="trx_tron_wallets">Tron hamyonlari</string>
+    <string name="trx_trongrid_url">TronGrid URL</string>
+    <string name="trx_unit">Birlik</string>
+    <string name="trx_unknown_tokens_detected">Nomaʼlum tokenlar aniqlandi</string>
+    <string name="trx_unknown_tokens_help">Bu kontraktlar tasdiqlangan katalogda yoʻq. Faqat ishonchli manba bilan solishtirib tekshirgandan keyin qoʻshing.</string>
+    <string name="trx_unlock_ledger_tron">Ledger qulfini ochib, Tron ilovasini oching, keyin Hamyon qoʻshish tugmasini bosing.</string>
+    <string name="trx_unlock_trezor">Trezor qulfini ochib, Hamyon qoʻshish tugmasini bosing.</string>
+    <string name="trx_verified">Tasdiqlangan</string>
+
+    <!-- walletcommon -->
+<string name="wallet_add_wallet">Hamyon qoʻshish</string>
+<string name="wallet_discover_wallets">Hamyonlarni topish</string>
+<!-- i18n: Wallet-tab network row subtitle: "<network name> · <n wallets>". -->
+<string name="wallet_network_subtitle">%1$s · %2$s</string>
+<string name="wallet_wake_device_hint">%1$s qurilmangizni uygʻotib, soʻrov paydo boʻlganda uni tasdiqlang, soʻng Davom etish tugmasiga teging. Yashirin hamyon parol iborasi boshqa hamyonni ochadi, shuning uchun u qoʻshishga ham, topishga ham taalluqli.</string>
+<string name="wallet_messages">Xabarlar</string>
+<string name="wallet_sign_message">Xabarni imzolash</string>
+<string name="wallet_signing_address">Imzolovchi manzil</string>
+<string name="wallet_add_wallet_ellipsis">Hamyon qoʻshish…</string>
+<string name="wallet_manage_wallets_ellipsis">Hamyonlarni boshqarish…</string>
+<string name="wallet_verify_message">Xabarni tekshirish</string>
+<string name="wallet_prepare_device">Qurilmani tayyorlash</string>
+<string name="wallet_signing">Imzolash</string>
+<string name="wallet_waiting_for_device">%1$s kutilmoqda… qurilmada tasdiqlang.</string>
+<string name="wallet_hidden_wallet">Yashirin hamyon</string>
+<string name="wallet_hidden_wallet_passphrase">Yashirin hamyon parol iborasi</string>
+<string name="wallet_reenter_hidden_passphrase">Imzolash uchun bu yashirin hamyonning parol iborasini qayta kiriting. U hech qachon saqlanmaydi.</string>
+<string name="wallet_manage_wallets">Hamyonlarni boshqarish</string>
+<string name="wallet_account_number">Hisob #%1$s</string>
+
+    <!-- i18n: default wallet label used when the user leaves the name field
+         blank on Add Wallet, shared by all four chains (Bitcoin/Ethereum/
+         Solana/Tron are proper nouns passed as %1$s, never translated). The
+         second form prefixes the hardware device's own label (%1$s). -->
+    <string name="wallet_default_label">%1$s #%2$s</string>
+    <string name="wallet_default_label_device">%1$s %2$s #%3$s</string>
+    <string name="wallet_syncing">Sinxronlanmoqda…</string>
+<string name="wallet_refresh">Yangilash</string>
+<string name="wallet_explorer">Explorer</string>
+<string name="wallet_tap_plus_to_add">Qoʻshish uchun + ni bosing.</string>
+<string name="wallet_active">Faol</string>
+<string name="wallet_rename">Nomini oʻzgartirish</string>
+<string name="wallet_switch_network">Zanjirni oʻzgartirish</string>
+<string name="wallet_asset">Aktiv</string>
+<string name="wallet_paste">Qoʻyish</string>
+<string name="wallet_scan_qr">QR skanerlash</string>
+<string name="wallet_pick_from_contacts">Kontaktlardan tanlash</string>
+<string name="wallet_passphrase">Parol iborasi</string>
+
+    <!-- i18n: the Trezor hidden-wallet passphrase chip choices (ADR-0033):
+         Standard / opened on the device itself / typed on this phone. -->
+    <string name="wallet_hidden_selection_standard">Yoʻq</string>
+    <string name="wallet_hidden_selection_on_device">Qurilmada</string>
+    <string name="wallet_hidden_selection_type_here">Bu yerda kiritish</string>
+<string name="wallet_hide_passphrase">Parol iborasini yashirish</string>
+<string name="wallet_show_passphrase">Parol iborasini koʻrsatish</string>
+<string name="wallet_source">Manba</string>
+<string name="wallet_software">Dasturiy</string>
+<string name="wallet_hardware">Uskuna</string>
+<string name="wallet_device">Qurilma</string>
+<string name="wallet_device_label_kind">%1$s (%2$s)</string>
+<string name="wallet_account_label">Hisob</string>
+<string name="wallet_decrease">Kamaytirish</string>
+<string name="wallet_increase">Oshirish</string>
+<string name="wallet_wallet_actions">Hamyon amallari</string>
+    <!-- Passport single card (ADR-0039) -->
+    <string name="passport_title">Pasport</string>
+    <string name="passport_share_qr">QR ulashish</string>
+    <string name="passport_action_share">Ulashish</string>
+    <string name="passport_action_advanced">Qoʻshimcha</string>
+    <string name="passport_show_details">Pasport tafsilotlarini koʻrsatish</string>
+    <string name="passport_hide_details">Pasport tafsilotlarini yashirish</string>
+    <string name="passport_issued_by">%1$s bergan</string>
+    <string name="passport_number_label">Pasport raqami</string>
+    <string name="passport_field_surname">Familiya</string>
+    <string name="passport_field_given_names">Ismlari</string>
+    <string name="passport_field_nationality">Fuqaroligi</string>
+    <string name="passport_field_sex">Jinsi</string>
+    <string name="passport_field_dob">Tugʻilgan sana</string>
+    <string name="passport_field_issued">Berilgan</string>
+    <string name="passport_field_expires">Tugaydi</string>
+    <string name="passport_field_place_of_birth">Tugʻilgan joyi</string>
+    <string name="passport_seal_verified">Chip tekshirildi</string>
+    <string name="passport_seal_genuine">Chip asl</string>
+    <string name="passport_seal_failed">Chip tekshiruvi muvaffaqiyatsiz</string>
+    <string name="passport_seal_unverified">Chip tekshirilmagan</string>
+    <string name="passport_seal_checking">Chip tekshirilmoqda…</string>
+    <string name="passport_facts_title">Nima tekshirildi</string>
+    <string name="passport_fact_signature">Chip imzosi toʻgʻri</string>
+    <string name="passport_fact_authority">Maʼlumotlar milliy pasport idorasiga bogʻlanadi</string>
+    <string name="passport_pinned_registry">Musnad reyestri</string>
+    <string name="present_build_online_qr">Onlayn QR yaratish</string>
+    <string name="present_advanced">Qoʻshimcha</string>
+    <string name="present_build_offline_qr">Oflayn QR yaratish</string>
+    <string name="present_build_offline_qr_detail">Yaqindagi tekshiruvchi skanerlaydigan aylanuvchi QR-ni koʻrsatish. Tarmoq kerak emas.</string>
+    <string name="present_online_qr">Onlayn QR</string>
+    <string name="present_offline_qr">Oflayn QR</string>
+    <string name="present_offline_frame">%2$s kadrdan %1$s-si</string>
+    <string name="present_offline_qr_help">Qoʻlni qimirlatmang. Tekshiruvchining hamyoni har bir kadrni yigʻadi, soʻng Taqdimotingizni oʻz qurilmasida yigʻib chiqadi. Jarayonda server yoʻq.</string>
+    <string name="identity_card_move_to_folder">Papkaga koʻchirish</string>
+    <string name="identity_card_delete">Oʻchirish</string>
+    <string name="identity_card_delete_title">Bu karta oʻchirilsinmi?</string>
+    <string name="identity_card_delete_body">Bu telefondagi mahalliy nusxani olib tashlaydi. Elabify beruvchilari tekshiruvingizni bajarishdan tashqari shaxsingizga oid maʼlumotni saqlamaydi, kuzatmaydi va ulashmaydi.</string>
+    <string name="wallet_wrong_network_address">Bu %1$s manziliga oʻxshaydi. Bu esa Tron hamyoni.</string>
+
+    <!-- Externalized from Kotlin literals: onboarding, WalletConnect, YubiKey,
+         per-chain message screens and assorted UI. Previously hardcoded, so
+         these rendered English in every locale. -->
+    <string name="app_unlock">Qulfni ochish</string>
+    <string name="common_qr_code">QR kod</string>
+    <string name="onboarding_set_a_password">Parol belgilash</string>
+    <string name="onboarding_skip_not_recommended">Oʻtkazib yuborish, tavsiya etilmaydi</string>
+    <string name="onboarding_tap_your_passport">Pasportni telefonga tegizib turing</string>
+    <string name="onboarding_add_passport">Pasport qoʻshish</string>
+    <string name="onboarding_skip_for_now">Hozircha oʻtkazib yuborish</string>
+    <string name="onboarding_create_your_first_wallet">Birinchi hamyoningizni yarating</string>
+    <string name="onboarding_add_a_hardware_wallet">Uskuna hamyon qoʻshish</string>
+    <string name="onboarding_create_bitcoin_software_wallet">Bitcoin dasturiy hamyon yaratish</string>
+    <string name="onboarding_restore_from_encrypted_backup">Shifrlangan zaxira nusxadan tiklash</string>
+    <string name="onboarding_restore">Tiklash</string>
+    <string name="onboarding_restored">Tiklandi</string>
+    <string name="onboarding_create_new">Yangi yaratish</string>
+    <string name="onboarding_restore_encrypted_backup">Shifrlangan zaxira nusxani tiklash</string>
+    <string name="present_checking_on_chain">Zanjirda tekshirilmoqda…</string>
+    <string name="present_checking_issuer_certificate">Beruvchi sertifikati tekshirilmoqda…</string>
+    <string name="present_matched">mos keldi</string>
+    <string name="present_issuer_certificate_matched">Beruvchi sertifikati mos keldi</string>
+    <string name="present_verified">Tasdiqlangan</string>
+    <string name="btc_no_active_wallet_pick_one">Faol hamyon yoʻq. Avval Bitcoin boʻlimida birini tanlang.</string>
+    <string name="btc_message">Xabar</string>
+    <string name="btc_signature">Imzo</string>
+    <string name="btc_verify_signature">Imzoni tekshirish</string>
+    <string name="btc_signature_valid">Imzo haqiqiy</string>
+    <string name="eth_no_active_wallet_pick_one">Faol hamyon yoʻq. Avval Ethereum boʻlimida birini tanlang.</string>
+    <string name="eth_address_0x">Manzil (0x…)</string>
+    <string name="eth_signature_0x">Imzo (0x…)</string>
+    <string name="eth_token_requested">Token soʻraldi</string>
+    <string name="eth_requested">Soʻralgan</string>
+    <string name="eth_you_already_hold">Sizda allaqachon bor</string>
+    <string name="sol_no_active_wallet_pick_one">Faol hamyon yoʻq. Avval Solana boʻlimida birini tanlang.</string>
+    <string name="sol_signature_base58">Imzo (base58)</string>
+    <string name="trx_no_active_wallet_pick_one">Faol hamyon yoʻq. Avval Tron boʻlimida birini tanlang.</string>
+    <string name="trx_address_t">Manzil (T…)</string>
+    <string name="wc_connect_to_an_app">Ilovaga ulanish</string>
+    <string name="wc_scan_walletconnect_qr">"  WalletConnect QR-ni skanerlash"</string>
+    <string name="wc_or_paste_wc_link">yoki wc: havolasini qoʻying</string>
+    <string name="wc_active_connections">Faol ulanishlar</string>
+    <string name="wc_disconnect">Uzish</string>
+    <string name="wc_relay">Relay</string>
+    <!-- i18n: WalletConnect relay connection status, Advanced section. -->
+    <string name="wc_relay_connected">Ulangan</string>
+    <string name="wc_relay_not_connected">Ulanmagan</string>
+    <string name="wc_clear_connections">WalletConnect ulanishlarini tozalash</string>
+    <string name="wc_scan_walletconnect_qr_2">WalletConnect QR-ni skanerlash</string>
+    <string name="wc_wants_to_connect_to_your">Ethereum hamyoningizga ulanmoqchi. U imzolar va tranzaksiyalar soʻrashi mumkin, ularni siz bittalab tasdiqlaysiz.</string>
+    <string name="yubikey_tap_security_key">Xavfsizlik kalitini telefonga tutib turing</string>
+    <string name="yubikey_connect_and_approve">Ulaning va ruxsat bering</string>
+    <string name="yubikey_add_a_security_key">Xavfsizlik kaliti qoʻshish</string>
+    <string name="yubikey_name_this_key_e_g">Kalitga nom bering (masalan, \"Asosiy YubiKey\")</string>
+    <string name="yubikey_most_security_keys_have_a">Koʻpchilik xavfsizlik kalitlarida FIDO2 PIN kodi bor. Uni shu yerga kiriting. Faqat kalitingizda PIN boʻlmasa boʻsh qoldiring.</string>
+    <!-- Enrollment PIN field label ("FIDO2" is the protocol name, kept English). -->
+    <string name="yubikey_fido2_pin">FIDO2 PIN</string>
+    <string name="yubikey_tap_key_to_enroll">Roʻyxatga olish uchun xavfsizlik kalitini telefonga tegizib turing</string>
+    <string name="yubikey_set_a_pin_on_this">Avval bu xavfsizlik kalitiga PIN oʻrnating</string>
+    <string name="yubikey_i_have_set_a_pin">PIN kod belgilandi, qayta urinish</string>
+    <string name="yubikey_security_key_enrolled">Xavfsizlik kaliti qoʻshildi</string>
+    <!-- Display settings value labels. Previously hardcoded English on the
+         enums, so these two menus never translated. -->
+    <string name="display_theme_automatic">Avtomatik</string>
+    <string name="display_theme_light">Yorugʻ</string>
+    <string name="display_theme_dark">Qorongʻi</string>
+    <string name="display_autolock_30s">30 sekund</string>
+    <string name="display_autolock_1m">1 daqiqa</string>
+    <string name="display_autolock_2m">2 daqiqa</string>
+    <string name="display_autolock_3m">3 daqiqa</string>
+    <string name="display_autolock_4m">4 daqiqa</string>
+    <string name="display_autolock_5m">5 daqiqa</string>
+    <string name="display_autolock_never">Hech qachon</string>
+    <string name="settings_language_search">Tillarni qidirish</string>
+    <string name="settings_language_use_phone">Telefon sozlamasini ishlatish</string>
+    <string name="common_selected">Tanlangan</string>
+
+    <!-- Externalized from Kotlin literals, second sweep (gate G21). Same reason
+         as the block above: each of these rendered English in every locale
+         because it never reached the corpus, so no coverage or placeholder
+         check could see it. Grouped by feature; prefixes match the sections
+         higher up in this file. -->
+
+    <!-- app / biometric gate -->
+    <string name="app_unlock_maknoon">Maknoon qulfini ochish</string>
+    <string name="app_confirm_its_you">Oʻzingizni tasdiqlang</string>
+
+    <!-- onboarding -->
+    <string name="onboarding_confirm_password">Parolni tasdiqlang</string>
+    <string name="onboarding_save_password_now">Hozir parol menejeriga saqlang</string>
+    <string name="onboarding_save_password_now_body">Parol oxirgi marta shu yerda koʻrsatiladi. Davom etishdan oldin uni tekshirilgan parol menejeriga qoʻshing.</string>
+    <string name="onboarding_backup_recommended">Qatʼiy tavsiya etiladi</string>
+    <string name="onboarding_backup_recommended_body">Tasdiqlangan guvohnomalaringiz va mahalliy hamyon maʼlumotlaringiz faqat shu shifrlangan zaxira nusxa va parolingiz bilan tiklanadi.</string>
+    <string name="onboarding_restore_replaces">Tiklash hammasini almashtiradi</string>
+    <string name="onboarding_restore_replaces_body">Bu zaxira nusxani tiklash bu telefondagi hamma narsani zaxira nusxa tarkibiga almashtiradi: tiklash iborangiz / shaxsingiz, barcha tasdiqlangan guvohnomalar, hamyonlar va sozlamalar. Buni orqaga qaytarib boʻlmaydi.</string>
+    <string name="onboarding_not_imported">Import qilinmagan</string>
+
+    <!-- identity -->
+    <string name="identity_present_issued_passport_subtitle">Tasdiqlangan pasport guvohnomangizni koʻrsatish</string>
+    <string name="identity_share_passport">Pasportni ulashish</string>
+    <string name="identity_share_passport_subtitle">Ulashish uchun tekshiriladigan QR yaratish</string>
+
+    <!-- miniapp -->
+    <string name="miniapp_verify_identity">Shaxsni tekshirish</string>
+    <string name="miniapp_approve_sharing_with">Guvohnomangizni %1$s bilan ulashishga ruxsat berish</string>
+
+    <!-- present -->
+    <string name="present_share_credential">Guvohnomani ulashish</string>
+    <string name="present_releasing_to">%1$s ga uzatilmoqda</string>
+
+    <!-- devices -->
+    <!--
+         i18n: "Nearby devices" is the Android SYSTEM permission label. Android ships no om,
+         aa or ti system locale, so translating the name alone can point at a control the
+         user cannot find; keep the English alongside where the system itself will show
+         English.
+    -->
+    <string name="devices_ble_permission_required">%1$s ga ulanish uchun Bluetooth ruxsati talab qilinadi. Nearby devices (Yaqin qurilmalar) ruxsatini bering va qayta urinib koʻring.</string>
+
+    <!-- iddocument -->
+    <string name="id_lost_connection_to_document">Hujjat bilan aloqa uzildi. Telefonni surat sahifasiga qimirlatmasdan tutib, qayta urinib koʻring.</string>
+
+    <!-- wallet (cross-chain) -->
+    <string name="walletc_no_wallets_yet">Hozircha hamyonlar yoʻq</string>
+    <string name="walletc_no_wallets_yet_body">Tarmoqni tanlab birinchi hamyoningizni qoʻshish uchun yuqori oʻngdagi + dan foydalaning.</string>
+    <string name="walletc_wallet_not_found">Hamyon topilmadi.</string>
+    <string name="walletc_authorize_send_title">%1$s yuborishga ruxsat berish</string>
+    <string name="walletc_authorize_send_subtitle">Imzolash va tarqatish uchun oʻzingizni tasdiqlang.</string>
+    <string name="walletc_authorize_signature_title">%1$s imzosiga ruxsat berish</string>
+    <string name="walletc_authorize_signature_subtitle">Imzolash uchun oʻzingizni tasdiqlang.</string>
+
+    <!-- btc -->
+    <string name="btc_could_not_derive_address">Manzilni hosil qilib boʻlmadi: %1$s</string>
+    <string name="btc_open_failed">Ochib boʻlmadi: %1$s</string>
+
+    <!-- eth -->
+    <string name="eth_chain_id_positive">Zanjir ID musbat butun son boʻlishi kerak.</string>
+    <string name="eth_rpc_url_invalid">RPC URL toʻgʻri http(s) URL boʻlishi kerak.</string>
+    <string name="eth_tokens_builtin_networks_only">Tokenlar faqat ichki tarmoqlarda qoʻllanadi.</string>
+    <string name="eth_contract_address_invalid">Kontrakt manzili yaroqli, 0x bilan boshlanadigan 20 baytli manzil emas.</string>
+    <string name="eth_decimals_range">Kasr xonalari 0 dan 36 gacha boʻlishi kerak.</string>
+    <string name="eth_select_wallet_first">Maxsus token qoʻshishdan oldin hamyon tanlang.</string>
+    <string name="eth_add_token_and_use">%1$s (%2$s) qoʻshib, ishlatish</string>
+    <string name="eth_send_token_instead">Buning oʻrniga %1$s (%2$s) yuborish</string>
+    <string name="eth_switch_and_continue">%1$s ga oʻzgartirib, davom etish</string>
+
+    <!-- sol -->
+    <string name="sol_could_not_read_mint">%1$s da bu mint oʻqilmadi. Kasr xonalarini qoʻlda kiriting.</string>
+    <string name="sol_decimals_whole_number">Kasr xonalari butun son boʻlishi kerak</string>
+
+    <!-- ln -->
+    <string name="ln_clipboard_empty">Almashish buferi boʻsh.</string>
+
+    <!-- trx -->
+    <string name="trx_contract_address_invalid">Kontrakt manzili notoʻgʻri.</string>
+    <string name="trx_decimals_range">Kasr xonalari 0 dan 18 gacha boʻlishi kerak.</string>
+
+    <!-- walletconnect -->
+    <string name="wc_authorize_signature">Imzoga ruxsat berish</string>
+    <string name="wc_authorize_signature_subtitle">Ulangan ilova uchun imzolash maqsadida oʻzingizni tasdiqlang.</string>
+
+    <!-- yubikey -->
+    <string name="yubikey_security_key_pin">Xavfsizlik kaliti PIN kodi</string>
+    <string name="yubikey_nfc_unavailable">Bu telefonda NFC mavjud emas.</string>
+    <string name="yubikey_needs_pin">Bu xavfsizlik kalitida FIDO2 PIN kodi oʻrnatilgan. Uni yuqoriga kiriting, soʻng kalitni telefonga yana tutib turing.</string>
+    <string name="yubikey_confirm_enrolled_to_add">Bu yangi kalitni yana bir ikkinchi omil sifatida qoʻshish uchun allaqachon roʻyxatga olingan xavfsizlik kalitlaringizdan biri bilan tasdiqlang.</string>
+
+    <!-- Externalized from Kotlin literals, third sweep (gate G21 widened to see
+         reason=/desc=/description=/prompt= arguments, six-character labels, and
+         the multi-line "..." + "..." concatenations where the long paragraphs
+         actually live). Each concatenation is ONE resource, not one per
+         fragment: a translator cannot reorder across a Kotlin `+`. Grouped by
+         feature, same prefixes as the sweeps above. -->
+
+    <!-- backup -->
+    <string name="backup_orphan_evm_wallets">%1$s Ethereum hamyon(lar)i boshqa shaxsga tegishli va imzolay olmaydi. Ularni yaratgan zaxira nusxani tiklang yoki ularni olib tashlang.</string>
+
+    <!-- sol -->
+    <string name="sol_trezor_firmware_no_ocms">Trezoringiz proshivkasi hozircha Solana xabarlarini imzolashni qoʻllab-quvvatlamaydi. Uni Trezor Suiteda yangilab, qayta urinib koʻring.</string>
+
+    <!-- yubikey / second factor -->
+    <string name="yubikey_no_second_factor_enrolled">Hech qanday xavfsizlik kaliti roʻyxatga olinmagan. Buning oʻrniga 24 soʻzli iborangizdan yoki shifrlangan zaxira nusxadan tiklang.</string>
+    <string name="yubikey_confirm_with_existing_key">Foydalanayotgan kalit bilan tasdiqlang</string>
+    <string name="yubikey_confirm_with_existing_key_body">Hamyoningizda allaqachon ikkinchi omil bor. Bu yangi kalit uning yoniga qoʻshilishi uchun roʻyxatga olingan xavfsizlik kalitlaringizdan biri bilan tasdiqlang. Shundan keyin kalitlaringizdan istalgan biri hamyoningiz qulfini ochadi.</string>
+
+    <!-- ln -->
+    <string name="ln_import_looks_like_web_page">Bu LNDHub ulanishi emas, veb hamyon sahifasi havolasiga oʻxshaydi. LNbitsda LNDHub kengaytmasini yoqing, uni ochib, admin QR kodini (lndhub:// URL) skanerlang.</string>
+    <string name="ln_import_not_an_lndhub_url">lndhub:// ulanish URL manzilini oʻqib boʻlmadi. lndhub://login:password@host kutilgan (LNDHub kengaytmasi QR kodi).</string>
+    <string name="ln_send_unrecognized_input">BOLT11 hisob-fakturasi, LNURL yoki Lightning manziliga oʻxshamaydi. lnbc…, lntb…, lnurl1… yoki you@domain.tld kutilgan.</string>
+
+    <!-- eth: scanned-token sheet -->
+    <string name="eth_token_probe_no_answer">Bu kontrakt %1$s da symbol() yoki decimals() ga javob bermadi. U ERC-20 boʻlmasligi yoki boshqa zanjirda joylashgan boʻlishi mumkin.</string>
+    <string name="eth_token_same_symbol_warning">Ikki token bir xil belgiga ega boʻlib, baribir turli kontraktlar boʻlishi mumkin. Toʻlovni qabul qiluvchi faqat oʻzi soʻragan kontraktni hisobga olishi mumkin, shuning uchun boshqasini yuborishdan oldin uning depozit koʻrsatmalarini tekshirib oling.</string>
+    <string name="eth_token_check_contract">Kontraktni qoʻshishdan oldin uni toʻlov oluvchining depozit koʻrsatmalari bilan solishtirib tekshiring.</string>
+
+    <!-- onboarding: the paragraphs the first-run flow reads out -->
+    <string name="onboarding_no_username_needed">Foydalanuvchi nomi talab qilinmaydi, chunki barcha maʼlumotlaringiz telefoningizda oʻzingizga tegishli. Parol shaxsingiz va mahalliy aktivlaringiz zaxira nusxasini shifrlash uchun ishlatiladi.</string>
+    <string name="onboarding_passwords_do_not_match">Parollar mos kelmadi</string>
+    <string name="onboarding_password_unsafe_characters">Parolingizda Maknoon xavfsiz ishlata olmaydigan belgilar bor: %1$s. Iltimos, faqat standart ingliz klaviaturasidagi harflar, raqamlar, boʻsh joy va tinish belgilaridan foydalaning. Boshqa belgilar bir necha xil koʻrinishda saqlanishi mumkin, bu esa zaxira nusxangizni boshqa hamyonda tiklashni imkonsiz qiladi.</string>
+    <string name="onboarding_backup_where_you_choose">Maknoon shifrlangan zaxira nusxani siz tanlagan joyda, parolingiz bilan qulflangan holda saqlaydi. Parol boʻlmasa, zaxira nusxa hech kimga foyda bermaydi.</string>
+    <string name="onboarding_save_encrypted_backup">Shifrlangan zaxira nusxani saqlash</string>
+    <string name="onboarding_without_a_backup">Zaxira nusxasiz bu telefonni yoʻqotish shaxsingizni va barcha dasturiy hamyon kalitlarini yoʻqotish demakdir. Uni keyinroq Sozlamalarda ham yaratishingiz mumkin.</string>
+    <string name="onboarding_passport_chip_blurb">Maknoon pasportingiz chipini shu telefonda oʻqiydi va siz boshqaradigan raqamli shaxs yaratadi.</string>
+    <string name="onboarding_bullet_read_here">Shu yerda oʻqiladi: pasport chipi shu telefonda oʻqiladi.</string>
+    <string name="onboarding_bullet_stays_here">Shu yerda qoladi: surat va chip maʼlumotlari bu telefondan chiqmaydi.</string>
+    <string name="onboarding_bullet_sent_only_if_you_choose">Faqat siz tanlasangiz yuboriladi: keyinroq tasdiqlangan guvohnomani oʻzingiz soʻramaguningizcha hech narsa ulashilmaydi.</string>
+    <string name="onboarding_bitcoin_only_recommendation">Maknoon koʻplab raqamli aktiv tarmoqlarini qoʻllab-quvvatlaydi. Qiymat saqlash uchun biz faqat Bitcoinni tavsiya qilamiz: u uzoq muddatli qiymat saqlash vositasi sifatida biz ishonadigan yagona kriptovalyuta. Eng xavfsiz variant uskuna hamyon, lekin kichik summalar uchun dasturiy Bitcoin hamyoni qulay.</string>
+    <string name="onboarding_pick_backup_file_blurb">Avval saqlagan shifrlangan zaxira nusxa faylini tanlang. Shifrni ochish va tekshirish toʻliq shu telefonda bajariladi.</string>
+    <string name="onboarding_choose_backup_file">Zaxira nusxa faylini tanlash</string>
+    <string name="onboarding_backup_file_selected">Zaxira nusxa fayli tanlandi</string>
+    <string name="onboarding_restore_complete">Tiklash tugallandi</string>
+    <string name="onboarding_restore_completed_with_warnings">Tiklash ogohlantirishlar bilan tugadi</string>
+    <string name="onboarding_restored_with_warnings_body">Hamyoningiz tiklandi, lekin ayrim elementlarni import qilib boʻlmadi. Davom etishdan oldin ularni quyida koʻrib chiqing.</string>
+    <string name="onboarding_restored_everything_body">Zaxira nusxangizdagi hamma narsa shu telefonga tiklandi.</string>
+
+    <!-- devices: the second-factor promotion blurb + footer, per device kind -->
+    <string name="devices_promote_prompt_yubikey">Bu xavfsizlik kalitini ikkinchi omil sifatida qoʻshing. Uni NFC orqali telefonga tekkizib, PIN kodini kiriting; shunda determinlashgan oʻrash kaliti hosil boʻladi va kalit tiklash iborangizni qayta himoyalay oladi.</string>
+    <string name="devices_promote_prompt_ledger">Bu Ledgerni ikkinchi omil sifatida qoʻshing. Qulfini ochib, Ethereum ilovasini oching, soʻng imzoni tasdiqlang; determinlashgan imzo tiklash sirini qulflaydigan kalitni hosil qiladi.</string>
+    <string name="devices_promote_prompt_trezor">Bu Trezorni ikkinchi omil sifatida qoʻshing. Uning qulfini ochib, qurilmada imzoni tasdiqlang.</string>
+    <string name="devices_promote_prompt_seedsigner">SeedSigner faqat Bitcoin uchun va ikkinchi omil boʻla olmaydi. Tiklash maxfiy maʼlumotini oʻrash uchun Ledger, Trezor yoki xavfsizlik kalitidan foydalaning.</string>
+    <string name="devices_promote_footer_yubikey">Roʻyxatga olish NFC va kalitdagi PIN kodidan foydalanadi. 24 soʻzli iborangiz va shifrlangan zaxira nusxangiz baribir ishlaydi, shuning uchun kalitni yoʻqotsangiz ham hamyoningizdan mahrum boʻlmaysiz.</string>
+    <string name="devices_promote_footer_ble">Roʻyxatga olish qurilmaning mavjud Bluetooth ulanishi orqali kechadi. 24 soʻzli iborangiz va shifrlangan zaxira nusxangiz baribir ishlaydi.</string>
+    <string name="devices_promote_footer_seedsigner">SeedSigner faqat Bitcoin uchun va ikkinchi omil sifatida ishtirok eta olmaydi.</string>
+    <string name="devices_serial_mismatch">Ulangan qurilma seriyasi %1$s %2$s ga mos kelmaydi. Toʻgʻri %3$s ni ulang.</string>
+
+    <!-- miniapp: the capability registry, i.e. the consent sheet a user reads
+         before granting a mini-app anything. Label + reason per token. -->
+    <string name="app_cap_identity_label">Guvohnomalarni tekshirish</string>
+    <string name="app_cap_identity_reason">Mijozning guvohnomalarini qabul qilish va ularni tekshirish.</string>
+    <string name="app_cap_payment_label">Toʻlovlar</string>
+    <string name="app_cap_payment_reason">Qabul qiluvchi manzilga toʻlov qilish.</string>
+    <string name="app_cap_eth_read_label">Ethereum: Tarmoqqa kirish</string>
+    <string name="app_cap_eth_read_reason">Ethereum tarmogʻi holatini oʻqish (balanslar, gas, kontrakt oʻqishlari) va zanjirlarni oʻzgartirish.</string>
+    <string name="app_cap_eth_write_label">Ethereum: Tranzaksiyalar yozish</string>
+    <string name="app_cap_eth_write_reason">Hamyoningizdan Ethereum tranzaksiyalarini yuborish. Har birini oʻzingiz tasdiqlaysiz.</string>
+    <string name="app_cap_eth_sign_label">Ethereum: Xabarlarni imzolash</string>
+    <string name="app_cap_eth_sign_reason">Ethereum xabarlari va tiplangan maʼlumotlarni imzolash. Har birini oʻzingiz tasdiqlaysiz.</string>
+    <string name="app_cap_evm_label">Ethereum hamyoni</string>
+    <string name="app_cap_evm_reason">Ulanish va imzo yoki tranzaksiya soʻrash</string>
+    <string name="app_cap_wallet_label">Hamyonlar</string>
+    <string name="app_cap_wallet_reason">Hamyon yorliqlaringizni, manzillaringizni va aktivlaringizni tarmoqlar va zanjirlar boʻylab koʻrish.</string>
+    <string name="app_cap_scan_label">Kodlarni skanerlash</string>
+    <string name="app_cap_scan_reason">QR yoki shtrix-kodni skanerlash uchun kamerani ochish</string>
+    <string name="app_cap_share_label">Ulashish</string>
+    <string name="app_cap_share_reason">Kontentni tizimning ulashish oynasi orqali ulashish</string>
+    <string name="app_cap_clipboard_label">Almashish buferi</string>
+    <string name="app_cap_clipboard_reason">Matnni almashish buferiga nusxalash</string>
+
+    <!-- miniapp / commerce: merchant trust tier + why a request is blocked -->
+    <string name="app_merchant_tier_verified">Tasdiqlangan: %1$s</string>
+    <string name="app_merchant_tier_self_signed">Oʻzi imzolagan savdogar</string>
+    <string name="app_merchant_tier_unverified_merchant">Tasdiqlanmagan savdogar</string>
+    <string name="app_merchant_tier_unverified">Tasdiqlanmagan</string>
+    <string name="app_merchant_request_sig_invalid">Savdogar soʻrovining imzosi yaroqsiz yoki muddati tugagan.</string>
+    <string name="app_merchant_sig_missing">Savdogarning toʻlov imzosi yoʻq.</string>
+    <string name="app_merchant_sig_mismatch">Savdogarning toʻlov imzosi tasdiqlanmadi (oʻzgartirilgan boʻlishi mumkin).</string>
+    <string name="app_merchant_terms_unverifiable">Toʻlov shartlarini tekshirish boʻlmadi.</string>
+
+    <!-- iddocument: APDU status words the chip returns while reading -->
+    <string name="id_chip_no_icao_data_groups">Bu karta standart ICAO maʼlumot guruhlarini ochmaydi (chip oʻqishni %1$s bilan rad etdi). Baʼzi milliy ID kartalar ishlab chiqaruvchiga xos appletlardan foydalanadi, ularni oʻqish uchun beruvchida roʻyxatga olingan xizmat kerak.</string>
+    <string name="id_chip_rejected_mrz_key">Chip hujjat raqami / tugʻilgan sana / amal qilish muddati birikmasini rad etdi (%1$s). Bu uchta qiymatni maʼlumotlar sahifasi bilan qayta solishtiring (O va 0, 1 va I ga eʼtibor bering) va muddat hujjatning berilgan sanasi emas, tugash sanasi ekaniga ishonch hosil qiling. Pasportlarda doimiy bloklash yoʻq, shuning uchun maʼlumotlarni tuzatib qayta urinish xavfsiz.</string>
+    <string name="id_chip_card_locked">Karta qulflangan (%1$s). Bir oz kutib, qayta urinib koʻring.</string>
+    <string name="id_chip_wrong_apdu_length">Notoʻgʻri APDU uzunligi (%1$s). Bu odatda hujjat chipi ICAO 9303 oʻquvchisi ishlata olmaydigan nostandart formatdan foydalanishini bildiradi.</string>
+    <string name="id_chip_returned_sw">Chip %1$s qaytardi: %2$s. Telefonni kartaga qimirlatmasdan tutib, qayta urinib koʻring.</string>
+
+    <!-- iddocument: issuance failures (rendered from IDDocumentIssuanceException) -->
+    <string name="id_issuance_missing_chip_material">Bu hujjatda berish uchun kerakli chip imzolagan obyektlar yoʻq. Maknoon ularni olishi uchun hujjatni telefonga yana tutib turing.</string>
+    <string name="id_issuance_identity_locked">Maknoon qulflangan. Avval qulfni oching.</string>
+    <string name="id_issuance_sign_failed">Berish soʻrovini imzolash boʻlmadi: %1$s</string>
+    <string name="id_issuance_submit_failed">Beruvchi soʻrovni rad etdi: %1$s</string>
+    <string name="id_issuance_malformed_response">Beruvchidan kutilmagan javob: %1$s</string>
+    <string name="id_issuance_did_lookup_failed">Beruvchiga ulanib, uning DID sini aniqlab boʻlmadi: %1$s</string>
+
+    <!-- Migrated out of Kotlin literals: these rendered English in all 31
+         locales because they reached the screen as a positional argument, or
+         on the line after Text(, where the i18n gate could not see them. -->
+    <string name="app_maknoon_is_locked">Maknoon qulflangan</string>
+    <string name="app_unlock_with_your_fingerprint">Barmoq izi, yuz yoki telefon PIN kodi bilan qulfni oching.</string>
+    <string name="onboarding_own_your_identity_assets">Shaxsingiz, aktivlaringiz va maxfiyligingiz sizda</string>
+    <string name="onboarding_your_data_lives_on">Maʼlumotlaringiz shu telefonda saqlanadi. Hisob ham, kuzatuv ham yoʻq.</string>
+    <string name="onboarding_verify_and_carry_your_passport">Pasportingizni tekshiring va raqamli shaxs sifatida olib yuring</string>
+    <string name="onboarding_hold_assets_in_a">Aktivlarni xavfsiz uskuna hamyonda saqlang</string>
+    <string name="onboarding_share_only_what_you">Faqat oʻzingiz tanlaganini ishonchli odamlar bilan ulashing</string>
+    <string name="onboarding_use_applications_with_your">Ilovalardan shaxsingiz va hamyonlaringizdagi aktivlar bilan birga foydalaning.</string>
+    <string name="present_online_verification_on_chain">Onlayn tekshirish (zanjirda)</string>
+    <string name="present_couldnt_reach_the_chain">Zanjir RPC siga ulanib boʻlmadi.</string>
+    <string name="present_issuer_registered">Beruvchi roʻyxatga olingan</string>
+    <!--
+         i18n: On-chain check row. Credential REVOCATION (the issuer withdrew it), not
+         cancellation of an action. Several locales' natural word for revoked is the one
+         already spent on Cancel; keep them distinct.
+    -->
+    <string name="present_not_revoked">Bekor qilinmagan</string>
+    <!--
+         i18n: On-chain check row, beside "Issuer registered" and "Not revoked". Means the
+         credential's anchored Merkle root is still the current one on chain, not "the
+         current root" as a noun phrase. A predicate reads better than a bare label in most
+         languages.
+    -->
+    <string name="present_root_current">Ildiz eng yangi</string>
+    <!--
+         i18n: On-chain check row. Whether the passport's CSCA signing certificate was
+         anchored and valid at the time the credential was issued.
+    -->
+    <string name="present_passport_csca_provenance">Pasport CSCA kelib chiqishi</string>
+    <!--
+         i18n: On-chain check row. The credential header's signature, verified against the
+         issuer's on-chain public key.
+    -->
+    <string name="present_header_signature_on_chain_key">Sarlavha imzosi (zanjirdagi kalit)</string>
+    <string name="present_checks_talk_directly_to">Tekshiruvlar faqat oʻqish uchun RPC orqali toʻgʻridan-toʻgʻri zanjir bilan ishlaydi. Hech qanday beruvchi yoki tekshiruvchi serveri qatnashmaydi.</string>
+    <string name="present_organisation_identity_havid">Tashkilot shaxsi (HAVID)</string>
+    <string name="present_confirms_the_issuers_real_world">Beruvchining haqiqiy X.509 sertifikati uning DID-sini oʻzaro tasdiqlashini tasdiqlaydi. Mahalliy tekshiruv, hech qanday server qatnashmaydi.</string>
+    <string name="present_disclosed_claims_count">Oshkor qilingan maʼlumotlar (%1$s)</string>
+    <string name="present_cryptographic_checks">Kriptografik tekshiruvlar</string>
+    <!--
+         i18n: The X.509 Subject DN: the organisation the certificate identifies. NOT
+         "subject" in the sense of topic.
+    -->
+    <string name="present_certificate_subject">Sertifikat subyekti</string>
+    <string name="present_this_issuer_publishes_no">Bu beruvchi X.509 tashkilot sertifikatini eʼlon qilmagan.</string>
+    <string name="present_issuer_certificate_does_not">Beruvchi sertifikati DID-ga mos kelmaydi</string>
+    <string name="present_issuer_identity_could_not">Beruvchi shaxsini aniqlash boʻlmadi.</string>
+    <string name="btc_hidden_passphrase_wallet_sign">Bu yashirin (parol iborali) hamyon. Imzolash uchun uning parol iborasini kiriting; u hech qachon saqlanmaydi.</string>
+    <string name="btc_youll_confirm_the_message">Xabarni qurilma ekranida tasdiqlaysiz.</string>
+    <string name="btc_checks_that_a_signature">Imzo manzil egasi tomonidan yaratilganini tekshiradi. Manzil, xabar va imzoni qoʻying.</string>
+    <string name="btc_signature_does_not_match">Imzo bu manzil va xabarga mos kelmaydi</string>
+    <string name="sol_signs_with_the_solana">Solana zanjirdan tashqari xabar (OCMS) formatida imzolaydi, yaʼni Ledger va Trezor qurilmada imzolaydigan formatda. Imzo bu hamyon manziliga bogʻlanadi.</string>
+    <string name="sol_verifies_a_solana_off_chain">Solana zanjirdan tashqari xabar (OCMS) imzosini tekshiradi. Maknoon, Ledger yoki Trezor hamyoni yaratgan manzil, xabar va base58 imzoni qoʻying.</string>
+    <string name="trx_trezor_firmware_doesnt_support">Trezor proshivkasi Tron xabarini imzolashni qoʻllab-quvvatlamaydi (u faqat Tron tranzaksiyalarini imzolaydi). Xabarni imzolash uchun dasturiy yoki Ledger Tron hamyonidan foydalaning.</string>
+    <string name="eth_payment_code_token_not_here">Bu toʻlov kodi %1$s da bu hamyonda yoʻq tokenni soʻraydi.</string>
+    <string name="eth_reading_the_contract_on">%1$s da kontrakt oʻqilmoqda…</string>
+    <string name="eth_your_balance_value">Balansingiz: %1$s</string>
+    <string name="eth_that_code_is_for">Bu kod %1$s uchun. Bu hamyon esa %2$s da.</string>
+    <string name="wc_connects_this_wallet_to">Bu hamyonni WalletConnect relayi orqali tashqi ilovaga ulaydi. Faqat EVM (Ethereum). Har bir soʻrovni siz tasdiqlaysiz.</string>
+    <string name="wc_no_active_connections">Faol ulanishlar yoʻq.</string>
+    <string name="wc_disconnects_everything_and_clears">Hammasini uzadi va saqlangan ulanish holatini tozalaydi. Ulanish qotib qolsa shundan foydalaning, soʻng yangi QR-ni skanerlang.</string>
+    <string name="wc_no_walletconnect_activity_yet">Hozircha WalletConnect harakatlari yoʻq.</string>
+    <string name="wc_you_will_confirm_this">Buni qurilmangizda tasdiqlaysiz.</string>
+    <string name="yubikey_add_a_security_key_2fa">Ikkinchi omil sifatida xavfsizlik kaliti qoʻshish</string>
+    <string name="yubikey_you_will_tap_the">Kalitni roʻyxatga olish uchun bir marta tekkizasiz. Shundan keyin muhim amallarni (tiklash iborasi, imzolash) ochish uchun uni tekkizasiz. Hamyoningiz barmoq izingiz va shu kalit bilan himoyalangan qoladi.</string>
+    <string name="yubikey_hold_the_key_against">Kalitni telefonga tegizib turing</string>
+    <string name="yubikey_lay_the_security_key">Xavfsizlik kalitini telefonning yuqori orqa qismiga tekis qoʻyib, bu tugaguncha qimirlatmang. Kalit chaqnasa, unga tegib qoʻying.</string>
+    <string name="yubikey_enrollment_needs_user_verification">Roʻyxatga olish foydalanuvchini tekshirishni talab qiladi, bu kalitda esa FIDO2 PIN kodi oʻrnatilmagan. Yubico Authenticator yoki boshqa FIDO2 vositasini ochib, kalitga FIDO2 PIN kodini oʻrnating, soʻng qaytib kelib qayta urinib koʻring.</string>
+    <string name="yubikey_this_key_is_now">Bu kalit endi ikkinchi omilingiz. Muhim amallarni ochish uchun unga tegizasiz.</string>
+    <string name="yubikey_choose_which_enrolled_security">Qaysi roʻyxatga olingan xavfsizlik kalitidan foydalanishni tanlang. Ularning har biri hamyoningiz qulfini ochadi.</string>
+    <string name="yubikey_hold_your_security_key">Xavfsizlik kalitini telefonning orqa tomoniga tutib turing…</string>
+    <string name="yubikey_connecting_approve_the_signature">Ulanmoqda. %1$s da imzoni tasdiqlang…</string>
+
+    <!-- Second migration pass: an elvis fallback (`e.message ?: "..."`) is what
+         renders whenever the throwable carries no message, which on these paths
+         is the common case; and a literal containing an escaped quote was
+         unreachable to the gate's character class. Both shipped English. -->
+    <string name="credential_tap_to_rename">Nomini oʻzgartirish uchun bosing</string>
+    <string name="wc_connected_app">Ulangan ilova</string>
+    <!--
+         i18n: Card TITLE fallback for a WalletConnect peer that sent no name. Must work as
+         a heading, not mid-sentence.
+    -->
+    <string name="wc_an_app">Ilova</string>
+    <!-- i18n: transaction-preview "Data" row on the WalletConnect approve sheet. -->
+    <string name="wc_data_bytes_contract_call">Maʼlumot: %1$s bayt (kontrakt chaqiruvi)</string>
+    <string name="wc_data_none">Maʼlumot: yoʻq</string>
+    <string name="devices_could_not_complete_removal">Oʻchirishni tugatish boʻlmadi. Qayta urinib koʻring.</string>
+    <string name="devices_could_not_add_second_factor">Bu qurilmani ikkinchi omil sifatida qoʻshib boʻlmadi. Qayta urinib koʻring.</string>
+    <string name="iddoc_submission_failed">Yuborish muvaffaqiyatsiz.</string>
+    <string name="iddoc_screening_failed">Skrining muvaffaqiyatsiz.</string>
+    <string name="iddoc_something_went_wrong">Nimadir xato ketdi.</string>
+    <string name="iddoc_could_not_save_document">Hujjatni saqlab boʻlmadi.</string>
+    <string name="identity_could_not_load_verify_pay">Tekshirish va toʻlash soʻrovini yuklash boʻlmadi.</string>
+    <string name="identity_could_not_create_credential">Taqdim etish uchun guvohnoma yaratilmadi.</string>
+    <string name="identity_could_not_build_share_image">Ulashish rasmini yaratish boʻlmadi.</string>
+    <string name="identity_could_not_receive_credential">Guvohnomani qabul qilish boʻlmadi.</string>
+    <string name="commerce_could_not_load_request">Soʻrovni yuklab boʻlmadi.</string>
+    <string name="commerce_payment_failed">Toʻlov amalga oshmadi.</string>
+    <string name="commerce_signing_failed">Imzolash amalga oshmadi.</string>
+    <string name="commerce_broadcast_failed">Tarqatish muvaffaqiyatsiz.</string>
+    <string name="miniapp_could_not_open_app">Ilovani ochib boʻlmadi</string>
+    <!--
+         i18n: FRAGMENT, substituted into present_shared_with = "Shared with %1$s", standing
+         in for a verifier's name when it is unknown. Inflect for whatever case that frame
+         needs.
+    -->
+    <string name="present_the_verifier">tekshiruvchi</string>
+    <string name="ln_sync_failed">Sinxronlash muvaffaqiyatsiz.</string>
+    <string name="yubikey_key_did_not_unlock">Bu xavfsizlik kaliti hamyon qulfini ochmadi. Qayta urinib koʻring.</string>
+    <string name="yubikey_device_did_not_unlock">Bu qurilma hamyon qulfini ochmadi. Qayta urinib koʻring.</string>
+    <string name="yubikey_could_not_protect_wallet">Hamyonni bu xavfsizlik kaliti bilan himoyalab boʻlmadi.</string>
+    <string name="btc_signs_with_the_wallets">Hamyonning birinchi qabul qilish manzili bilan standart \"Bitcoin Signed Message\" (Electrum) formatida imzolaydi.</string>
+    <string name="eth_signs_with_the_eip_191">EIP-191 \"personal_sign\" formatida imzolaydi (MetaMask va Etherscan ishlab chiqaradigan format). Imzo bu hamyon manziliga bogʻlanadi.</string>
+    <string name="eth_verifies_an_eip_191">EIP-191 \"personal_sign\" imzosini tekshiradi (MetaMask / Etherscan). Manzil, xabar va 0x-hex imzoni istalgan manbadan qoʻying.</string>
+    <string name="trx_signs_with_the_tip_191">TIP-191 \"TRON Signed Message\" formatida imzolaydi (TronLink / TronWeb verifyMessageV2 ishlab chiqaradigan format). Imzo bu hamyon manziliga bogʻlanadi.</string>
+    <string name="trx_verifies_a_tip_191">TIP-191 \"TRON Signed Message\" imzosini tekshiradi (TronLink / TronWeb). T-manzil, xabar va 0x-hex imzoni istalgan manbadan qoʻying.</string>
+
+    <!-- CollectPolicy.denialMessage: merchant-facing copy that renders in the
+         collect sheet AND travels to the POS mini-app in the result envelope.
+         It was hardcoded English because a `when` branch is not a `return`, so
+         the gate's copy-producing-function shape never reached it. The sanctions
+         wording here is the ADR text; the machine `reason` code is unchanged. -->
+    <string name="collect_unrecognized_code">Kod tanilmadi. Mijozdan Atribut QR ini koʻrsatishni soʻrang.</string>
+    <string name="collect_credential_declined">Mijoz guvohnomasi rad etildi.</string>
+    <!--
+         i18n: FRAGMENT, substituted into collect_denial_missing_claims at %2$s = "The
+         customer shared: %2$s", standing in for the list of disclosed attributes when it is
+         empty.
+    -->
+    <string name="collect_shared_nothing">hech narsa</string>
+    <!--
+         i18n: FRAGMENT, substituted into collect_denial_wrong_schema at %1$s = "Expected
+         %1$s", standing in for a schema name when none was requested. That slot normally
+         holds a machine schema name, so this is the only value that ever has to agree with
+         the surrounding words.
+    -->
+    <string name="collect_a_different_credential">boshqa guvohnoma</string>
+    <string name="collect_denial_missing_claims">Yoʻq: %1$s. Mijoz ulashdi: %2$s. Yetishmayotgan atributlarni qoʻshib, qaytadan taqdim etishni soʻrang.</string>
+    <string name="collect_denial_wrong_schema">Notoʻgʻri guvohnoma turi. %1$s kutilgan edi, mijoz esa %2$s ni taqdim etdi.</string>
+    <string name="collect_denial_stale_screening">Mijozning sanksiya tekshiruvi yoʻq yoki ruxsat etilganidan eski. Yangi tekshiruv soʻrang.</string>
+    <!--
+         i18n: Sanctions result wording is fixed by the release: "flagged for review", never
+         "clean" and never an assertion of guilt.
+    -->
+    <string name="collect_denial_sanctioned">Mijozning sanksiya tekshiruvi koʻrib chiqish uchun belgilangan. Toʻlov bloklandi.</string>
+    <!--
+         i18n: Merchant-facing POS denial. "this device" here is the MERCHANT'S PHONE, not a
+         hardware wallet, unlike almost every other "device" in this app. Render it as the
+         handset.
+    -->
+    <string name="collect_denial_verification_unavailable">Guvohnomani bu telefonda kriptografik tarzda tekshirib boʻlmadi. Serverda tekshirish talab qilinadi.</string>
+    <string name="collect_denial_other">Rad etildi: %1$s</string>
+
+    <!-- i18n: Document-kind copy for the Tap ID document picker. These were
+         `when (this) -> "..."` literals inside the IDDocumentKind enum, which
+         has no Context and so could not resolve a resource; they shipped English
+         in all 31 locales. -->
+    <string name="id_kind_other_title">Boshqa shaxs hujjati</string>
+    <string name="id_kind_passport_number">Pasport raqami</string>
+    <string name="id_kind_passport_blurb">Muqovasida chip belgisi boʻlgan har qanday ePasport (2010 yildan buyon berilgan koʻpchilik pasportlar).</string>
+    <string name="id_kind_other_blurb">Boshqa ICAO bilan mos ID lar (EU milliy ID kartalari, yashash ruxsatnomalari, shunga oʻxshash formatlar).</string>
+
+    <!-- i18n: chip-derived document-kind labels, previously English literals
+         in IDDocument.kindLabel. -->
+    <string name="id_kind_id_card">ID karta</string>
+    <string name="id_kind_residence_permit">Yashash uchun ruxsatnoma</string>
+    <string name="id_kind_visa">Viza</string>
+    <string name="id_kind_document">Hujjat</string>
+
+    <!-- i18n: NFC read progress, previously literals passed to an onProgress
+         callback. Rendered verbatim in the tap sheet, so a user holding a
+         passport to the phone read English in every locale. -->
+    <string name="id_read_progress_chip">Pasport chipi shu telefonda oʻqilmoqda va tekshirilmoqda.</string>
+    <string name="id_read_progress_data">Pasport maʼlumotlari bu telefonda oʻqilmoqda.</string>
+    <string name="id_read_success">Pasport muvaffaqiyatli oʻqildi</string>
+
+    <!-- i18n: network failure copy. These replace raw exception text such as
+         Android's own "Unable to resolve host ...: No address associated with
+         hostname", which the platform ships English-only and which says
+         nothing useful to a holder. -->
+    <string name="err_no_connection">Internet aloqasi yoʻq. Tarmoqni tekshirib, qayta urinib koʻring.</string>
+    <string name="err_timed_out">Ulanish vaqti tugadi. Qayta urinib koʻring.</string>
+    <string name="err_unexpected">Xatolik yuz berdi. Qayta urinib koʻring.</string>
+    <!-- Each of these comes in a WITH-HOST and a NO-HOST form rather than
+         substituting a noun like "the server" into %1$s. Translators on two
+         separate batches independently flagged that: a bare noun dropped into
+         a sentence slot cannot carry the case or definiteness the surrounding
+         grammar needs (Hebrew wanted the definite article, Russian a case),
+         so the sentence reads wrong in exactly the languages that inflect. A
+         hostname is a proper noun and substitutes safely; a common noun does
+         not, so the no-host case gets its own whole sentence. -->
+    <string name="err_server_unreachable">%1$s ga ulanib boʻlmadi. Aloqani tekshiring yoki birozdan soʻng qayta urinib koʻring.</string>
+    <string name="err_server_unreachable_generic">Serverga ulanib boʻlmadi. Ulanishingizni tekshiring yoki birozdan soʻng qayta urinib koʻring.</string>
+    <string name="err_secure_connection">%1$s bilan xavfsiz ulanish oʻrnatilmadi.</string>
+    <string name="err_secure_connection_generic">Xavfsiz ulanish oʻrnatish boʻlmadi.</string>
+    <string name="err_server_problem">%1$s muammo haqida xabar berdi. Birozdan soʻng qayta urinib koʻring.</string>
+    <string name="err_server_problem_generic">Server muammo haqida xabar berdi. Birozdan soʻng qayta urinib koʻring.</string>
+
+    <!-- i18n: status and error copy previously passed as literals to onStatus /
+         onError callbacks, which no gate sink could see. -->
+    <string name="commerce_waiting_customer">Mijoz tasdiqlashi kutilmoqda…</string>
+    <string name="commerce_decrypt_failed">Javob keldi, lekin uni shifrdan chiqarib boʻlmadi. Mijozdan qayta urinishni soʻrang.</string>
+    <string name="issuance_checking_issuer">Beruvchi tekshirilmoqda (%1$s-urinish)…</string>
+    <string name="credential_already_in_wallet">Bu guvohnoma allaqachon hamyoningizda.</string>
+    <string name="credential_received">Guvohnoma qabul qilindi</string>
+    <string name="issuer_still_anchoring">Beruvchi hali mahkamlamoqda. 10s dan soʻng qayta urinilmoqda…</string>
+    <string name="wallet_unlock_to_discover">Dasturiy hamyonlarni topish uchun shaxsingiz qulfini oching.</string>
+    <string name="device_kind_not_second_factor">Bu turdagi qurilmani ikkinchi omil sifatida ishlatib boʻlmaydi.</string>
+
+    <!-- i18n: exception copy that reached the UI as English literals. These
+         two types are constructed deep in networking/commerce code with no
+         composable in scope, so like IDDocumentIssuanceException they resolve
+         a @StringRes lazily against the application context. -->
+    <string name="commerce_no_amount">Savdogar miqdorni koʻrsatmadi.</string>
+    <string name="commerce_no_invoice">Savdogar Lightning hisob-fakturasini bermadi.</string>
+    <string name="commerce_no_key">Savdogar shifrlash kalitini bermadi.</string>
+    <string name="commerce_cancelled">Mijoz javob berishidan oldin Tekshirish va toʻlash bekor qilindi.</string>
+    <string name="commerce_bad_response">Server javobini oʻqish boʻlmadi.</string>
+    <string name="commerce_http_status">Server HTTP %1$s qaytardi.</string>
+    <string name="sanctions_disabled">Bu beruvchida sanksiya tekshiruvi oʻchirilgan.</string>
+    <string name="sanctions_request_failed">Tekshiruv soʻrovi muvaffaqiyatsiz. %1$s</string>
+    <string name="sanctions_bad_response">Tekshiruv xizmatidan kutilmagan javob.</string>
+
+    <!-- i18n: two more English prefixes that were built with string templates
+         rather than resources, so no gate sink saw them. -->
+    <string name="btc_sync_failed">Sinxronlash xatosi: %1$s</string>
+    <string name="verify_fetch_drop_failed">Dropni olib boʻlmadi: %1$s</string>
+
+    <!-- i18n: the duplicate-document guard. It was an English literal inside
+         DuplicateIDDocumentException, which the old `e.message ?: fallback`
+         happened to surface verbatim. Moving to userMessage() correctly stopped
+         trusting raw exception text, which turned this specific, actionable
+         sentence into a generic "could not save". The fix is to localize the
+         exception, not to go back to trusting raw text. -->
+    <string name="iddoc_already_saved">Bu hujjat allaqachon saqlangan.</string>
+
+    <!-- i18n: the pending-pickup row label for an auto-minted passport
+         credential. Resolved when the row is DRAWN, not when the pickup is
+         queued: the label is persisted to SharedPreferences and survives an
+         app restart, so localizing at write time would freeze a pending row in
+         whichever language happened to be active when the scan ran. Same
+         reason the mini-app catalog resolves its copy at read time. -->
+    <string name="pending_pickup_verified_identity">Tasdiqlangan shaxs</string>
+
+    <!-- i18n: the encrypted-backup contents manifest, shown when a backup is
+         exported and again when one is restored. Deliberately ONE set of
+         strings for both lists: the two are meant to read 1:1 so a user can
+         compare what went in against what came back, and two copies of the
+         wording would eventually drift. The manifest is computed for display
+         and never written into the blob, so translating it changes no format.
+
+         These were built as literals appended to a list, e.g.
+         mutableListOf("Identity & recovery phrase"), which is why no gate saw
+         them: the receiver is called `items`, not a copy-bearing name. -->
+    <string name="backup_item_identity">Shaxs va tiklash iborasi</string>
+    <string name="backup_item_wallets">%1$s hamyon (%2$s)</string>
+    <string name="backup_item_settings">Tarmoqlar, RPC/explorer almashtiruvlari, tokenlar, valyuta va ekran</string>
+    <string name="backup_item_issuers">Ishonchli beruvchilar (%1$s)</string>
+    <string name="backup_item_devices">Uskuna qurilmalar (%1$s)</string>
+    <string name="backup_item_address_book">Manzillar kitobi (%1$s)</string>
+    <string name="backup_item_lightning">Lightning hisoblari (%1$s)</string>
+    <string name="backup_item_credentials">Guvohnomalar (%1$s)</string>
+    <string name="backup_item_id_documents">ID hujjatlar / pasportlar (%1$s)</string>
+
+    <!-- i18n: restore warnings. These were built as
+         `warnings.add("Credential: ${it.message ?: "failed"}")`, which hid two
+         problems in one line: an English prefix no gate could see, and the
+         raw-exception-over-translation elvis again. The detail now goes through
+         userMessage() so a transport failure reads as our copy. -->
+    <string name="backup_warn_wallet_state">Hamyon holati: %1$s</string>
+    <string name="backup_warn_issuer">Ishonchli beruvchi \"%1$s\": %2$s</string>
+    <string name="backup_warn_devices_partial">Uskuna qurilmalar: %2$s dan %1$s tasi oʻqilmadi</string>
+    <string name="backup_warn_devices">Uskuna qurilmalar: %1$s</string>
+    <string name="backup_warn_address_book">Manzillar kitobi yozuvi: %1$s</string>
+    <string name="backup_warn_lightning_account">Lightning hisobi: %1$s</string>
+    <string name="backup_warn_lightning">Lightning hisoblari: %1$s</string>
+    <string name="backup_warn_credential">Guvohnoma: %1$s</string>
+    <string name="backup_warn_id_document">ID hujjat: %1$s</string>
+
+    <!-- i18n: wallet-discovery progress lines, appended to a `progress` list and
+         so invisible to every sink the gate knew about. Shared across all four
+         chains plus the hardware-device scan, which is why they were four
+         identical copies of the same English before. The trailing value is a
+         phase name or a probe summary: data, left as an argument. -->
+    <string name="discover_account_phase">Hisob %1$s: %2$s</string>
+    <string name="discover_account_scanning">Hisob %1$s: skanerlanmoqda…</string>
+    <string name="discover_account_empty">Hisob %1$s: boʻsh</string>
+    <string name="discover_no_funded_accounts">%1$s da mablagʻli hisoblar topilmadi.</string>
+    <string name="discover_no_active_accounts">Faol hisoblar topilmadi.</string>
+    <string name="discover_stopped_after_empty">Ketma-ket %1$s boʻsh hisobdan soʻng toʻxtatildi.</string>
+
+    <!-- i18n: transport names for the device-registration card. Mirrors the iOS
+         `transportName` switch. "NFC", "USB-C" and product names stay English;
+         "Bluetooth" and "camera" are ordinary words in a sentence. -->
+    <string name="devices_transport_bluetooth">Bluetooth</string>
+    <string name="devices_transport_camera">kamera</string>
+
+    <!-- Fallback name when a bound hardware device has no label. Mirrors the
+         iOS `boundDevice?.label ?? "device"`. -->
+    <string name="devices_fallback_device">qurilma</string>
+
+    <!-- i18n: hardware sign-message button, shared by all four chains. It was
+         four hardcoded copies of "Sign on device" inside
+         `Text(if (isHardware) "..." else stringResource(...))`. The literal sits
+         in a ternary rather than as Text's first argument, so no sink saw it,
+         and it shipped English everywhere. Chain-neutral key because the wording
+         is; the identical English already exists as btc_signing_on_device, so the
+         text-keyed corpus fills this in every locale with no new translation. -->
+    <string name="wallet_sign_on_device">Qurilmada imzolash</string>
+
+    <!-- i18n: hardware in-progress signing status, sibling of
+         wallet_sign_on_device above (same ternary shape, the OTHER branch: the
+         button while a hardware confirmation is pending, rather than its
+         at-rest label). Shared by all four chain message screens plus the
+         WalletConnect approval flow. -->
+    <string name="wallet_confirm_on_device">Qurilmangizda tasdiqlang…</string>
+
+    <!-- i18n: HardwareStage.SCANNING connection-stage line, when the sweep
+         knows which 0-based account it is on (e.g. "Scanning account 2..."). -->
+    <string name="wallet_scanning_account">Hisob %1$s skanerlanmoqda...</string>
+
+    <!-- i18n: schemaLabel()'s Emirates ID branch (schemaLabel is the Android
+         SchemaPalette twin). Its five sibling literals in the same when-map
+         are pre-existing backlog debt (see _ANDROID_HARDCODED_BACKLOG) and
+         stay hardcoded for now; this one is the credential-type name shown on
+         the Present / Verify screens for the ADGM Emirates ID schema. -->
+    <string name="schema_label_emirates_id">Emirates ID</string>
+
+    <!-- i18n: the sdnScreen (OpenSanctions) claim rendered as a short sentence
+         on the merchant-facing claim disclosure sheet (RealCommerceHolderContext.
+         claimDisplayText, mirrors iOS ScanVerifierSheet.attrValue /
+         CommercePaySheet). The screening date is omitted when unknown. -->
+    <string name="commerce_sanctions_claim">Sanksiyalar: %1$s</string>
+    <string name="commerce_sanctions_claim_dated">Sanksiyalar: %1$s (%2$s da tekshirilgan)</string>
+
+    <!-- i18n: Bitcoin fee-tier chip labels (BitcoinSendScreen SendFeeMode /
+         BumpFeeSheet BumpFeeMode) and Ethereum EIP-1559 gas-tier chip labels
+         (EthereumGasEstimator.Tier, resolved app-side since that enum lives
+         in the musnad-sdk module). These were enum CONSTRUCTOR ARGUMENTS, so
+         they shipped English in all 31 locales: an enum has no Context and
+         cannot call stringResource. The enums' stable ids (e.g. "fastest",
+         Tier.name "SLOW") are unaffected; only the display label moved here.
+         "Custom" reuses walletc_custom. -->
+    <string name="btc_fee_fastest">Eng tez</string>
+    <string name="btc_fee_half_hour">30 daq.</string>
+    <string name="btc_fee_hour">1 soat</string>
+    <string name="btc_fee_economy">Tejamkor</string>
+    <string name="eth_gas_slow">Sekin</string>
+    <string name="eth_gas_standard">Standart</string>
+    <string name="eth_gas_fast">Tez</string>
+</resources>

@@ -649,7 +649,7 @@ private fun monogram(doc: IDDocument): String {
  *  the clients - they are admin-only in the issuer console (ADR-0040). Explicit
  *  production allowlist, not a testnet heuristic (CAIP-2 84532 has no "sepolia"
  *  substring). Mirrors iOS ChainMark.isProduction. */
-private val PRODUCTION_CHAINS = setOf("eip155:1", "eip155:8453")
+private val PRODUCTION_CHAINS = setOf("eip155:1", "eip155:8453", "eip155:137")
 
 fun isProductionChain(chain: String): Boolean = chain.lowercase() in PRODUCTION_CHAINS
 

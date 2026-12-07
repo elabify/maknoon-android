@@ -56,6 +56,7 @@ import com.elabify.app.maknoon.ui.settings.AddressBookStore
 import com.elabify.app.maknoon.ui.settings.FiatPreferences
 import com.elabify.app.maknoon.ui.settings.TestnetAnchorSettings
 import com.elabify.musnad.data.CredentialEntity
+import com.elabify.musnad.data.upsertSuperseding
 import com.elabify.musnad.data.DeviceEntity
 import com.elabify.musnad.data.IssuerEntity
 import com.elabify.musnad.data.MaknoonStore
@@ -690,7 +691,11 @@ object MaknoonBackupV4 {
                 runCatching {
                     val header = cred.getJSONObject("header")
                     val cid = header.getString("cid")
-                    db.credentials().upsert(
+                    // Supersede on restore too, so a backup carrying both a
+                    // stale and a reissued copy lands as one credential rather
+                    // than two indistinguishable ones. Matches iOS, whose restore
+                    // path goes through the same superseding add.
+                    db.credentials().upsertSuperseding(
                         CredentialEntity(
                             cid = cid,
                             issuerDid = header.optString("iss"),

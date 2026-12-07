@@ -44,13 +44,84 @@ data class RegistryConfig(
          *  but they are frozen: they no longer receive issuer rotations,
          *  deactivations or new revocations. Reading them would report a stale
          *  issuer as active. Keep these in step with
-         *  smart-contracts/deployments/11155111.json; RegistryConfigTest asserts
-         *  they match. */
+         *  smart-contracts/deployments/11155111.json; the verifier-server test
+         *  client-registry-parity.test.ts reads THIS file and asserts they
+         *  match. */
         fun sepolia(rpcURL: String) = RegistryConfig(
             rpcURL = rpcURL,
             identityRegistry = "0xA228871E831F5AB6d220ce953c6A60D4F9a90d88",
             revocationRegistry = "0x2dC725379FCEb2611a646ED0b163c1E8E28E3579",
         )
+
+        /** Polygon PoS (smart-contracts/deployments/137.json).
+         *
+         *  cscaRegistry is pinned: the registry holds the full 714-certificate
+         *  pool, the same set Base carries. Verified on-chain 2026-12-07 by
+         *  reading count() (714) and isAnchored() for sample certificates,
+         *  against an RPC whose eth_chainId was confirmed to be 137. */
+        fun polygon(rpcURL: String) = RegistryConfig(
+            rpcURL = rpcURL,
+            identityRegistry = "0x56CCaCEf210fc24007a8C327C10540Ea0d5ac52A",
+            revocationRegistry = "0xcb51a95afeaC0Cd9698a4E46dA199476eC5E45B2",
+            cscaRegistry = "0x0c3f236C2e1B621201817c4096Fd6DB68b8539D0",
+        )
+
+        /** Base (smart-contracts/deployments/8453.json). The default.
+         *
+         *  identityRegistry here is the PROXY 0xE7fEB505. Base's nonce sequence
+         *  is offset by one from Ethereum and Polygon, so 0x56CCaCEf, the live
+         *  proxy on those chains, is Base's uninitialized IMPLEMENTATION;
+         *  reading it on Base returns a clean false for a registered issuer.
+         *
+         *  cscaRegistry is pinned: Base holds 714 anchored CSCA certificates.
+         *  Ethereum and Polygon now hold the identical 714-certificate pool and
+         *  are pinned too. Sepolia is deliberately NOT pinned: it sits at 687,
+         *  so 27 certificates that verify on the mainnets would draw a hard
+         *  negative there rather than a vacuous "not checked". Pin it once it
+         *  is topped up. */
+        fun base(rpcURL: String) = RegistryConfig(
+            rpcURL = rpcURL,
+            identityRegistry = "0xE7fEB5050E71Eb5Aa6040AE34380B1fF40abA2Ff",
+            revocationRegistry = "0xd976ce0F0874df9b798814349DbB2D2F67eac54c",
+            cscaRegistry = "0xc1F41F1F06E568b12C224e6220b6abd1799004B1",
+        )
+
+        /** Ethereum mainnet (smart-contracts/deployments/1.json).
+         *
+         *  Byte-identical addresses to Polygon's, because both chains were
+         *  deployed by the same EOA from the same nonce sequence. Distinct
+         *  contracts; only the chain id tells them apart, so the repeated
+         *  cscaRegistry literal is correct rather than a copy-paste slip.
+         *  Verified on-chain 2026-12-07: count() is 714 against an RPC whose
+         *  eth_chainId was confirmed to be 1. */
+        fun ethereum(rpcURL: String) = RegistryConfig(
+            rpcURL = rpcURL,
+            identityRegistry = "0x56CCaCEf210fc24007a8C327C10540Ea0d5ac52A",
+            revocationRegistry = "0xcb51a95afeaC0Cd9698a4E46dA199476eC5E45B2",
+            cscaRegistry = "0x0c3f236C2e1B621201817c4096Fd6DB68b8539D0",
+        )
+
+        /** Registries for one chain, or null when this build pins none for it.
+         *
+         *  Null rather than a Sepolia fallback, deliberately. The verifier
+         *  server made exactly that substitution and so asked one chain about
+         *  another chain's root, recording the inevitable false as "not
+         *  anchored". A caller here gets nothing back and must say it could not
+         *  check, which is a different answer from "the check failed".
+         *
+         *  Address collisions make the chain id load-bearing rather than
+         *  cosmetic. Polygon's LIVE IdentityRegistry above is byte-identical to
+         *  Sepolia's RETIRED RevocationRegistry, because every chain is
+         *  deployed by the same EOA from the same nonce sequence. Resolving one
+         *  of these addresses without its chain id is always a bug. */
+        fun forCaip2(caip2: String, rpcURL: String): RegistryConfig? =
+            when (caip2.lowercase()) {
+                "eip155:8453" -> base(rpcURL)
+                "eip155:1" -> ethereum(rpcURL)
+                "eip155:137" -> polygon(rpcURL)
+                "eip155:11155111" -> sepolia(rpcURL)
+                else -> null
+            }
     }
 }
 

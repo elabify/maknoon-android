@@ -11,6 +11,7 @@ import com.elabify.maknoon.PassportFields
 import com.elabify.maknoon.PassportReadSession
 import com.elabify.musnad.data.CredentialEntity
 import com.elabify.musnad.data.MaknoonStore
+import com.elabify.musnad.data.upsertSuperseding
 import com.elabify.musnad.net.IssuerClient
 import com.elabify.musnad.net.PickupOutcome
 import com.elabify.musnad.present.ParsedCredential
@@ -61,7 +62,7 @@ internal class MusnadIssuanceImpl(
             val json = pending[preview.cid.value]
                 ?: throw MaknoonError.InvalidRequest("Resolve the pickup before accepting")
             MaknoonStore.open(appContext).credentials()
-                .upsert(credentialEntityOf(json, System.currentTimeMillis()))
+                .upsertSuperseding(credentialEntityOf(json, System.currentTimeMillis()))
             pending.remove(preview.cid.value)
             preview.cid
         }

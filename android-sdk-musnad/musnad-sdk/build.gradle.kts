@@ -17,7 +17,7 @@ group = "com.elabify.musnad"
 // unrelated version lines only invite "which 0.1.0 was that" questions. When
 // the SDK genuinely releases independently this can fork, and the versioning
 // rules in the SDK README apply from that point.
-version = (findProperty("sdkVersion") as String?) ?: "0.7.2"
+version = (findProperty("sdkVersion") as String?) ?: "0.7.3"
 
 // WalletCore pulls full guava (with the real ListenableFuture); androidx pulls
 // the empty `listenablefuture` stub. Drop the stub to avoid a duplicate class.
