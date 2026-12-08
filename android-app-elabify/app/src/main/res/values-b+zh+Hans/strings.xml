@@ -45,6 +45,9 @@
     <string name="settings_identity">身份</string>
     <string name="settings_devices">设备</string>
     <string name="settings_networks">网络</string>
+    <string name="settings_credential_verification">凭证验证</string>
+    <string name="settings_identity_network">身份网络</string>
+    <string name="settings_identity_network_footer">用于查询凭证发行方是否已注册且仍然有效的网络。吊销检查和锚定检查始终在凭证自身指定的网络上执行，无论此处选择哪个网络。</string>
     <string name="settings_apps">应用</string>
     <string name="settings_address_book">地址簿</string>
     <string name="settings_currency">货币</string>
@@ -331,6 +334,13 @@
     <string name="present_verifier">验证方</string>
     <string name="present_verifier_lower">验证方</string>
     <string name="present_wants">需要：%1$s</string>
+    <string name="present_checked_on">在 %1$s 上核验</string>
+    <string name="present_verifier_choice">（验证方选择）</string>
+    <string name="present_net_no_anchors">此凭证尚未锚定到任何网络。</string>
+    <string name="present_net_none_requested">验证方不接受此凭证已锚定的任何网络。</string>
+    <string name="present_net_only_accepts">验证方仅接受 %1$s，而此凭证未锚定在该网络上。</string>
+    <string name="present_net_none_reachable">本应用没有此凭证所锚定的链的网络设置。</string>
+    <string name="present_net_unsupported_clause">验证方要求的网络限制本应用无法识别。</string>
     <string name="present_attributes">属性</string>
     <string name="present_deselect_all">取消全选</string>
     <string name="present_select_all">全选</string>
@@ -616,6 +626,11 @@
     <string name="identity_id_documents">身份证件</string>
     <string name="identity_pending_pickups">待领取项</string>
     <string name="identity_anchoring">锚定中…</string>
+    <string name="anchors_sheet_title">锚定网络</string>
+    <string name="anchors_sheet_footer">签发方会向每个网络写入一个批次根。打开交易即可在该网络自己的浏览器上查看这次写入。</string>
+    <string name="anchors_anchored_at">锚定于 %1$s</string>
+    <string name="anchors_transaction">交易</string>
+    <string name="anchors_registry">注册表</string>
     <string name="identity_cancel_pending_pickup">取消待领取项</string>
     <string name="identity_verify_and_pay_unavailable">验证并支付不可用</string>
     <string name="identity_verify_and_pay_expired">此验证并支付码已过期或已被使用。请商户出示新的验证码。</string>
@@ -1130,6 +1145,11 @@
     <string name="verify_fetch_drop_failed">无法获取投放：%1$s</string>
     <string name="iddoc_already_saved">此证件已保存。</string>
     <string name="pending_pickup_verified_identity">已验证身份</string>
+    <string name="pending_pickup_awaiting_review">等待签发方审核…</string>
+    <string name="pending_pickup_approved_no_link">已批准，但签发方无法返回领取链接。</string>
+    <string name="pending_pickup_rejected_reason">签发方拒绝了此次提交：%1$s</string>
+    <string name="pending_pickup_rejected">签发方拒绝了此次提交。</string>
+    <string name="pending_pickup_never_received">签发方从未收到此次提交。请重新发送。</string>
     <string name="backup_item_identity">身份和恢复短语</string>
     <string name="backup_item_wallets">%1$s 钱包（%2$s）</string>
     <string name="backup_item_settings">网络、RPC／区块浏览器覆盖、代币、货币与显示</string>

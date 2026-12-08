@@ -52,6 +52,9 @@
     <string name="settings_identity">Nasname</string>
     <string name="settings_devices">Cîhaz</string>
     <string name="settings_networks">Tor</string>
+    <string name="settings_credential_verification">Verastkirina bawernameyê</string>
+    <string name="settings_identity_network">Tora nasnameyê</string>
+    <string name="settings_identity_network_footer">Ew tor e ku jê tê pirsîn ka derxistkerê bawernameyê qeydkirî ye û hîn jî çalak e. Kontrolên betalkirinê û girêdanê her tim li ser tora ku bawername bi xwe diyar dike dimeşin, çi li vir were hilbijartin.</string>
     <string name="settings_apps">Sepan</string>
     <string name="settings_address_book">Pirtûka navnîşanan</string>
     <string name="settings_currency">Dirav</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">Piştrastker</string>
     <string name="present_verifier_lower">piştrastker</string>
     <string name="present_wants">Dixwaze: %1$s</string>
+    <string name="present_checked_on">Li ser %1$s hate kontrolkirin</string>
+    <string name="present_verifier_choice">(hilbijartina piştrastker)</string>
+    <string name="present_net_no_anchors">Ev bawername hîn li ser tu torê nehatiye lengerkirin.</string>
+    <string name="present_net_none_requested">Piştrastker tu tora ku ev bawername lê hatiye lengerkirin qebûl nake.</string>
+    <string name="present_net_only_accepts">Piştrastker tenê %1$s qebûl dike, û ev bawername li wir nehatiye lengerkirin.</string>
+    <string name="present_net_none_reachable">Ji bo Chainên ku ev bawername li ser wan hatiye lengerkirin, mîhengên torê di vê sepanê de tune ne.</string>
+    <string name="present_net_unsupported_clause">Piştrastker sînorek torê xwest ku ev sepan jê fêm nake.</string>
     <string name="present_attributes">Taybetmendî</string>
     <string name="present_deselect_all">Hilbijartinê rake</string>
     <string name="present_select_all">Hemûyan hilbijêre</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">Belgeyên nasnameyê</string>
     <string name="identity_pending_pickups">Stendinên li bendê</string>
     <string name="identity_anchoring">Tê lengerkirin…</string>
+    <string name="anchors_sheet_title">Torên lengerkirî</string>
+    <string name="anchors_sheet_footer">Belavker li her torê rehekê komê dinivîse. Gava ku tu danûstandinê vekî, ew nivîsandin li gerokê tora bi xwe tê dîtin.</string>
+    <string name="anchors_anchored_at">Di %1$s de hate lengerkirin</string>
+    <string name="anchors_transaction">Danûstendin</string>
+    <string name="anchors_registry">Qeydgeh</string>
     <string name="identity_cancel_pending_pickup">Hilgirtina li bendê betal bike</string>
     <string name="identity_verify_and_pay_unavailable">Piştrastkirin û Dayîn ne berdest e</string>
     <string name="identity_verify_and_pay_expired">Dema vê koda Piştrastkirin &amp; Dayîn qediyaye an jixwe hatiye bikaranîn. Ji firoşkar bixwaze ku kodeke nû nîşan bide.</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">Drop nehat wergirtin: %1$s</string>
     <string name="iddoc_already_saved">Ev belge berê hate tomarkirin.</string>
     <string name="pending_pickup_verified_identity">Nasnameya piştrastkirî</string>
+    <string name="pending_pickup_awaiting_review">Li benda nirxandina belavker…</string>
+    <string name="pending_pickup_approved_no_link">Hate pejirandin, lê belavker nekarî girêdana wergirtinê vegerîne.</string>
+    <string name="pending_pickup_rejected_reason">Belavker ev şandin red kir: %1$s</string>
+    <string name="pending_pickup_rejected">Belavker ev şandin red kir.</string>
+    <string name="pending_pickup_never_received">Belavker ev şandin qet wernegirt. Wê dîsa bişîne.</string>
     <string name="backup_item_identity">Nasname û hevoka vegerandinê</string>
     <string name="backup_item_wallets">Cizdanên %1$s (%2$s)</string>
     <string name="backup_item_settings">Tor, RPC/Explorerên taybet, token, drav û dîmen</string>

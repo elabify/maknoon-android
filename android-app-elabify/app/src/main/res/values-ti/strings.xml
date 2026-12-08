@@ -52,6 +52,9 @@
     <string name="settings_identity">መንነት</string>
     <string name="settings_devices">መሳርሕታት</string>
     <string name="settings_networks">መርበባት</string>
+    <string name="settings_credential_verification">ምርግጋጽ ክረደንሻል</string>
+    <string name="settings_identity_network">መርበብ መንነት</string>
+    <string name="settings_identity_network_footer">እቲ ኣውጻኢ ክረደንሻል ተመዝጊቡን ክሳዕ ሕጂ ንጡፍን ምዃኑ ዝሕተተሉ መርበብ። መርመራ ምስራዝን መልህቕን ኣብዚ እንታይ እኳ እንተተመርጸ፡ ወትሩ ኣብቲ ክረደንሻል ባዕሉ ዝጠቅሶ መርበብ ይካየድ።</string>
     <string name="settings_apps">ኣፕታት</string>
     <string name="settings_address_book">ደብተር ኣድራሻ</string>
     <string name="settings_currency">ባጤራ</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">ኣረጋጋጺ</string>
     <string name="present_verifier_lower">ኣረጋጋጺ</string>
     <string name="present_wants">ዝደልዮ: %1$s</string>
+    <string name="present_checked_on">ኣብ %1$s ተረጋጊጹ</string>
+    <string name="present_verifier_choice">(ምርጫ እቲ ኣረጋጋጺ)</string>
+    <string name="present_net_no_anchors">እዚ ክረደንሻል ክሳብ ሕጂ ኣብ ዝኾነ መርበብ ኣይተመልህቐን።</string>
+    <string name="present_net_none_requested">እቲ ኣረጋጋጺ እዚ ክረደንሻል ዝተመልህቐሉ ዝኾነ መርበብ ኣይቕበልን።</string>
+    <string name="present_net_only_accepts">እቲ ኣረጋጋጺ %1$s ጥራይ እዩ ዝቕበል፣ እዚ ክረደንሻል ከኣ ኣብኡ ኣይተመልህቐን።</string>
+    <string name="present_net_none_reachable">እዚ ክረደንሻል ኣብዝተመልህቐሎም ሰንሰለታት ናይ መርበብ ቅንብራት ኣብዚ ኣፕ የለን።</string>
+    <string name="present_net_unsupported_clause">እቲ ኣረጋጋጺ እዚ ኣፕ ዘይርድኦ ናይ መርበብ ገደብ ሓቲቱ።</string>
     <string name="present_attributes">ባህርያት</string>
     <string name="present_deselect_all">ምርጫ ኣጽሪ</string>
     <string name="present_select_all">ኩሉ ምረጽ</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">ሰነዳት መንነት</string>
     <string name="identity_pending_pickups">ናይ ትጽቢት ምውሳዳት</string>
     <string name="identity_anchoring">መልህቕ ኣብ ምድርባይ…</string>
+    <string name="anchors_sheet_title">እተመልሀቑ መርበባት</string>
+    <string name="anchors_sheet_footer">ኣውጻኢ ኣብ ነፍሲ ወከፍ መርበብ ሱር ጥርናፈ ይጽሕፍ። ነቲ ልውውጥ ምስ ትኸፍቶ፣ እቲ ጽሑፍ ኣብ ናይቲ መርበብ ባዕሉ መድህብ ይረአ።</string>
+    <string name="anchors_anchored_at">ኣብ %1$s ተመልሂቑ</string>
+    <string name="anchors_transaction">ትራንዛክሽን</string>
+    <string name="anchors_registry">መዝገብ</string>
     <string name="identity_cancel_pending_pickup">ናይ ትጽቢት ምውሳድ ሰርዝ</string>
     <string name="identity_verify_and_pay_unavailable">ኣረጋግጽን ክፈልን ኣይርከብን</string>
     <string name="identity_verify_and_pay_expired">እዚ ኮድ ኣረጋግጽን ክፈልን ግዜኡ ወዲኡ ወይ ድሮ ተጠቒሙ. ነቲ ነጋዳይ ሓድሽ ኮድ ከርኢ ሓቶ.</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">Drop ከምጽእ ኣይከኣለን: %1$s</string>
     <string name="iddoc_already_saved">እዚ ሰነድ ድሮ ተቐሚጡ ኣሎ.</string>
     <string name="pending_pickup_verified_identity">ዝተረጋገጸ መንነት</string>
+    <string name="pending_pickup_awaiting_review">ናይ ኣውጻኢ ገምጋም ይጽበ ኣሎ…</string>
+    <string name="pending_pickup_approved_no_link">ጸዲቑ፣ ግን ኣውጻኢ መውሰዲ መላግቦ ክመልስ ኣይከኣለን።</string>
+    <string name="pending_pickup_rejected_reason">ኣውጻኢ ነዚ ምቕራብ ነጺግዎ፦ %1$s</string>
+    <string name="pending_pickup_rejected">ኣውጻኢ ነዚ ምቕራብ ነጺግዎ።</string>
+    <string name="pending_pickup_never_received">ኣውጻኢ ነዚ ምቕራብ ኣይበጽሖን። እንደገና ስደዶ።</string>
     <string name="backup_item_identity">መንነትን ዘርኢ ቃላትን</string>
     <string name="backup_item_wallets">ዋሌታት %1$s (%2$s)</string>
     <string name="backup_item_settings">መርበባት, ፍሉይ RPC/ኤክስፕሎረር, ቶከናት, ባጤራን መርኢትን</string>

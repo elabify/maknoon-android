@@ -52,6 +52,9 @@
     <string name="settings_identity">पहचान</string>
     <string name="settings_devices">डिवाइस</string>
     <string name="settings_networks">नेटवर्क</string>
+    <string name="settings_credential_verification">क्रेडेंशियल सत्यापन</string>
+    <string name="settings_identity_network">पहचान नेटवर्क</string>
+    <string name="settings_identity_network_footer">वह नेटवर्क जिससे पूछा जाता है कि क्रेडेंशियल का जारीकर्ता पंजीकृत है और अब भी सक्रिय है या नहीं। निरस्तीकरण और एंकर जाँच हमेशा उसी नेटवर्क पर चलती हैं जिसे क्रेडेंशियल स्वयं बताता है, चाहे यहाँ कुछ भी चुना गया हो।</string>
     <string name="settings_apps">ऐप्स</string>
     <string name="settings_address_book">एड्रेस बुक</string>
     <string name="settings_currency">मुद्रा</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">सत्यापनकर्ता</string>
     <string name="present_verifier_lower">सत्यापनकर्ता</string>
     <string name="present_wants">माँग: %1$s</string>
+    <string name="present_checked_on">%1$s पर जाँचा गया</string>
+    <string name="present_verifier_choice">(सत्यापनकर्ता की पसंद)</string>
+    <string name="present_net_no_anchors">यह क्रेडेंशियल अभी किसी नेटवर्क पर एंकर्ड नहीं है।</string>
+    <string name="present_net_none_requested">जिन नेटवर्क पर यह क्रेडेंशियल एंकर्ड है, उनमें से कोई भी सत्यापनकर्ता स्वीकार नहीं करता।</string>
+    <string name="present_net_only_accepts">सत्यापनकर्ता केवल %1$s स्वीकार करता है, और यह क्रेडेंशियल वहाँ एंकर्ड नहीं है।</string>
+    <string name="present_net_none_reachable">जिन चेन पर यह क्रेडेंशियल एंकर्ड है, उनके लिए इस ऐप में कोई नेटवर्क सेटिंग नहीं है।</string>
+    <string name="present_net_unsupported_clause">सत्यापनकर्ता ने ऐसी नेटवर्क शर्त माँगी है जिसे यह ऐप नहीं समझता।</string>
     <string name="present_attributes">विशेषताएँ</string>
     <string name="present_deselect_all">चयन हटाएँ</string>
     <string name="present_select_all">सभी चुनें</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">पहचान दस्तावेज़</string>
     <string name="identity_pending_pickups">लंबित पिकअप</string>
     <string name="identity_anchoring">एंकर हो रहा है…</string>
+    <string name="anchors_sheet_title">एंकर किए गए नेटवर्क</string>
+    <string name="anchors_sheet_footer">जारीकर्ता हर नेटवर्क पर एक बैच रूट लिखता है। ट्रांज़ैक्शन खोलने पर वह लेखन उसी नेटवर्क के अपने एक्सप्लोरर पर दिखता है।</string>
+    <string name="anchors_anchored_at">%1$s को एंकर किया गया</string>
+    <string name="anchors_transaction">लेनदेन</string>
+    <string name="anchors_registry">रजिस्ट्री</string>
     <string name="identity_cancel_pending_pickup">लंबित पिकअप रद्द करें</string>
     <string name="identity_verify_and_pay_unavailable">सत्यापन और भुगतान उपलब्ध नहीं</string>
     <string name="identity_verify_and_pay_expired">यह सत्यापन और भुगतान कोड समाप्त हो चुका है या पहले ही इस्तेमाल हो चुका है। व्यापारी से नया कोड दिखाने को कहें।</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">ड्रॉप प्राप्त नहीं हो सका: %1$s</string>
     <string name="iddoc_already_saved">यह दस्तावेज़ पहले से सेव है।</string>
     <string name="pending_pickup_verified_identity">सत्यापित पहचान</string>
+    <string name="pending_pickup_awaiting_review">जारीकर्ता की समीक्षा की प्रतीक्षा…</string>
+    <string name="pending_pickup_approved_no_link">मंज़ूर हो गया, लेकिन जारीकर्ता पिकअप लिंक नहीं दे सका।</string>
+    <string name="pending_pickup_rejected_reason">जारीकर्ता ने इस सबमिशन को अस्वीकार कर दिया: %1$s</string>
+    <string name="pending_pickup_rejected">जारीकर्ता ने इस सबमिशन को अस्वीकार कर दिया।</string>
+    <string name="pending_pickup_never_received">जारीकर्ता को यह सबमिशन कभी नहीं मिला। इसे दोबारा भेजें।</string>
     <string name="backup_item_identity">पहचान और गुप्त वाक्यांश</string>
     <string name="backup_item_wallets">%1$s वॉलेट (%2$s)</string>
     <string name="backup_item_settings">नेटवर्क, RPC/एक्सप्लोरर ओवरराइड, टोकन, मुद्रा और डिस्प्ले</string>

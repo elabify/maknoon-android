@@ -52,6 +52,9 @@
     <string name="settings_identity">Identità</string>
     <string name="settings_devices">Dispositivi</string>
     <string name="settings_networks">Reti</string>
+    <string name="settings_credential_verification">Verifica delle credenziali</string>
+    <string name="settings_identity_network">Rete di identità</string>
+    <string name="settings_identity_network_footer">La rete a cui si chiede se l\'emittente di una credenziale è registrato e ancora attivo. I controlli di revoca e di ancoraggio vengono sempre eseguiti sulla rete indicata dalla credenziale stessa, qualunque sia la scelta effettuata qui.</string>
     <string name="settings_apps">App</string>
     <string name="settings_address_book">Rubrica</string>
     <string name="settings_currency">Valuta</string>
@@ -349,6 +352,13 @@
     <string name="present_verifier">Verificatore</string>
     <string name="present_verifier_lower">verificatore</string>
     <string name="present_wants">Richiede: %1$s</string>
+    <string name="present_checked_on">Verificato su %1$s</string>
+    <string name="present_verifier_choice">(scelta del verificatore)</string>
+    <string name="present_net_no_anchors">Questa credenziale non è ancora ancorata ad alcuna rete.</string>
+    <string name="present_net_none_requested">Il verificatore non accetta nessuna rete su cui questa credenziale sia ancorata.</string>
+    <string name="present_net_only_accepts">Il verificatore accetta solo %1$s, e questa credenziale non è ancorata lì.</string>
+    <string name="present_net_none_reachable">Questa app non ha impostazioni di rete per le Chain su cui questa credenziale è ancorata.</string>
+    <string name="present_net_unsupported_clause">Il verificatore ha chiesto un vincolo di rete che questa app non comprende.</string>
     <string name="present_attributes">Attributi</string>
     <string name="present_deselect_all">Deseleziona tutto</string>
     <string name="present_select_all">Seleziona tutto</string>
@@ -660,6 +670,11 @@
     <string name="identity_id_documents">Documenti d\'identità</string>
     <string name="identity_pending_pickups">Ritiri in attesa</string>
     <string name="identity_anchoring">Ancoraggio…</string>
+    <string name="anchors_sheet_title">Reti di ancoraggio</string>
+    <string name="anchors_sheet_footer">L\'emittente scrive una radice di lotto su ogni rete. Aprendo la transazione vedi quella scrittura sull\'explorer della rete stessa.</string>
+    <string name="anchors_anchored_at">Ancorata il %1$s</string>
+    <string name="anchors_transaction">Transazione</string>
+    <string name="anchors_registry">Registro</string>
     <string name="identity_cancel_pending_pickup">Annulla il ritiro in attesa</string>
     <string name="identity_verify_and_pay_unavailable">Verifica e Paga non disponibile</string>
     <string name="identity_verify_and_pay_expired">Questo codice Verifica e paga è scaduto o è già stato usato. Chiedi all\'esercente di mostrarne uno nuovo.</string>
@@ -1184,6 +1199,11 @@
     <string name="verify_fetch_drop_failed">Impossibile recuperare il drop: %1$s</string>
     <string name="iddoc_already_saved">Questo documento è già salvato.</string>
     <string name="pending_pickup_verified_identity">Identità verificata</string>
+    <string name="pending_pickup_awaiting_review">In attesa della revisione dell\'emittente…</string>
+    <string name="pending_pickup_approved_no_link">Approvato, ma l\'emittente non ha potuto restituire un link di ritiro.</string>
+    <string name="pending_pickup_rejected_reason">L\'emittente ha rifiutato questo invio: %1$s</string>
+    <string name="pending_pickup_rejected">L\'emittente ha rifiutato questo invio.</string>
+    <string name="pending_pickup_never_received">L\'emittente non ha mai ricevuto questo invio. Invialo di nuovo.</string>
     <string name="backup_item_identity">Identità e frase di recupero</string>
     <string name="backup_item_wallets">Wallet %1$s (%2$s)</string>
     <string name="backup_item_settings">Reti, override RPC/explorer, token, valuta e visualizzazione</string>

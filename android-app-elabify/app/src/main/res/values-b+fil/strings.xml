@@ -52,6 +52,9 @@
     <string name="settings_identity">Identidad</string>
     <string name="settings_devices">Mga device</string>
     <string name="settings_networks">Mga network</string>
+    <string name="settings_credential_verification">Pagberipika ng kredensyal</string>
+    <string name="settings_identity_network">Network ng pagkakakilanlan</string>
+    <string name="settings_identity_network_footer">Ang network na tinatanong kung ang issuer ng isang kredensyal ay nakarehistro at aktibo pa. Ang mga pagsusuri sa pagbawi at sa anchor ay palaging isinasagawa sa network na mismong itinutukoy ng kredensyal, anuman ang piliin dito.</string>
     <string name="settings_apps">Mga app</string>
     <string name="settings_address_book">Listahan ng address</string>
     <string name="settings_currency">Salapi</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">Verifier</string>
     <string name="present_verifier_lower">verifier</string>
     <string name="present_wants">Hinihingi: %1$s</string>
+    <string name="present_checked_on">Sinuri sa %1$s</string>
+    <string name="present_verifier_choice">(pinili ng verifier)</string>
+    <string name="present_net_no_anchors">Hindi pa naka-anchor ang kredensyal na ito sa anumang network.</string>
+    <string name="present_net_none_requested">Walang tinatanggap na network ang verifier kung saan naka-anchor ang kredensyal na ito.</string>
+    <string name="present_net_only_accepts">%1$s lang ang tinatanggap ng verifier, at hindi naka-anchor doon ang kredensyal na ito.</string>
+    <string name="present_net_none_reachable">Walang network settings ang app na ito para sa mga chain kung saan naka-anchor ang kredensyal na ito.</string>
+    <string name="present_net_unsupported_clause">Humiling ang verifier ng paghihigpit sa network na hindi naiintindihan ng app na ito.</string>
     <string name="present_attributes">Mga attribute</string>
     <string name="present_deselect_all">I-deselect lahat</string>
     <string name="present_select_all">Piliin lahat</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">Mga dokumentong ID</string>
     <string name="identity_pending_pickups">Mga nakabinbing pagkuha</string>
     <string name="identity_anchoring">Ina-anchor…</string>
+    <string name="anchors_sheet_title">Mga naka-anchor na network</string>
+    <string name="anchors_sheet_footer">Nagsusulat ang issuer ng batch root sa bawat network. Kapag binuksan mo ang transaksyon, makikita mo ang pagsusulat na iyon sa sariling explorer ng network.</string>
+    <string name="anchors_anchored_at">Na-anchor noong %1$s</string>
+    <string name="anchors_transaction">Transaksyon</string>
+    <string name="anchors_registry">Registry</string>
     <string name="identity_cancel_pending_pickup">Kanselahin ang nakabinbing pickup</string>
     <string name="identity_verify_and_pay_unavailable">Hindi available ang Verify &amp; Pay</string>
     <string name="identity_verify_and_pay_expired">Nag-expire na o nagamit na ang Verify &amp; Pay code na ito. Hilingin sa merchant na magpakita ng bagong code.</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">Hindi makuha ang Drop: %1$s</string>
     <string name="iddoc_already_saved">Naka-save na ang dokumentong ito.</string>
     <string name="pending_pickup_verified_identity">Na-verify na identidad</string>
+    <string name="pending_pickup_awaiting_review">Naghihintay ng pagsusuri ng issuer…</string>
+    <string name="pending_pickup_approved_no_link">Naaprubahan, pero hindi makapagbigay ang issuer ng pickup link.</string>
+    <string name="pending_pickup_rejected_reason">Tinanggihan ng issuer ang pagsusumite na ito: %1$s</string>
+    <string name="pending_pickup_rejected">Tinanggihan ng issuer ang pagsusumite na ito.</string>
+    <string name="pending_pickup_never_received">Hindi natanggap ng issuer ang pagsusumite na ito. Ipadala ulit.</string>
     <string name="backup_item_identity">Identidad at recovery phrase</string>
     <string name="backup_item_wallets">%1$s wallet (%2$s)</string>
     <string name="backup_item_settings">Mga network, RPC/explorer override, token, salapi at display</string>

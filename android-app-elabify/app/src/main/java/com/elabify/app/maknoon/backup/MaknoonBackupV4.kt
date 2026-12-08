@@ -728,6 +728,7 @@ object MaknoonBackupV4 {
         // FiatPreferences / DisplayPreferences were already initialized at app
         // start, so they must be explicitly re-read.
         runCatching { FiatPreferences.reload() }
+        runCatching { com.elabify.app.maknoon.ui.settings.VerificationPreferences.reload() }
         runCatching { com.elabify.app.maknoon.ui.theme.DisplayPreferences.reload() }
         runCatching { LightningAccountStore(ctx).reload() }
         runCatching { IDDocumentStore.shared(ctx).reload() }

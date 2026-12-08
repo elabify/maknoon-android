@@ -52,6 +52,9 @@
     <string name="settings_identity">זהות</string>
     <string name="settings_devices">מכשירים</string>
     <string name="settings_networks">רשתות</string>
+    <string name="settings_credential_verification">אימות תעודות</string>
+    <string name="settings_identity_network">רשת הזהות</string>
+    <string name="settings_identity_network_footer">הרשת שאליה פונים כדי לברר אם מנפיק התעודה רשום ועדיין פעיל. בדיקות הביטול והעיגון מתבצעות תמיד ברשת שהתעודה עצמה מציינת, יהיה אשר ייבחר כאן.</string>
     <string name="settings_apps">אפליקציות</string>
     <string name="settings_address_book">ספר הכתובות</string>
     <string name="settings_currency">מטבע</string>
@@ -349,6 +352,13 @@
     <string name="present_verifier">מאמת</string>
     <string name="present_verifier_lower">מאמת</string>
     <string name="present_wants">מבקש: %1$s</string>
+    <string name="present_checked_on">נבדק ב-%1$s</string>
+    <string name="present_verifier_choice">(בחירת המאמת)</string>
+    <string name="present_net_no_anchors">התעודה הזו עדיין לא מעוגנת באף רשת.</string>
+    <string name="present_net_none_requested">המאמת אינו מקבל אף רשת שבה התעודה הזו מעוגנת.</string>
+    <string name="present_net_only_accepts">המאמת מקבל רק את %1$s, והתעודה הזו אינה מעוגנת שם.</string>
+    <string name="present_net_none_reachable">לאפליקציה הזו אין הגדרות רשת עבור השרשראות שבהן התעודה הזו מעוגנת.</string>
+    <string name="present_net_unsupported_clause">המאמת ביקש הגבלת רשת שהאפליקציה הזו לא מבינה.</string>
     <string name="present_attributes">תכונות</string>
     <string name="present_deselect_all">ביטול בחירת הכול</string>
     <string name="present_select_all">בחירת הכול</string>
@@ -660,6 +670,11 @@
     <string name="identity_id_documents">מסמכי זהות</string>
     <string name="identity_pending_pickups">איסופים ממתינים</string>
     <string name="identity_anchoring">מעגן…</string>
+    <string name="anchors_sheet_title">רשתות עיגון</string>
+    <string name="anchors_sheet_footer">המנפיק כותב שורש אצווה בכל רשת. פתיחת העסקה מציגה את הכתיבה הזו בסייר של הרשת עצמה.</string>
+    <string name="anchors_anchored_at">עוגן ב-%1$s</string>
+    <string name="anchors_transaction">עסקה</string>
+    <string name="anchors_registry">רישום</string>
     <string name="identity_cancel_pending_pickup">ביטול איסוף ממתין</string>
     <string name="identity_verify_and_pay_unavailable">אימות ותשלום אינו זמין</string>
     <string name="identity_verify_and_pay_expired">תוקף קוד אימות ותשלום זה פג, או שהקוד כבר נוצל. יש לבקש מבית העסק להציג קוד חדש.</string>
@@ -1184,6 +1199,11 @@
     <string name="verify_fetch_drop_failed">לא ניתן לאחזר את המסירה: %1$s</string>
     <string name="iddoc_already_saved">המסמך הזה כבר נשמר.</string>
     <string name="pending_pickup_verified_identity">זהות מאומתת</string>
+    <string name="pending_pickup_awaiting_review">ממתין לבדיקת המנפיק…</string>
+    <string name="pending_pickup_approved_no_link">אושר, אך המנפיק לא הצליח להחזיר קישור איסוף.</string>
+    <string name="pending_pickup_rejected_reason">המנפיק דחה את ההגשה הזו: %1$s</string>
+    <string name="pending_pickup_rejected">המנפיק דחה את ההגשה הזו.</string>
+    <string name="pending_pickup_never_received">המנפיק מעולם לא קיבל את ההגשה הזו. שלח אותה שוב.</string>
     <string name="backup_item_identity">זהות וביטוי שחזור</string>
     <string name="backup_item_wallets">ארנקי %1$s (%2$s)</string>
     <string name="backup_item_settings">רשתות, החלפות RPC/סייר, טוקנים, מטבע ותצוגה</string>

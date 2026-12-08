@@ -52,6 +52,9 @@
     <string name="settings_identity">شناخت</string>
     <string name="settings_devices">ڈیوائسز</string>
     <string name="settings_networks">نیٹ ورکس</string>
+    <string name="settings_credential_verification">سند کی تصدیق</string>
+    <string name="settings_identity_network">شناخت نیٹ ورک</string>
+    <string name="settings_identity_network_footer">وہ نیٹ ورک جس سے پوچھا جاتا ہے کہ سند کا جاری کنندہ رجسٹرڈ ہے اور اب بھی فعال ہے یا نہیں۔ منسوخی اور اینکر کی جانچ ہمیشہ اُسی نیٹ ورک پر ہوتی ہے جس کا تعین سند خود کرتی ہے، خواہ یہاں کچھ بھی منتخب کیا گیا ہو۔</string>
     <string name="settings_apps">ایپس</string>
     <string name="settings_address_book">ایڈریس بک</string>
     <string name="settings_currency">کرنسی</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">تصدیق کنندہ</string>
     <string name="present_verifier_lower">تصدیق کنندہ</string>
     <string name="present_wants">مطلوب: %1$s</string>
+    <string name="present_checked_on">%1$s پر جانچا گیا</string>
+    <string name="present_verifier_choice">(تصدیق کنندہ کا انتخاب)</string>
+    <string name="present_net_no_anchors">یہ سند ابھی کسی نیٹ ورک پر اینکرڈ نہیں ہے۔</string>
+    <string name="present_net_none_requested">جن نیٹ ورکس پر یہ سند اینکرڈ ہے، تصدیق کنندہ ان میں سے کوئی قبول نہیں کرتا۔</string>
+    <string name="present_net_only_accepts">تصدیق کنندہ صرف %1$s قبول کرتا ہے، اور یہ سند وہاں اینکرڈ نہیں ہے۔</string>
+    <string name="present_net_none_reachable">جن چینز پر یہ سند اینکرڈ ہے، ان کے لیے اس ایپ میں نیٹ ورک کی ترتیبات نہیں ہیں۔</string>
+    <string name="present_net_unsupported_clause">تصدیق کنندہ نے ایسی نیٹ ورک شرط مانگی ہے جو یہ ایپ نہیں سمجھتی۔</string>
     <string name="present_attributes">خصوصیات</string>
     <string name="present_deselect_all">سب کا انتخاب ہٹائیں</string>
     <string name="present_select_all">سب منتخب کریں</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">شناختی دستاویزات</string>
     <string name="identity_pending_pickups">زیر التوا پک اپس</string>
     <string name="identity_anchoring">اینکر ہو رہا ہے…</string>
+    <string name="anchors_sheet_title">اینکرڈ نیٹ ورکس</string>
+    <string name="anchors_sheet_footer">جاری کنندہ ہر نیٹ ورک پر ایک بیچ روٹ لکھتا ہے۔ ٹرانزیکشن کھولنے پر وہ تحریر اسی نیٹ ورک کے اپنے ایکسپلورر پر نظر آتی ہے۔</string>
+    <string name="anchors_anchored_at">%1$s کو اینکر کیا گیا</string>
+    <string name="anchors_transaction">ٹرانزیکشن</string>
+    <string name="anchors_registry">رجسٹری</string>
     <string name="identity_cancel_pending_pickup">زیر التوا پک اپ منسوخ کریں</string>
     <string name="identity_verify_and_pay_unavailable">تصدیق و ادائیگی دستیاب نہیں</string>
     <string name="identity_verify_and_pay_expired">اس تصدیق و ادائیگی کوڈ کی میعاد ختم ہو گئی ہے یا یہ پہلے استعمال ہو چکا ہے۔ تاجر سے نیا کوڈ دکھانے کو کہیں۔</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">ڈراپ حاصل نہیں ہو سکا: %1$s</string>
     <string name="iddoc_already_saved">یہ دستاویز پہلے ہی محفوظ ہے۔</string>
     <string name="pending_pickup_verified_identity">تصدیق شدہ شناخت</string>
+    <string name="pending_pickup_awaiting_review">جاری کنندہ کے جائزے کا انتظار…</string>
+    <string name="pending_pickup_approved_no_link">منظور ہو گیا، لیکن جاری کنندہ وصولی کا لنک نہیں دے سکا۔</string>
+    <string name="pending_pickup_rejected_reason">جاری کنندہ نے یہ درخواست مسترد کر دی: %1$s</string>
+    <string name="pending_pickup_rejected">جاری کنندہ نے یہ درخواست مسترد کر دی۔</string>
+    <string name="pending_pickup_never_received">جاری کنندہ کو یہ درخواست موصول نہیں ہوئی۔ اسے دوبارہ بھیجیں۔</string>
     <string name="backup_item_identity">شناخت اور بحالی فقرہ</string>
     <string name="backup_item_wallets">%1$s والٹس (%2$s)</string>
     <string name="backup_item_settings">نیٹ ورکس، RPC/ایکسپلورر اوور رائیڈز، ٹوکنز، کرنسی اور ڈسپلے</string>

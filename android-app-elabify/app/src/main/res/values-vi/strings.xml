@@ -52,6 +52,9 @@
     <string name="settings_identity">Danh tính</string>
     <string name="settings_devices">Thiết bị</string>
     <string name="settings_networks">Mạng</string>
+    <string name="settings_credential_verification">Xác minh chứng chỉ</string>
+    <string name="settings_identity_network">Mạng danh tính</string>
+    <string name="settings_identity_network_footer">Mạng được hỏi xem bên phát hành chứng chỉ đã đăng ký và còn hoạt động hay không. Việc kiểm tra thu hồi và kiểm tra neo luôn chạy trên mạng mà chính chứng chỉ chỉ định, bất kể lựa chọn ở đây là gì.</string>
     <string name="settings_apps">Ứng dụng</string>
     <string name="settings_address_book">Sổ địa chỉ</string>
     <string name="settings_currency">Tiền tệ</string>
@@ -347,6 +350,13 @@
     <string name="present_verifier">Bên xác minh</string>
     <string name="present_verifier_lower">bên xác minh</string>
     <string name="present_wants">Yêu cầu: %1$s</string>
+    <string name="present_checked_on">Đã kiểm tra trên %1$s</string>
+    <string name="present_verifier_choice">(lựa chọn của bên xác minh)</string>
+    <string name="present_net_no_anchors">Chứng chỉ này chưa được neo trên mạng nào.</string>
+    <string name="present_net_none_requested">Bên xác minh không chấp nhận mạng nào mà chứng chỉ này được neo trên đó.</string>
+    <string name="present_net_only_accepts">Bên xác minh chỉ chấp nhận %1$s, và chứng chỉ này không được neo ở đó.</string>
+    <string name="present_net_none_reachable">Ứng dụng này không có cài đặt mạng cho các chuỗi mà chứng chỉ này được neo trên đó.</string>
+    <string name="present_net_unsupported_clause">Bên xác minh yêu cầu một ràng buộc về mạng mà ứng dụng này không hiểu.</string>
     <string name="present_attributes">Thuộc tính</string>
     <string name="present_deselect_all">Bỏ chọn tất cả</string>
     <string name="present_select_all">Chọn tất cả</string>
@@ -654,6 +664,11 @@
     <string name="identity_id_documents">Giấy tờ tùy thân</string>
     <string name="identity_pending_pickups">Gói chờ lấy</string>
     <string name="identity_anchoring">Đang neo…</string>
+    <string name="anchors_sheet_title">Các mạng đã neo</string>
+    <string name="anchors_sheet_footer">Bên phát hành ghi một gốc lô vào mỗi mạng. Mở giao dịch để xem lần ghi đó trên trình khám phá của chính mạng đó.</string>
+    <string name="anchors_anchored_at">Đã neo vào %1$s</string>
+    <string name="anchors_transaction">Giao dịch</string>
+    <string name="anchors_registry">Sổ đăng ký</string>
     <string name="identity_cancel_pending_pickup">Hủy gói chờ lấy</string>
     <string name="identity_verify_and_pay_unavailable">Xác minh &amp; Thanh toán không khả dụng</string>
     <string name="identity_verify_and_pay_expired">Mã Xác minh &amp; Thanh toán này đã hết hạn hoặc đã được dùng. Hãy yêu cầu người bán hiện mã mới.</string>
@@ -1174,6 +1189,11 @@
     <string name="verify_fetch_drop_failed">Không thể tải gói gửi: %1$s</string>
     <string name="iddoc_already_saved">Giấy tờ này đã được lưu.</string>
     <string name="pending_pickup_verified_identity">Danh tính đã xác minh</string>
+    <string name="pending_pickup_awaiting_review">Đang chờ bên phát hành xem xét…</string>
+    <string name="pending_pickup_approved_no_link">Đã phê duyệt, nhưng bên phát hành không trả về được liên kết nhận.</string>
+    <string name="pending_pickup_rejected_reason">Bên phát hành đã từ chối lần gửi này: %1$s</string>
+    <string name="pending_pickup_rejected">Bên phát hành đã từ chối lần gửi này.</string>
+    <string name="pending_pickup_never_received">Bên phát hành chưa từng nhận được lần gửi này. Hãy gửi lại.</string>
     <string name="backup_item_identity">Danh tính và cụm từ khôi phục</string>
     <string name="backup_item_wallets">Ví %1$s (%2$s)</string>
     <string name="backup_item_settings">Mạng, ghi đè RPC/Explorer, token, tiền tệ và hiển thị</string>

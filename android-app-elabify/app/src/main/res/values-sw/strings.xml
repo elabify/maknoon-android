@@ -52,6 +52,9 @@
     <string name="settings_identity">Utambulisho</string>
     <string name="settings_devices">Vifaa</string>
     <string name="settings_networks">Mitandao</string>
+    <string name="settings_credential_verification">Uthibitishaji wa hati</string>
+    <string name="settings_identity_network">Mtandao wa utambulisho</string>
+    <string name="settings_identity_network_footer">Mtandao unaoulizwa kama mtoaji wa hati amesajiliwa na bado yu hai. Ukaguzi wa kubatilisha na wa nanga hufanyika kila mara kwenye mtandao ambao hati yenyewe inautaja, hata kama umechagua kitu kingine hapa.</string>
     <string name="settings_apps">Programu</string>
     <string name="settings_address_book">Kitabu cha anwani</string>
     <string name="settings_currency">Sarafu</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">Mhakiki</string>
     <string name="present_verifier_lower">mhakiki</string>
     <string name="present_wants">Mahitaji: %1$s</string>
+    <string name="present_checked_on">Imekaguliwa kwenye %1$s</string>
+    <string name="present_verifier_choice">(chaguo la mhakiki)</string>
+    <string name="present_net_no_anchors">Hati hii bado haijawekwa nanga kwenye mtandao wowote.</string>
+    <string name="present_net_none_requested">Mhakiki hakubali mtandao wowote ambao hati hii imewekwa nanga juu yake.</string>
+    <string name="present_net_only_accepts">Mhakiki anakubali %1$s pekee, na hati hii haijawekwa nanga hapo.</string>
+    <string name="present_net_none_reachable">Programu hii haina mipangilio ya mtandao kwa Chain ambazo hati hii imewekwa nanga juu yake.</string>
+    <string name="present_net_unsupported_clause">Mhakiki ameomba kizuizi cha mtandao ambacho programu hii haikielewi.</string>
     <string name="present_attributes">Sifa</string>
     <string name="present_deselect_all">Ondoa uteuzi</string>
     <string name="present_select_all">Chagua zote</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">Hati za utambulisho</string>
     <string name="identity_pending_pickups">Hati zinazosubiri</string>
     <string name="identity_anchoring">Inatia nanga…</string>
+    <string name="anchors_sheet_title">Mitandao yenye nanga</string>
+    <string name="anchors_sheet_footer">Mtoaji huandika mzizi wa kundi kwenye kila mtandao. Ukifungua muamala, utaona uandishi huo kwenye kivinjari cha mtandao wenyewe.</string>
+    <string name="anchors_anchored_at">Imetiwa nanga %1$s</string>
+    <string name="anchors_transaction">Muamala</string>
+    <string name="anchors_registry">Rejista</string>
     <string name="identity_cancel_pending_pickup">Ghairi uchukuaji unaosubiri</string>
     <string name="identity_verify_and_pay_unavailable">Hakiki na Lipa haipatikani</string>
     <string name="identity_verify_and_pay_expired">Msimbo huu wa Hakiki na Lipa umeisha au ulikwisha kutumika. Muombe mfanyabiashara aonyeshe msimbo mpya.</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">Imeshindwa kupata Drop: %1$s</string>
     <string name="iddoc_already_saved">Hati hii tayari imehifadhiwa.</string>
     <string name="pending_pickup_verified_identity">Utambulisho uliohakikiwa</string>
+    <string name="pending_pickup_awaiting_review">Inasubiri ukaguzi wa mtoaji…</string>
+    <string name="pending_pickup_approved_no_link">Imeidhinishwa, lakini mtoaji hakuweza kurudisha kiungo cha kuchukua.</string>
+    <string name="pending_pickup_rejected_reason">Mtoaji amekataa wasilisho hili: %1$s</string>
+    <string name="pending_pickup_rejected">Mtoaji amekataa wasilisho hili.</string>
+    <string name="pending_pickup_never_received">Mtoaji hakupokea wasilisho hili. Litume tena.</string>
     <string name="backup_item_identity">Utambulisho na maneno ya kurejesha</string>
     <string name="backup_item_wallets">Pochi %1$s (%2$s)</string>
     <string name="backup_item_settings">Mitandao, RPC/Explorer maalum, token, sarafu na muonekano</string>

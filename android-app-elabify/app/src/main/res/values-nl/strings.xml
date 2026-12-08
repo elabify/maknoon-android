@@ -52,6 +52,9 @@
     <string name="settings_identity">Identiteit</string>
     <string name="settings_devices">Apparaten</string>
     <string name="settings_networks">Netwerken</string>
+    <string name="settings_credential_verification">Bewijsverificatie</string>
+    <string name="settings_identity_network">Identiteitsnetwerk</string>
+    <string name="settings_identity_network_footer">Het netwerk waaraan wordt gevraagd of de uitgever van een bewijs geregistreerd en nog actief is. Intrekkings- en ankercontroles draaien altijd op het netwerk dat het bewijs zelf noemt, wat hier ook is geselecteerd.</string>
     <string name="settings_apps">Apps</string>
     <string name="settings_address_book">Adresboek</string>
     <string name="settings_currency">Valuta</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">Verificateur</string>
     <string name="present_verifier_lower">verificateur</string>
     <string name="present_wants">Vraagt: %1$s</string>
+    <string name="present_checked_on">Gecontroleerd op %1$s</string>
+    <string name="present_verifier_choice">(keuze van de verificateur)</string>
+    <string name="present_net_no_anchors">Dit bewijs is nog in geen enkel netwerk verankerd.</string>
+    <string name="present_net_none_requested">De verificateur accepteert geen enkel netwerk waarin dit bewijs verankerd is.</string>
+    <string name="present_net_only_accepts">De verificateur accepteert alleen %1$s, en dit bewijs is daar niet verankerd.</string>
+    <string name="present_net_none_reachable">Deze app heeft geen netwerkinstellingen voor de Chains waarin dit bewijs verankerd is.</string>
+    <string name="present_net_unsupported_clause">De verificateur vroeg om een netwerkbeperking die deze app niet begrijpt.</string>
     <string name="present_attributes">Attributen</string>
     <string name="present_deselect_all">Alles deselecteren</string>
     <string name="present_select_all">Alles selecteren</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">ID-documenten</string>
     <string name="identity_pending_pickups">Openstaande ophalingen</string>
     <string name="identity_anchoring">Ankeren…</string>
+    <string name="anchors_sheet_title">Verankerde netwerken</string>
+    <string name="anchors_sheet_footer">De uitgever schrijft een batchwortel naar elk netwerk. Als je de transactie opent, zie je die schrijfactie in de explorer van het netwerk zelf.</string>
+    <string name="anchors_anchored_at">Verankerd op %1$s</string>
+    <string name="anchors_transaction">Transactie</string>
+    <string name="anchors_registry">Register</string>
     <string name="identity_cancel_pending_pickup">Openstaande ophaling annuleren</string>
     <string name="identity_verify_and_pay_unavailable">Verifiëren &amp; betalen niet beschikbaar</string>
     <string name="identity_verify_and_pay_expired">Deze Verifiëren &amp; betalen-code is verlopen of al gebruikt. Vraag de verkoper om een nieuwe code.</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">Kon drop niet ophalen: %1$s</string>
     <string name="iddoc_already_saved">Dit document is al opgeslagen.</string>
     <string name="pending_pickup_verified_identity">Geverifieerde identiteit</string>
+    <string name="pending_pickup_awaiting_review">Wachten op beoordeling door de uitgever…</string>
+    <string name="pending_pickup_approved_no_link">Goedgekeurd, maar de uitgever kon geen ophaallink teruggeven.</string>
+    <string name="pending_pickup_rejected_reason">De uitgever heeft deze inzending afgewezen: %1$s</string>
+    <string name="pending_pickup_rejected">De uitgever heeft deze inzending afgewezen.</string>
+    <string name="pending_pickup_never_received">De uitgever heeft deze inzending nooit ontvangen. Stuur hem opnieuw.</string>
     <string name="backup_item_identity">Identiteit en herstelzin</string>
     <string name="backup_item_wallets">%1$s-wallets (%2$s)</string>
     <string name="backup_item_settings">Netwerken, RPC/explorer-overrides, tokens, valuta en weergave</string>

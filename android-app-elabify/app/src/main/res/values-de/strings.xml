@@ -52,6 +52,9 @@
     <string name="settings_identity">Identität</string>
     <string name="settings_devices">Geräte</string>
     <string name="settings_networks">Netzwerke</string>
+    <string name="settings_credential_verification">Nachweisprüfung</string>
+    <string name="settings_identity_network">Identitätsnetzwerk</string>
+    <string name="settings_identity_network_footer">Das Netzwerk, das gefragt wird, ob der Aussteller eines Nachweises registriert und weiterhin aktiv ist. Sperr- und Verankerungsprüfungen laufen immer auf dem Netzwerk, das der Nachweis selbst nennt, unabhängig von der Auswahl hier.</string>
     <string name="settings_apps">Apps</string>
     <string name="settings_address_book">Adressbuch</string>
     <string name="settings_currency">Währung</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">Prüfer</string>
     <string name="present_verifier_lower">Prüfer</string>
     <string name="present_wants">Möchte: %1$s</string>
+    <string name="present_checked_on">Geprüft auf %1$s</string>
+    <string name="present_verifier_choice">(Wahl des Prüfers)</string>
+    <string name="present_net_no_anchors">Dieser Nachweis ist noch in keinem Netzwerk verankert.</string>
+    <string name="present_net_none_requested">Der Prüfer akzeptiert kein Netzwerk, in dem dieser Nachweis verankert ist.</string>
+    <string name="present_net_only_accepts">Der Prüfer akzeptiert nur %1$s, und dieser Nachweis ist dort nicht verankert.</string>
+    <string name="present_net_none_reachable">Diese App hat keine Netzwerkeinstellungen für die Chains, in denen dieser Nachweis verankert ist.</string>
+    <string name="present_net_unsupported_clause">Der Prüfer verlangt eine Netzwerkvorgabe, die diese App nicht versteht.</string>
     <string name="present_attributes">Attribute</string>
     <string name="present_deselect_all">Alle abwählen</string>
     <string name="present_select_all">Alle auswählen</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">Ausweisdokumente</string>
     <string name="identity_pending_pickups">Offene Abholungen</string>
     <string name="identity_anchoring">Verankern…</string>
+    <string name="anchors_sheet_title">Verankerte Netzwerke</string>
+    <string name="anchors_sheet_footer">Der Aussteller schreibt eine Batch-Wurzel in jedes Netzwerk. Wenn du die Transaktion öffnest, siehst du diesen Schreibvorgang im Explorer des Netzwerks selbst.</string>
+    <string name="anchors_anchored_at">Verankert am %1$s</string>
+    <string name="anchors_transaction">Transaktion</string>
+    <string name="anchors_registry">Register</string>
     <string name="identity_cancel_pending_pickup">Offene Abholung abbrechen</string>
     <string name="identity_verify_and_pay_unavailable">Verify &amp; Pay nicht verfügbar</string>
     <string name="identity_verify_and_pay_expired">Dieser Verify &amp; Pay-Code ist abgelaufen oder wurde schon genutzt. Den Händler um einen neuen Code bitten.</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">Drop konnte nicht abgerufen werden: %1$s</string>
     <string name="iddoc_already_saved">Dieses Dokument ist bereits gespeichert.</string>
     <string name="pending_pickup_verified_identity">Geprüfte Identität</string>
+    <string name="pending_pickup_awaiting_review">Warten auf die Prüfung durch den Aussteller…</string>
+    <string name="pending_pickup_approved_no_link">Genehmigt, aber der Aussteller konnte keinen Abhol-Link zurückgeben.</string>
+    <string name="pending_pickup_rejected_reason">Der Aussteller hat diese Einreichung abgelehnt: %1$s</string>
+    <string name="pending_pickup_rejected">Der Aussteller hat diese Einreichung abgelehnt.</string>
+    <string name="pending_pickup_never_received">Der Aussteller hat diese Einreichung nie erhalten. Sende sie erneut.</string>
     <string name="backup_item_identity">Identität &amp; Wiederherstellungsphrase</string>
     <string name="backup_item_wallets">%1$s-Wallets (%2$s)</string>
     <string name="backup_item_settings">Netzwerke, RPC-/Explorer-Overrides, Tokens, Währung &amp; Anzeige</string>

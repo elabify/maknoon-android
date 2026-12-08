@@ -52,6 +52,9 @@
     <string name="settings_identity">Shaxs</string>
     <string name="settings_devices">Qurilmalar</string>
     <string name="settings_networks">Tarmoqlar</string>
+    <string name="settings_credential_verification">Guvohnomani tekshirish</string>
+    <string name="settings_identity_network">Shaxs tarmog\'i</string>
+    <string name="settings_identity_network_footer">Guvohnoma beruvchisi ro\'yxatdan o\'tganmi va hamon faolmi degan savol yuboriladigan tarmoq. Bekor qilish va langar tekshiruvlari, bu yerda nima tanlanganidan qat\'i nazar, doimo guvohnomaning o\'zi ko\'rsatgan tarmoqda bajariladi.</string>
     <string name="settings_apps">Ilovalar</string>
     <string name="settings_address_book">Manzillar kitobi</string>
     <string name="settings_currency">Valyuta</string>
@@ -350,6 +353,13 @@
     <string name="present_verifier">Tekshiruvchi</string>
     <string name="present_verifier_lower">tekshiruvchi</string>
     <string name="present_wants">Soʻraydi: %1$s</string>
+    <string name="present_checked_on">%1$s tarmogʻida tekshirildi</string>
+    <string name="present_verifier_choice">(tekshiruvchi tanlovi)</string>
+    <string name="present_net_no_anchors">Bu guvohnoma hali hech qaysi tarmoqqa mahkamlanmagan.</string>
+    <string name="present_net_none_requested">Tekshiruvchi bu guvohnoma mahkamlangan hech bir tarmoqni qabul qilmaydi.</string>
+    <string name="present_net_only_accepts">Tekshiruvchi faqat %1$s ni qabul qiladi, bu guvohnoma esa u yerda mahkamlanmagan.</string>
+    <string name="present_net_none_reachable">Bu guvohnoma mahkamlangan zanjirlar uchun bu ilovada tarmoq sozlamalari yoʻq.</string>
+    <string name="present_net_unsupported_clause">Tekshiruvchi bu ilova tushunmaydigan tarmoq cheklovini soʻradi.</string>
     <string name="present_attributes">Atributlar</string>
     <string name="present_deselect_all">Tanlovni bekor qilish</string>
     <string name="present_select_all">Barchasini tanlash</string>
@@ -665,6 +675,11 @@
     <string name="identity_id_documents">Shaxsiy hujjatlar</string>
     <string name="identity_pending_pickups">Olinmagan guvohnomalar</string>
     <string name="identity_anchoring">Mahkamlanmoqda…</string>
+    <string name="anchors_sheet_title">Mahkamlangan tarmoqlar</string>
+    <string name="anchors_sheet_footer">Chiqaruvchi har bir tarmoqqa to\'plam ildizini yozadi. Tranzaksiyani ochsangiz, bu yozuvni tarmoqning o\'z brauzerida ko\'rasiz.</string>
+    <string name="anchors_anchored_at">%1$s da mahkamlangan</string>
+    <string name="anchors_transaction">Tranzaksiya</string>
+    <string name="anchors_registry">Reyestr</string>
     <string name="identity_cancel_pending_pickup">Kutilayotgan olishni bekor qilish</string>
     <string name="identity_verify_and_pay_unavailable">Tekshirish va toʻlash mavjud emas</string>
     <string name="identity_verify_and_pay_expired">Bu Tekshirish va toʻlash kodi muddati tugagan yoki allaqachon ishlatilgan. Savdogardan yangi kod koʻrsatishni soʻrang.</string>
@@ -1874,6 +1889,11 @@
          whichever language happened to be active when the scan ran. Same
          reason the mini-app catalog resolves its copy at read time. -->
     <string name="pending_pickup_verified_identity">Tasdiqlangan shaxs</string>
+    <string name="pending_pickup_awaiting_review">Chiqaruvchining ko\'rib chiqishi kutilmoqda…</string>
+    <string name="pending_pickup_approved_no_link">Tasdiqlandi, lekin chiqaruvchi olish havolasini qaytara olmadi.</string>
+    <string name="pending_pickup_rejected_reason">Chiqaruvchi bu yuborishni rad etdi: %1$s</string>
+    <string name="pending_pickup_rejected">Chiqaruvchi bu yuborishni rad etdi.</string>
+    <string name="pending_pickup_never_received">Chiqaruvchi bu yuborishni umuman olmadi. Uni qayta yuboring.</string>
 
     <!-- i18n: the encrypted-backup contents manifest, shown when a backup is
          exported and again when one is restored. Deliberately ONE set of

@@ -36,6 +36,7 @@ class MainActivity : FragmentActivity() {
         com.elabify.app.maknoon.ui.settings.FiatPreferences.init(applicationContext)
         com.elabify.app.maknoon.ui.settings.RelaySettings.init(applicationContext)
         com.elabify.app.maknoon.ui.settings.TestnetAnchorSettings.init(applicationContext)
+        com.elabify.app.maknoon.ui.settings.VerificationPreferences.init(applicationContext)
         // Shared multi-asset price cache (persists its snapshot to "UserDefaults").
         com.elabify.musnad.wallet.pricing.AssetPriceCache.init(applicationContext)
         // ADR-0064 hard switch: delete EVM software wallets abandoned by the

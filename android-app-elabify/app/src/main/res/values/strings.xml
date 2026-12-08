@@ -58,6 +58,9 @@
     <string name="settings_identity">Identity</string>
     <string name="settings_devices">Devices</string>
     <string name="settings_networks">Networks</string>
+    <string name="settings_credential_verification">Credential verification</string>
+    <string name="settings_identity_network">Identity network</string>
+    <string name="settings_identity_network_footer">Which network is asked whether a credential\'s issuer is registered and still active. Revocation and anchor checks always run on the network the credential itself names, whatever is selected here.</string>
     <string name="settings_apps">Apps</string>
     <string name="settings_address_book">Address book</string>
     <string name="settings_currency">Currency</string>
@@ -366,6 +369,13 @@
     <string name="present_verifier">Verifier</string>
     <string name="present_verifier_lower">verifier</string>
     <string name="present_wants">Wants: %1$s</string>
+    <string name="present_checked_on">Checked on %1$s</string>
+    <string name="present_verifier_choice">(verifier\'s choice)</string>
+    <string name="present_net_no_anchors">This credential is not anchored to any network yet.</string>
+    <string name="present_net_none_requested">The verifier accepts no network this credential is anchored on.</string>
+    <string name="present_net_only_accepts">The verifier only accepts %1$s, and this credential is not anchored there.</string>
+    <string name="present_net_none_reachable">This app has no network settings for the chains this credential is anchored on.</string>
+    <string name="present_net_unsupported_clause">The verifier asked for a network constraint this app does not understand.</string>
     <string name="present_attributes">Attributes</string>
     <string name="present_deselect_all">Deselect all</string>
     <string name="present_select_all">Select all</string>
@@ -682,6 +692,13 @@
     <string name="identity_id_documents">ID documents</string>
     <string name="identity_pending_pickups">Pending pickups</string>
     <string name="identity_anchoring">Anchoring…</string>
+    <!-- Full anchor list, reached by tapping the chain chips on a passport
+         card. The strip only fits three chips before it collapses to "+N". -->
+    <string name="anchors_sheet_title">Anchored networks</string>
+    <string name="anchors_sheet_footer">The issuer writes a batch root to each network. Opening a transaction shows that write on the network\'s own explorer.</string>
+    <string name="anchors_anchored_at">Anchored %1$s</string>
+    <string name="anchors_transaction">Transaction</string>
+    <string name="anchors_registry">Registry</string>
     <string name="identity_cancel_pending_pickup">Cancel pending pickup</string>
     <string name="identity_verify_and_pay_unavailable">Verify &amp; Pay unavailable</string>
     <string name="identity_verify_and_pay_expired">This Verify &amp; Pay code has expired or was already used. Ask the merchant to show a fresh code.</string>
@@ -1897,6 +1914,14 @@
          whichever language happened to be active when the scan ran. Same
          reason the mini-app catalog resolves its copy at read time. -->
     <string name="pending_pickup_verified_identity">Verified Identity</string>
+    <!-- Shown on a pending row that is waiting on an operator decision rather
+         than on an anchor, so a stuck review is distinguishable from a mint
+         in progress. -->
+    <string name="pending_pickup_awaiting_review">Waiting for the issuer to review…</string>
+    <string name="pending_pickup_approved_no_link">Approved, but the issuer could not hand back a pickup link.</string>
+    <string name="pending_pickup_rejected_reason">The issuer rejected this submission: %1$s</string>
+    <string name="pending_pickup_rejected">The issuer rejected this submission.</string>
+    <string name="pending_pickup_never_received">The issuer never received this submission. Send it again.</string>
 
     <!-- i18n: the encrypted-backup contents manifest, shown when a backup is
          exported and again when one is restored. Deliberately ONE set of

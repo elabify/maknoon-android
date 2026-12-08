@@ -344,6 +344,13 @@ fun PresentAttributesScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
+                    // Which ledger this will be checked on: the verifier's
+                    // request, the credential's anchors, this build's reach and
+                    // the holder's preference resolved into one answer.
+                    PresentNetworkRow(
+                        requested = pendingRequest.filter.networks,
+                        anchorChains = (credential.anchor?.anchors ?: emptyList()).map { it.chain },
+                    )
                 }
             }
         }

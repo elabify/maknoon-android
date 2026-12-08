@@ -52,6 +52,9 @@
     <string name="settings_identity">Aqoonsi</string>
     <string name="settings_devices">Aalado</string>
     <string name="settings_networks">Shabakado</string>
+    <string name="settings_credential_verification">Xaqiijinta shahaadada</string>
+    <string name="settings_identity_network">Shabakadda aqoonsiga</string>
+    <string name="settings_identity_network_footer">Shabakadda la weydiiyo in soo saaraha shahaadadu diiwaangashan yahay oo weli firfircoon yahay. Hubinta laalidda iyo tan barroosinka had iyo jeer waxay ka socotaa shabakadda shahaadadu iyadu magacawdo, wax kasta oo halkan laga doorto.</string>
     <string name="settings_apps">Apps</string>
     <string name="settings_address_book">Buugga cinwaannada</string>
     <string name="settings_currency">Lacag</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">Xaqiijiye</string>
     <string name="present_verifier_lower">xaqiijiye</string>
     <string name="present_wants">Waxaa la codsaday: %1$s</string>
+    <string name="present_checked_on">Lagu hubiyay %1$s</string>
+    <string name="present_verifier_choice">(doorashada xaqiijiyaha)</string>
+    <string name="present_net_no_anchors">Shahaadadan weli laguma duubin shabakad kasta.</string>
+    <string name="present_net_none_requested">Xaqiijiyuhu ma aqbalo shabakad kasta oo shahaadadan lagu duubay.</string>
+    <string name="present_net_only_accepts">Xaqiijiyuhu wuxuu kaliya aqbalaa %1$s, shahaadadanna halkaas laguma duubin.</string>
+    <string name="present_net_none_reachable">App-kani ma laha goobaha shabakadda ee Silsiladaha shahaadadan lagu duubay.</string>
+    <string name="present_net_unsupported_clause">Xaqiijiyuhu wuxuu codsaday xayiraad shabakadeed oo App-kani uusan fahmin.</string>
     <string name="present_attributes">Sifooyin</string>
     <string name="present_deselect_all">Dhammaan ka saar</string>
     <string name="present_select_all">Dhammaan door</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">Dukumeentiyada aqoonsiga</string>
     <string name="identity_pending_pickups">Qaadashooyin sugaya</string>
     <string name="identity_anchoring">La duubayaa…</string>
+    <string name="anchors_sheet_title">Shabakadaha la duubay</string>
+    <string name="anchors_sheet_footer">Bixiyuhu wuxuu xidid guruub ku qoraa shabakad kasta. Marka aad furto macaamilka, waxaad ku arki doontaa qoraalkaas baadhaha shabakadda lafteeda.</string>
+    <string name="anchors_anchored_at">Waxaa la duubay %1$s</string>
+    <string name="anchors_transaction">Wareejin</string>
+    <string name="anchors_registry">Diiwaan</string>
     <string name="identity_cancel_pending_pickup">Jooji qaadashada sugaysa</string>
     <string name="identity_verify_and_pay_unavailable">Xaqiiji oo bixi lama heli karo</string>
     <string name="identity_verify_and_pay_expired">Koodhkan Xaqiiji oo bixi wuu dhacay ama horeba waa la isticmaalay. Ganacsadaha weydii inuu kood cusub muujiyo.</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">Drop lama keeni karin: %1$s</string>
     <string name="iddoc_already_saved">Dukumeentigan horeba waa la kaydiyay.</string>
     <string name="pending_pickup_verified_identity">Aqoonsi la xaqiijiyay</string>
+    <string name="pending_pickup_awaiting_review">Sugaya dib-u-eegista bixiyaha…</string>
+    <string name="pending_pickup_approved_no_link">Waa la ansixiyay, laakiin bixiyuhu ma soo celin karin xiriiriye qaadasho.</string>
+    <string name="pending_pickup_rejected_reason">Bixiyuhu wuu diiday gudbintan: %1$s</string>
+    <string name="pending_pickup_rejected">Bixiyuhu wuu diiday gudbintan.</string>
+    <string name="pending_pickup_never_received">Bixiyuhu weligiis ma helin gudbintan. Mar kale dir.</string>
     <string name="backup_item_identity">Aqoonsi iyo kelmadaha soo celinta</string>
     <string name="backup_item_wallets">Boorsooyin %1$s (%2$s)</string>
     <string name="backup_item_settings">Shabakadaha, beddelka RPC/Explorer, token-yada, lacagta iyo muuqaalka</string>

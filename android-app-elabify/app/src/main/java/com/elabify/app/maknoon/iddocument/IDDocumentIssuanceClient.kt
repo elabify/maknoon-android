@@ -173,12 +173,16 @@ class IDDocumentIssuanceClient(
      *   Defaults to [DEFAULT_ISSUER_BASE_URL].
      * @param issuerDid optional explicit issuer DID. When null, the DID is
      *   resolved dynamically via GET {base}/v1/issuer/info.
+     * @param onPacketId invoked with the freshly-minted packetId before the
+     *   packet is signed or sent, so the caller can record the submission on
+     *   disk first. See AttestationStatusClient for what the id is good for.
      */
     suspend fun submit(
         sandwich: IdentitySandwich,
         input: PassportIssuanceInput,
         issuerBaseUrl: String? = null,
         issuerDid: String? = null,
+        onPacketId: ((String) -> Unit)? = null,
     ): AttestationSubmitAck = withContext(Dispatchers.IO) {
         // 1. Sanity: SOD is the minimum chip material the issuer needs.
         if (input.sodHex.isBlank()) throw IDDocumentIssuanceException.MissingChipMaterial
@@ -199,6 +203,13 @@ class IDDocumentIssuanceClient(
         //    issuer-backend's PACKET_ID_RE.
         val packetIdBytes = ByteArray(16).also { SecureRandom().nextBytes(it) }
         val packetId = "0x" + packetIdBytes.toHex()
+
+        //    Hand the packetId back BEFORE anything leaves the device, so the
+        //    caller can persist a record of the submission that survives the
+        //    screen being dismissed. The packetId is the only key the issuer
+        //    will answer on afterwards, and it is useless if it is first seen
+        //    in the response to a POST the holder may never read.
+        onPacketId?.invoke(packetId)
 
         // 4. Holder ML-DSA-65 signature over the packetId bytes. Issuance is a
         // deliberate, high-trust operation so we sign with the master key. The

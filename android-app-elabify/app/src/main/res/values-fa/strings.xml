@@ -52,6 +52,9 @@
     <string name="settings_identity">هویت</string>
     <string name="settings_devices">دستگاه‌ها</string>
     <string name="settings_networks">شبکه‌ها</string>
+    <string name="settings_credential_verification">راستی‌آزمایی گواهی</string>
+    <string name="settings_identity_network">شبکه هویت</string>
+    <string name="settings_identity_network_footer">شبکه‌ای که از آن پرسیده می‌شود آیا صادرکننده گواهی ثبت شده و هنوز فعال است. بررسی‌های ابطال و لنگر همیشه روی شبکه‌ای انجام می‌شوند که خودِ گواهی تعیین می‌کند، هر چه در اینجا انتخاب شود.</string>
     <string name="settings_apps">برنامه‌ها</string>
     <string name="settings_address_book">دفترچه آدرس</string>
     <string name="settings_currency">واحد پول</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">راستی‌آزما</string>
     <string name="present_verifier_lower">راستی‌آزما</string>
     <string name="present_wants">می‌خواهد: %1$s</string>
+    <string name="present_checked_on">بررسی‌شده روی %1$s</string>
+    <string name="present_verifier_choice">(انتخاب راستی‌آزما)</string>
+    <string name="present_net_no_anchors">این گواهی هنوز روی هیچ شبکه‌ای لنگر نشده است.</string>
+    <string name="present_net_none_requested">راستی‌آزما هیچ‌یک از شبکه‌هایی را که این گواهی روی آن لنگر شده نمی‌پذیرد.</string>
+    <string name="present_net_only_accepts">راستی‌آزما فقط %1$s را می‌پذیرد و این گواهی روی آن لنگر نشده است.</string>
+    <string name="present_net_none_reachable">این برنامه برای زنجیره‌هایی که این گواهی روی آن‌ها لنگر شده، تنظیمات شبکه ندارد.</string>
+    <string name="present_net_unsupported_clause">راستی‌آزما محدودیتی برای شبکه خواسته است که این برنامه آن را نمی‌شناسد.</string>
     <string name="present_attributes">ویژگی‌ها</string>
     <string name="present_deselect_all">لغو انتخاب همه</string>
     <string name="present_select_all">انتخاب همه</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">مدارک شناسایی</string>
     <string name="identity_pending_pickups">دریافت‌های در انتظار</string>
     <string name="identity_anchoring">در حال لنگرگذاری…</string>
+    <string name="anchors_sheet_title">شبکه‌های لنگرشده</string>
+    <string name="anchors_sheet_footer">صادرکننده یک ریشهٔ دسته‌ای را روی هر شبکه می‌نویسد. با باز کردن تراکنش، این نوشتن را در کاوشگر خود آن شبکه می‌بینید.</string>
+    <string name="anchors_anchored_at">لنگر شده در %1$s</string>
+    <string name="anchors_transaction">تراکنش</string>
+    <string name="anchors_registry">دفتر ثبت</string>
     <string name="identity_cancel_pending_pickup">لغو دریافت در انتظار</string>
     <string name="identity_verify_and_pay_unavailable">راستی‌آزمایی و پرداخت در دسترس نیست</string>
     <string name="identity_verify_and_pay_expired">این کد راستی‌آزمایی و پرداخت منقضی شده یا قبلاً استفاده شده است. از فروشنده بخواهید کد تازه‌ای نشان دهد.</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">دریافت Drop ناموفق بود: %1$s</string>
     <string name="iddoc_already_saved">این مدرک قبلاً ذخیره شده است.</string>
     <string name="pending_pickup_verified_identity">هویت معتبر</string>
+    <string name="pending_pickup_awaiting_review">در انتظار بررسی صادرکننده…</string>
+    <string name="pending_pickup_approved_no_link">تأیید شد، اما صادرکننده نتوانست پیوند دریافت را برگرداند.</string>
+    <string name="pending_pickup_rejected_reason">صادرکننده این درخواست را رد کرد: %1$s</string>
+    <string name="pending_pickup_rejected">صادرکننده این درخواست را رد کرد.</string>
+    <string name="pending_pickup_never_received">صادرکننده هرگز این درخواست را دریافت نکرد. دوباره ارسال کنید.</string>
     <string name="backup_item_identity">هویت و عبارت بازیابی</string>
     <string name="backup_item_wallets">کیف‌های پول %1$s (%2$s)</string>
     <string name="backup_item_settings">شبکه‌ها، بازنویسی‌های RPC/کاوشگر، توکن‌ها، واحد پول و صفحه‌نمایش</string>

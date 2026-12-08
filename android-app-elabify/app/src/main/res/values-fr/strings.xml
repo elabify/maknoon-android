@@ -52,6 +52,9 @@
     <string name="settings_identity">Identité</string>
     <string name="settings_devices">Appareils</string>
     <string name="settings_networks">Réseaux</string>
+    <string name="settings_credential_verification">Vérification des attestations</string>
+    <string name="settings_identity_network">Réseau d\'identité</string>
+    <string name="settings_identity_network_footer">Le réseau interrogé pour savoir si l\'émetteur d\'une attestation est enregistré et toujours actif. Les vérifications de révocation et d\'ancrage s\'exécutent toujours sur le réseau que l\'attestation elle-même désigne, quel que soit le choix effectué ici.</string>
     <string name="settings_apps">Apps</string>
     <string name="settings_address_book">Carnet d\'adresses</string>
     <string name="settings_currency">Devise</string>
@@ -349,6 +352,13 @@
     <string name="present_verifier">Vérificateur</string>
     <string name="present_verifier_lower">vérificateur</string>
     <string name="present_wants">Demande : %1$s</string>
+    <string name="present_checked_on">Vérifié sur %1$s</string>
+    <string name="present_verifier_choice">(choix du vérificateur)</string>
+    <string name="present_net_no_anchors">Cette attestation n\'est encore ancrée sur aucun réseau.</string>
+    <string name="present_net_none_requested">Le vérificateur n\'accepte aucun réseau sur lequel cette attestation est ancrée.</string>
+    <string name="present_net_only_accepts">Le vérificateur n\'accepte que %1$s, et cette attestation n\'y est pas ancrée.</string>
+    <string name="present_net_none_reachable">Cette app n\'a aucun réglage réseau pour les chaînes sur lesquelles cette attestation est ancrée.</string>
+    <string name="present_net_unsupported_clause">Le vérificateur a demandé une contrainte de réseau que cette app ne comprend pas.</string>
     <string name="present_attributes">Attributs</string>
     <string name="present_deselect_all">Tout désélectionner</string>
     <string name="present_select_all">Tout sélectionner</string>
@@ -660,6 +670,11 @@
     <string name="identity_id_documents">Pièces d\'identité</string>
     <string name="identity_pending_pickups">Récupérations en attente</string>
     <string name="identity_anchoring">Ancrage…</string>
+    <string name="anchors_sheet_title">Réseaux d\'ancrage</string>
+    <string name="anchors_sheet_footer">L\'émetteur inscrit une racine de lot sur chaque réseau. Ouvrir la transaction montre cette inscription sur l\'explorateur du réseau lui-même.</string>
+    <string name="anchors_anchored_at">Ancrée le %1$s</string>
+    <string name="anchors_transaction">Transaction</string>
+    <string name="anchors_registry">Registre</string>
     <string name="identity_cancel_pending_pickup">Annuler la récupération en attente</string>
     <string name="identity_verify_and_pay_unavailable">Vérifier et payer indisponible</string>
     <string name="identity_verify_and_pay_expired">Ce code Vérifier et payer a expiré ou a déjà été utilisé. Demandez au marchand d\'afficher un nouveau code.</string>
@@ -1184,6 +1199,11 @@
     <string name="verify_fetch_drop_failed">Impossible de récupérer le drop : %1$s</string>
     <string name="iddoc_already_saved">Ce document est déjà enregistré.</string>
     <string name="pending_pickup_verified_identity">Identité vérifiée</string>
+    <string name="pending_pickup_awaiting_review">En attente de l\'examen par l\'émetteur…</string>
+    <string name="pending_pickup_approved_no_link">Approuvé, mais l\'émetteur n\'a pas pu fournir de lien de récupération.</string>
+    <string name="pending_pickup_rejected_reason">L\'émetteur a refusé cet envoi : %1$s</string>
+    <string name="pending_pickup_rejected">L\'émetteur a refusé cet envoi.</string>
+    <string name="pending_pickup_never_received">L\'émetteur n\'a jamais reçu cet envoi. Renvoyez-le.</string>
     <string name="backup_item_identity">Identité et phrase de récupération</string>
     <string name="backup_item_wallets">Portefeuilles %1$s (%2$s)</string>
     <string name="backup_item_settings">Réseaux, remplacements RPC/explorateur, jetons, devise et affichage</string>

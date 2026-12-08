@@ -51,6 +51,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -85,6 +86,7 @@ import com.elabify.app.maknoon.ui.wallet.lightning.LightningAccountsScreen
 import com.elabify.app.maknoon.ui.wallet.lightning.LightningSettingsScreen
 import com.elabify.app.maknoon.ui.wallet.solana.SolanaSettingsScreen
 import com.elabify.app.maknoon.ui.wallet.tron.TronSettingsScreen
+import com.elabify.musnad.present.RegistryConfig
 import java.util.UUID
 
 // In-screen routes for the Networks destination. Hub is the five-row list; each
@@ -278,6 +280,22 @@ private fun NetworksHub(
                 }
             }
 
+            SectionHeader(title = stringResource(R.string.settings_credential_verification))
+            SectionCardGroup {
+                IdentityChainPicker()
+            }
+            // Says what it does NOT control, because the obvious reading is that
+            // this picks "the network credentials are checked on", and it does
+            // not. An anchor names its own chain and is always read there;
+            // substituting another chain would turn "I cannot see that chain"
+            // into a confident "not anchored".
+            Text(
+                stringResource(R.string.settings_identity_network_footer),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = Spacing.md),
+            )
+
             SectionCardGroup {
                 // Collapsed by default: just an "Advanced" row that expands to the
                 // WalletConnect relay field.
@@ -329,6 +347,69 @@ private fun NetworksHub(
                             Text(if (relaySaved) stringResource(R.string.eth_saved) else stringResource(R.string.common_save))
                         }
                     }
+                }
+            }
+        }
+    }
+}
+
+// Which chain is asked whether a credential's issuer is registered and still
+// active. Constrained to the chains this build pins registries for: the store
+// rejects anything else, so a value here can always answer the question.
+@Composable
+private fun IdentityChainPicker() {
+    var expanded by remember { mutableStateOf(false) }
+    val selected = VerificationPreferences.identityChain
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { expanded = !expanded }
+                .padding(Spacing.md),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    stringResource(R.string.settings_identity_network),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Text(
+                    RegistryConfig.chainLabel(selected),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Icon(
+                if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (expanded) {
+            RegistryConfig.pinnedChains.forEach { caip2 ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            VerificationPreferences.identityChain = caip2
+                            expanded = false
+                        }
+                        .padding(horizontal = Spacing.md, vertical = Spacing.sm),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(
+                        selected = caip2 == selected,
+                        onClick = {
+                            VerificationPreferences.identityChain = caip2
+                            expanded = false
+                        },
+                    )
+                    Text(
+                        RegistryConfig.chainLabel(caip2),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
                 }
             }
         }

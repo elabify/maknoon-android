@@ -52,6 +52,9 @@
     <string name="settings_identity">ഐഡന്റിറ്റി</string>
     <string name="settings_devices">ഉപകരണങ്ങൾ</string>
     <string name="settings_networks">നെറ്റ്വർക്കുകൾ</string>
+    <string name="settings_credential_verification">ക്രെഡൻഷ്യൽ പരിശോധന</string>
+    <string name="settings_identity_network">ഐഡന്റിറ്റി നെറ്റ്‌വർക്ക്</string>
+    <string name="settings_identity_network_footer">ഒരു ക്രെഡൻഷ്യലിന്റെ ഇഷ്യൂവർ രജിസ്റ്റർ ചെയ്തിട്ടുണ്ടോ, ഇപ്പോഴും സജീവമാണോ എന്ന് ചോദിക്കുന്ന നെറ്റ്‌വർക്ക്. റദ്ദാക്കൽ, ആങ്കർ പരിശോധനകൾ ഇവിടെ എന്ത് തിരഞ്ഞെടുത്താലും എപ്പോഴും ക്രെഡൻഷ്യൽ സ്വയം സൂചിപ്പിക്കുന്ന നെറ്റ്‌വർക്കിലാണ് നടക്കുക.</string>
     <string name="settings_apps">ആപ്പുകൾ</string>
     <string name="settings_address_book">വിലാസ പുസ്തകം</string>
     <string name="settings_currency">കറൻസി</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">വെരിഫയർ</string>
     <string name="present_verifier_lower">വെരിഫയർ</string>
     <string name="present_wants">ചോദിക്കുന്നത്: %1$s</string>
+    <string name="present_checked_on">%1$s-ൽ പരിശോധിച്ചു</string>
+    <string name="present_verifier_choice">(വെരിഫയറുടെ തിരഞ്ഞെടുപ്പ്)</string>
+    <string name="present_net_no_anchors">ഈ ക്രെഡൻഷ്യൽ ഇതുവരെ ഒരു നെറ്റ്വർക്കിലും ആങ്കർ ചെയ്തിട്ടില്ല.</string>
+    <string name="present_net_none_requested">ഈ ക്രെഡൻഷ്യൽ ആങ്കർ ചെയ്ത ഒരു നെറ്റ്വർക്കും വെരിഫയർ സ്വീകരിക്കുന്നില്ല.</string>
+    <string name="present_net_only_accepts">വെരിഫയർ %1$s മാത്രമേ സ്വീകരിക്കൂ, ഈ ക്രെഡൻഷ്യൽ അവിടെ ആങ്കർ ചെയ്തിട്ടില്ല.</string>
+    <string name="present_net_none_reachable">ഈ ക്രെഡൻഷ്യൽ ആങ്കർ ചെയ്ത ചെയിനുകൾക്കുള്ള നെറ്റ്വർക്ക് ക്രമീകരണങ്ങൾ ഈ ആപ്പിൽ ഇല്ല.</string>
+    <string name="present_net_unsupported_clause">ഈ ആപ്പിന് മനസ്സിലാകാത്ത ഒരു നെറ്റ്വർക്ക് നിബന്ധന വെരിഫയർ ആവശ്യപ്പെട്ടു.</string>
     <string name="present_attributes">ആട്രിബ്യൂട്ടുകൾ</string>
     <string name="present_deselect_all">തിരഞ്ഞെടുപ്പ് മായ്ക്കുക</string>
     <string name="present_select_all">എല്ലാം തിരഞ്ഞെടുക്കുക</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">ഐഡി രേഖകൾ</string>
     <string name="identity_pending_pickups">എടുക്കാൻ കാത്തിരിക്കുന്നവ</string>
     <string name="identity_anchoring">ആങ്കർ ചെയ്യുന്നു…</string>
+    <string name="anchors_sheet_title">ആങ്കർ ചെയ്ത നെറ്റ്‌വർക്കുകൾ</string>
+    <string name="anchors_sheet_footer">ഓരോ നെറ്റ്‌വർക്കിലും ഇഷ്യൂവർ ഒരു ബാച്ച് റൂട്ട് എഴുതുന്നു. ഇടപാട് തുറന്നാൽ ആ എഴുത്ത് നെറ്റ്‌വർക്കിന്റെ സ്വന്തം എക്സ്പ്ലോററിൽ കാണാം.</string>
+    <string name="anchors_anchored_at">%1$s-ന് ആങ്കർ ചെയ്തു</string>
+    <string name="anchors_transaction">ഇടപാട്</string>
+    <string name="anchors_registry">രജിസ്ട്രി</string>
     <string name="identity_cancel_pending_pickup">എടുക്കാൻ കാത്തിരിക്കുന്നത് റദ്ദാക്കുക</string>
     <string name="identity_verify_and_pay_unavailable">ഉറപ്പാക്കി പണമടയ്ക്കൽ ലഭ്യമല്ല</string>
     <string name="identity_verify_and_pay_expired">ഈ ഉറപ്പാക്കി പണമടയ്ക്കൽ കോഡിന്റെ കാലാവധി കഴിഞ്ഞു, അല്ലെങ്കിൽ ഇതിനകം ഉപയോഗിച്ചു. പുതിയ കോഡ് കാണിക്കാൻ വ്യാപാരിയോട് പറയുക.</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">Drop ലഭ്യമാക്കാനായില്ല: %1$s</string>
     <string name="iddoc_already_saved">ഈ രേഖ ഇതിനകം സംരക്ഷിച്ചിട്ടുണ്ട്.</string>
     <string name="pending_pickup_verified_identity">ഉറപ്പാക്കിയ ഐഡന്റിറ്റി</string>
+    <string name="pending_pickup_awaiting_review">ഇഷ്യൂവറുടെ പരിശോധനയ്ക്കായി കാത്തിരിക്കുന്നു…</string>
+    <string name="pending_pickup_approved_no_link">അംഗീകരിച്ചു, പക്ഷേ ഇഷ്യൂവർക്ക് പിക്കപ്പ് ലിങ്ക് നൽകാനായില്ല.</string>
+    <string name="pending_pickup_rejected_reason">ഇഷ്യൂവർ ഈ സമർപ്പണം നിരസിച്ചു: %1$s</string>
+    <string name="pending_pickup_rejected">ഇഷ്യൂവർ ഈ സമർപ്പണം നിരസിച്ചു.</string>
+    <string name="pending_pickup_never_received">ഇഷ്യൂവർക്ക് ഈ സമർപ്പണം ലഭിച്ചിട്ടില്ല. വീണ്ടും അയയ്ക്കുക.</string>
     <string name="backup_item_identity">ഐഡന്റിറ്റിയും സീഡ് ഫ്രെയ്സും</string>
     <string name="backup_item_wallets">%1$s വാലറ്റുകൾ (%2$s)</string>
     <string name="backup_item_settings">നെറ്റ്വർക്കുകൾ, RPC/എക്സ്പ്ലോറർ ഓവർറൈഡുകൾ, ടോക്കണുകൾ, കറൻസി &amp; ഡിസ്പ്ലേ</string>

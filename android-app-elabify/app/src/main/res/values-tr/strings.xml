@@ -52,6 +52,9 @@
     <string name="settings_identity">Kimlik</string>
     <string name="settings_devices">Cihazlar</string>
     <string name="settings_networks">Ağlar</string>
+    <string name="settings_credential_verification">Kimlik bilgisi doğrulama</string>
+    <string name="settings_identity_network">Kimlik ağı</string>
+    <string name="settings_identity_network_footer">Bir kimlik bilgisinin vereninin kayıtlı ve hâlâ etkin olup olmadığının sorulduğu ağ. İptal ve bağlama kontrolleri, burada ne seçilirse seçilsin, her zaman kimlik bilgisinin kendi belirttiği ağda çalışır.</string>
     <string name="settings_apps">Uygulamalar</string>
     <string name="settings_address_book">Adres defteri</string>
     <string name="settings_currency">Para birimi</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">Doğrulayıcı</string>
     <string name="present_verifier_lower">doğrulayıcı</string>
     <string name="present_wants">İstenen: %1$s</string>
+    <string name="present_checked_on">%1$s üzerinde kontrol edildi</string>
+    <string name="present_verifier_choice">(doğrulayıcının seçimi)</string>
+    <string name="present_net_no_anchors">Bu kimlik bilgisi henüz hiçbir ağa sabitlenmedi.</string>
+    <string name="present_net_none_requested">Doğrulayıcı, bu kimlik bilgisinin sabitlendiği hiçbir ağı kabul etmiyor.</string>
+    <string name="present_net_only_accepts">Doğrulayıcı yalnızca %1$s kabul ediyor ve bu kimlik bilgisi orada sabitlenmemiş.</string>
+    <string name="present_net_none_reachable">Bu uygulamada, bu kimlik bilgisinin sabitlendiği zincirler için ağ ayarı yok.</string>
+    <string name="present_net_unsupported_clause">Doğrulayıcı, bu uygulamanın anlamadığı bir ağ kısıtlaması istedi.</string>
     <string name="present_attributes">Nitelikler</string>
     <string name="present_deselect_all">Seçimi kaldır</string>
     <string name="present_select_all">Tümünü seç</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">Kimlik belgeleri</string>
     <string name="identity_pending_pickups">Bekleyen teslim almalar</string>
     <string name="identity_anchoring">Sabitleniyor…</string>
+    <string name="anchors_sheet_title">Sabitlenen ağlar</string>
+    <string name="anchors_sheet_footer">Veren kuruluş her ağa bir toplu kök yazar. İşlemi açtığınızda bu yazma işlemini ağın kendi gezgininde görürsünüz.</string>
+    <string name="anchors_anchored_at">%1$s tarihinde sabitlendi</string>
+    <string name="anchors_transaction">İşlem</string>
+    <string name="anchors_registry">Kayıt defteri</string>
     <string name="identity_cancel_pending_pickup">Bekleyen teslim almayı iptal et</string>
     <string name="identity_verify_and_pay_unavailable">Doğrula ve Öde kullanılamıyor</string>
     <string name="identity_verify_and_pay_expired">Bu Doğrula ve Öde kodunun süresi doldu veya kod zaten kullanıldı. Satıcıdan yeni bir kod göstermesini isteyin.</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">Aktarım alınamadı: %1$s</string>
     <string name="iddoc_already_saved">Bu belge zaten kaydedildi.</string>
     <string name="pending_pickup_verified_identity">Doğrulanmış kimlik</string>
+    <string name="pending_pickup_awaiting_review">Veren kuruluşun incelemesi bekleniyor…</string>
+    <string name="pending_pickup_approved_no_link">Onaylandı, ancak veren kuruluş bir teslim alma bağlantısı döndüremedi.</string>
+    <string name="pending_pickup_rejected_reason">Veren kuruluş bu gönderimi reddetti: %1$s</string>
+    <string name="pending_pickup_rejected">Veren kuruluş bu gönderimi reddetti.</string>
+    <string name="pending_pickup_never_received">Veren kuruluş bu gönderimi hiç almadı. Tekrar gönderin.</string>
     <string name="backup_item_identity">Kimlik ve kurtarma ifadesi</string>
     <string name="backup_item_wallets">%1$s cüzdanları (%2$s)</string>
     <string name="backup_item_settings">Ağlar, RPC/blok gezgini geçersiz kılmaları, tokenler, para birimi ve görünüm</string>

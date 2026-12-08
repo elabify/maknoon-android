@@ -52,6 +52,9 @@
     <string name="settings_identity">신원</string>
     <string name="settings_devices">기기</string>
     <string name="settings_networks">네트워크</string>
+    <string name="settings_credential_verification">자격증명 검증</string>
+    <string name="settings_identity_network">신원 네트워크</string>
+    <string name="settings_identity_network_footer">자격증명의 발급자가 등록되어 있고 여전히 유효한지 묻는 네트워크입니다. 폐기 및 앵커 확인은 여기에서 무엇을 선택하든 항상 자격증명 자체가 지정한 네트워크에서 실행됩니다.</string>
     <string name="settings_apps">앱</string>
     <string name="settings_address_book">주소록</string>
     <string name="settings_currency">통화</string>
@@ -347,6 +350,13 @@
     <string name="present_verifier">검증자</string>
     <string name="present_verifier_lower">검증자</string>
     <string name="present_wants">요청: %1$s</string>
+    <string name="present_checked_on">%1$s에서 확인함</string>
+    <string name="present_verifier_choice">(검증자 지정)</string>
+    <string name="present_net_no_anchors">이 자격증명은 아직 어떤 네트워크에도 앵커링되지 않았습니다.</string>
+    <string name="present_net_none_requested">검증자는 이 자격증명이 앵커링된 네트워크를 하나도 허용하지 않습니다.</string>
+    <string name="present_net_only_accepts">검증자는 %1$s만 허용하지만 이 자격증명은 거기에 앵커링되어 있지 않습니다.</string>
+    <string name="present_net_none_reachable">이 자격증명이 앵커링된 체인에 대한 네트워크 설정이 이 앱에 없습니다.</string>
+    <string name="present_net_unsupported_clause">검증자가 요청한 네트워크 조건을 이 앱이 이해하지 못합니다.</string>
     <string name="present_attributes">속성</string>
     <string name="present_deselect_all">모두 선택 해제</string>
     <string name="present_select_all">모두 선택</string>
@@ -654,6 +664,11 @@
     <string name="identity_id_documents">신원 문서</string>
     <string name="identity_pending_pickups">수령 대기 항목</string>
     <string name="identity_anchoring">앵커링 중…</string>
+    <string name="anchors_sheet_title">앵커링된 네트워크</string>
+    <string name="anchors_sheet_footer">발급자는 각 네트워크에 배치 루트를 기록합니다. 트랜잭션을 열면 해당 네트워크의 자체 탐색기에서 그 기록을 확인할 수 있습니다.</string>
+    <string name="anchors_anchored_at">%1$s에 앵커링됨</string>
+    <string name="anchors_transaction">거래</string>
+    <string name="anchors_registry">레지스트리</string>
     <string name="identity_cancel_pending_pickup">대기 중인 수령 취소</string>
     <string name="identity_verify_and_pay_unavailable">검증 및 결제 사용 불가</string>
     <string name="identity_verify_and_pay_expired">이 검증 및 결제 코드가 만료되었거나 이미 사용되었습니다. 판매자에게 새 코드를 요청하십시오.</string>
@@ -1174,6 +1189,11 @@
     <string name="verify_fetch_drop_failed">Drop을 가져올 수 없습니다: %1$s</string>
     <string name="iddoc_already_saved">이 문서는 이미 저장되었습니다.</string>
     <string name="pending_pickup_verified_identity">검증된 신원</string>
+    <string name="pending_pickup_awaiting_review">발급자의 검토를 기다리는 중…</string>
+    <string name="pending_pickup_approved_no_link">승인되었지만 발급자가 수령 링크를 반환하지 못했습니다.</string>
+    <string name="pending_pickup_rejected_reason">발급자가 이 제출을 거부했습니다: %1$s</string>
+    <string name="pending_pickup_rejected">발급자가 이 제출을 거부했습니다.</string>
+    <string name="pending_pickup_never_received">발급자가 이 제출을 받지 못했습니다. 다시 보내세요.</string>
     <string name="backup_item_identity">신원 및 복구 구문</string>
     <string name="backup_item_wallets">%1$s 지갑 (%2$s)</string>
     <string name="backup_item_settings">네트워크, RPC/탐색기 재정의, 토큰, 통화 및 화면</string>

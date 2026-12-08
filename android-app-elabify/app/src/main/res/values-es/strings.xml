@@ -52,6 +52,9 @@
     <string name="settings_identity">Identidad</string>
     <string name="settings_devices">Dispositivos</string>
     <string name="settings_networks">Redes</string>
+    <string name="settings_credential_verification">Verificación de credenciales</string>
+    <string name="settings_identity_network">Red de identidad</string>
+    <string name="settings_identity_network_footer">La red a la que se consulta si el emisor de una credencial está registrado y sigue activo. Las comprobaciones de revocación y de anclaje se realizan siempre en la red que indica la propia credencial, sea cual sea la selección aquí.</string>
     <string name="settings_apps">Apps</string>
     <string name="settings_address_book">Libreta de direcciones</string>
     <string name="settings_currency">Moneda</string>
@@ -349,6 +352,13 @@
     <string name="present_verifier">Verificador</string>
     <string name="present_verifier_lower">verificador</string>
     <string name="present_wants">Solicita: %1$s</string>
+    <string name="present_checked_on">Comprobado en %1$s</string>
+    <string name="present_verifier_choice">(elección del verificador)</string>
+    <string name="present_net_no_anchors">Esta credencial aún no está anclada en ninguna red.</string>
+    <string name="present_net_none_requested">El verificador no acepta ninguna red en la que esté anclada esta credencial.</string>
+    <string name="present_net_only_accepts">El verificador solo acepta %1$s, y esta credencial no está anclada ahí.</string>
+    <string name="present_net_none_reachable">Esta app no tiene ajustes de red para las cadenas en las que está anclada esta credencial.</string>
+    <string name="present_net_unsupported_clause">El verificador pidió una restricción de red que esta app no entiende.</string>
     <string name="present_attributes">Atributos</string>
     <string name="present_deselect_all">Deseleccionar todo</string>
     <string name="present_select_all">Seleccionar todo</string>
@@ -660,6 +670,11 @@
     <string name="identity_id_documents">Documentos de identidad</string>
     <string name="identity_pending_pickups">Recogidas pendientes</string>
     <string name="identity_anchoring">Anclando…</string>
+    <string name="anchors_sheet_title">Redes ancladas</string>
+    <string name="anchors_sheet_footer">El emisor escribe una raíz de lote en cada red. Al abrir la transacción verás esa escritura en el explorador de la propia red.</string>
+    <string name="anchors_anchored_at">Anclada el %1$s</string>
+    <string name="anchors_transaction">Transacción</string>
+    <string name="anchors_registry">Registro</string>
     <string name="identity_cancel_pending_pickup">Cancelar la recogida pendiente</string>
     <string name="identity_verify_and_pay_unavailable">Verificar y pagar no disponible</string>
     <string name="identity_verify_and_pay_expired">Este código de Verificar y pagar ha caducado o ya se usó. Pide al comercio que muestre uno nuevo.</string>
@@ -1184,6 +1199,11 @@
     <string name="verify_fetch_drop_failed">No se pudo obtener la entrega: %1$s</string>
     <string name="iddoc_already_saved">Este documento ya está guardado.</string>
     <string name="pending_pickup_verified_identity">Identidad verificada</string>
+    <string name="pending_pickup_awaiting_review">Esperando la revisión del emisor…</string>
+    <string name="pending_pickup_approved_no_link">Aprobado, pero el emisor no pudo devolver un enlace de recogida.</string>
+    <string name="pending_pickup_rejected_reason">El emisor rechazó este envío: %1$s</string>
+    <string name="pending_pickup_rejected">El emisor rechazó este envío.</string>
+    <string name="pending_pickup_never_received">El emisor nunca recibió este envío. Vuelve a enviarlo.</string>
     <string name="backup_item_identity">Identidad y frase de recuperación</string>
     <string name="backup_item_wallets">Carteras %1$s (%2$s)</string>
     <string name="backup_item_settings">Redes, RPC/exploradores personalizados, tokens, moneda y pantalla</string>

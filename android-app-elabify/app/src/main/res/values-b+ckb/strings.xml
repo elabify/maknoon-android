@@ -52,6 +52,9 @@
     <string name="settings_identity">ناسنامە</string>
     <string name="settings_devices">ئامێرەکان</string>
     <string name="settings_networks">تۆڕەکان</string>
+    <string name="settings_credential_verification">پشکنینی بڕوانامە</string>
+    <string name="settings_identity_network">تۆڕی ناسنامە</string>
+    <string name="settings_identity_network_footer">ئەو تۆڕەیە کە لێی دەپرسرێت ئایا دەرکەری بڕوانامەکە تۆمارکراوە و هێشتا چالاکە. پشکنینی هەڵوەشاندنەوە و ئەنکەر هەمیشە لەسەر ئەو تۆڕە ئەنجام دەدرێن کە خودی بڕوانامەکە دیاری دەکات، هەرچی لێرە هەڵبژێردرابێت.</string>
     <string name="settings_apps">ئەپەکان</string>
     <string name="settings_address_book">دەفتەری ناونیشان</string>
     <string name="settings_currency">دراو</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">پشتڕاستکەر</string>
     <string name="present_verifier_lower">پشتڕاستکەر</string>
     <string name="present_wants">دەیەوێت: %1$s</string>
+    <string name="present_checked_on">لەسەر %1$s پشکنرا</string>
+    <string name="present_verifier_choice">(هەڵبژاردەی پشتڕاستکەر)</string>
+    <string name="present_net_no_anchors">ئەم بڕوانامەیە هێشتا لەسەر هیچ تۆڕێک لەنگەر نەدراوە.</string>
+    <string name="present_net_none_requested">پشتڕاستکەرەکە هیچ تۆڕێک قبووڵ ناکات کە ئەم بڕوانامەیەی لەسەر لەنگەر دراوە.</string>
+    <string name="present_net_only_accepts">پشتڕاستکەرەکە تەنها %1$s قبووڵ دەکات، و ئەم بڕوانامەیە لەوێ لەنگەر نەدراوە.</string>
+    <string name="present_net_none_reachable">ئەم ئەپە هیچ ڕێکخستنێکی تۆڕی نییە بۆ ئەو زنجیرانەی ئەم بڕوانامەیەی لەسەر لەنگەر دراوە.</string>
+    <string name="present_net_unsupported_clause">پشتڕاستکەرەکە سنوورێکی تۆڕی داواکرد کە ئەم ئەپە لێی تێناگات.</string>
     <string name="present_attributes">تایبەتمەندییەکان</string>
     <string name="present_deselect_all">هیچ هەڵنەبژێرە</string>
     <string name="present_select_all">هەموو هەڵبژێرە</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">بەڵگەنامەکانی ناسنامە</string>
     <string name="identity_pending_pickups">هەڵگرتنە چاوەڕوانەکان</string>
     <string name="identity_anchoring">لەنگەر دادەنرێت…</string>
+    <string name="anchors_sheet_title">تۆڕە لەنگەرکراوەکان</string>
+    <string name="anchors_sheet_footer">دەرکەر ڕەگێکی کۆمەڵە لە هەر تۆڕێکدا دەنووسێت. بە کردنەوەی مامەڵەکە ئەو نووسینە لە گەڕۆکی خودی تۆڕەکەدا دەبینیت.</string>
+    <string name="anchors_anchored_at">لە %1$s لەنگەر درا</string>
+    <string name="anchors_transaction">مامەڵە</string>
+    <string name="anchors_registry">تۆمارگە</string>
     <string name="identity_cancel_pending_pickup">هەڵگرتنی چاوەڕوان هەڵوەشێنەوە</string>
     <string name="identity_verify_and_pay_unavailable">پشتڕاست بکە و پارە بدە بەردەست نییە</string>
     <string name="identity_verify_and_pay_expired">ئەم کۆدەی پشتڕاست بکە و پارە بدە بەسەرچووە یان پێشتر بەکارهێنراوە. داوا لە بازرگان بکە کۆدێکی نوێ پیشان بدات.</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">نەتوانرا Drop بهێنرێت: %1$s</string>
     <string name="iddoc_already_saved">ئەم بەڵگەنامەیە پێشتر پاشەکەوتکراوە.</string>
     <string name="pending_pickup_verified_identity">ناسنامەی پشتڕاستکراو</string>
+    <string name="pending_pickup_awaiting_review">چاوەڕوانی پێداچوونەوەی دەرکەر…</string>
+    <string name="pending_pickup_approved_no_link">پەسەند کرا، بەڵام دەرکەر نەیتوانی بەستەری وەرگرتن بگەڕێنێتەوە.</string>
+    <string name="pending_pickup_rejected_reason">دەرکەر ئەم ناردنەی ڕەت کردەوە: %1$s</string>
+    <string name="pending_pickup_rejected">دەرکەر ئەم ناردنەی ڕەت کردەوە.</string>
+    <string name="pending_pickup_never_received">دەرکەر هەرگیز ئەم ناردنەی وەرنەگرت. دووبارە بینێرە.</string>
     <string name="backup_item_identity">ناسنامە و دەستەواژەی گەڕاندنەوە</string>
     <string name="backup_item_wallets">%1$s جزدان (%2$s)</string>
     <string name="backup_item_settings">تۆڕەکان، جێگرەوەی RPC/ئێکسپلۆرەر، تۆکنەکان، دراو و دیمەن</string>

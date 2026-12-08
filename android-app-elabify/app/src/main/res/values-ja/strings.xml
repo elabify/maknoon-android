@@ -52,6 +52,9 @@
     <string name="settings_identity">アイデンティティ</string>
     <string name="settings_devices">デバイス</string>
     <string name="settings_networks">ネットワーク</string>
+    <string name="settings_credential_verification">クレデンシャルの検証</string>
+    <string name="settings_identity_network">アイデンティティネットワーク</string>
+    <string name="settings_identity_network_footer">クレデンシャルの発行者が登録済みで、現在も有効かどうかを問い合わせるネットワークです。失効とアンカーの確認は、ここで何を選んでも、常にクレデンシャル自体が指定するネットワーク上で実行されます。</string>
     <string name="settings_apps">アプリ</string>
     <string name="settings_address_book">アドレス帳</string>
     <string name="settings_currency">通貨</string>
@@ -347,6 +350,13 @@
     <string name="present_verifier">検証者</string>
     <string name="present_verifier_lower">検証者</string>
     <string name="present_wants">要求：%1$s</string>
+    <string name="present_checked_on">%1$s で確認</string>
+    <string name="present_verifier_choice">（検証者の指定）</string>
+    <string name="present_net_no_anchors">このクレデンシャルはまだどのネットワークにもアンカーされていません。</string>
+    <string name="present_net_none_requested">このクレデンシャルがアンカーされているネットワークを検証者は受け付けません。</string>
+    <string name="present_net_only_accepts">検証者は %1$s のみを受け付けますが、このクレデンシャルはそこにアンカーされていません。</string>
+    <string name="present_net_none_reachable">このクレデンシャルがアンカーされているチェーンのネットワーク設定がこのアプリにありません。</string>
+    <string name="present_net_unsupported_clause">検証者が指定したネットワーク条件をこのアプリは解釈できません。</string>
     <string name="present_attributes">属性</string>
     <string name="present_deselect_all">すべて選択解除</string>
     <string name="present_select_all">すべて選択</string>
@@ -654,6 +664,11 @@
     <string name="identity_id_documents">身分証明書</string>
     <string name="identity_pending_pickups">受け取り待ち</string>
     <string name="identity_anchoring">アンカリング中…</string>
+    <string name="anchors_sheet_title">アンカー済みネットワーク</string>
+    <string name="anchors_sheet_footer">発行者は各ネットワークにバッチルートを書き込みます。トランザクションを開くと、その書き込みをネットワーク自身のエクスプローラーで確認できます。</string>
+    <string name="anchors_anchored_at">%1$s にアンカー</string>
+    <string name="anchors_transaction">トランザクション</string>
+    <string name="anchors_registry">レジストリ</string>
     <string name="identity_cancel_pending_pickup">受け取り待ちをキャンセル</string>
     <string name="identity_verify_and_pay_unavailable">「検証して支払う」は利用できません</string>
     <string name="identity_verify_and_pay_expired">この「検証と支払い」コードは期限切れか、すでに使用されています。店舗に新しいコードを表示してもらってください。</string>
@@ -1174,6 +1189,11 @@
     <string name="verify_fetch_drop_failed">ドロップを取得できませんでした：%1$s</string>
     <string name="iddoc_already_saved">この書類はすでに保存されています。</string>
     <string name="pending_pickup_verified_identity">検証済みアイデンティティ</string>
+    <string name="pending_pickup_awaiting_review">発行者の審査を待っています…</string>
+    <string name="pending_pickup_approved_no_link">承認されましたが、発行者が受け取りリンクを返せませんでした。</string>
+    <string name="pending_pickup_rejected_reason">発行者がこの申請を却下しました: %1$s</string>
+    <string name="pending_pickup_rejected">発行者がこの申請を却下しました。</string>
+    <string name="pending_pickup_never_received">発行者はこの申請を受け取っていません。もう一度送信してください。</string>
     <string name="backup_item_identity">アイデンティティとリカバリーフレーズ</string>
     <string name="backup_item_wallets">%1$sウォレット（%2$s）</string>
     <string name="backup_item_settings">ネットワーク、RPC／エクスプローラーのオーバーライド、トークン、通貨、画面表示</string>

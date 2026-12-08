@@ -52,6 +52,9 @@
     <string name="settings_identity">Eenyummaa</string>
     <string name="settings_devices">Meeshaalee</string>
     <string name="settings_networks">Toorawwan</string>
+    <string name="settings_credential_verification">Mirkaneessa waabii</string>
+    <string name="settings_identity_network">Toora eenyummaa</string>
+    <string name="settings_identity_network_footer">Toora kennituun waabii galmaa\'ee fi ammallee hojiirra jiraachuu isaa gaafatamu. Qorannoon haqamuu fi qorannoon maadhee, asitti wanti filatame kamiyyuu haa ta\'u, yeroo hunda toora waabiin mataan isaa ibsu irratti raawwatama.</string>
     <string name="settings_apps">Aappiiwwan</string>
     <string name="settings_address_book">Kitaaba teessoo</string>
     <string name="settings_currency">Maallaqa</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">Mirkaneessaa</string>
     <string name="present_verifier_lower">mirkaneessaa</string>
     <string name="present_wants">Gaafata: %1$s</string>
+    <string name="present_checked_on">%1$s irratti mirkaneeffame</string>
+    <string name="present_verifier_choice">(filannoo mirkaneessaa)</string>
+    <string name="present_net_no_anchors">Waabiin kun hanga ammaatti toora kamiyyuu irratti hin hidhamne.</string>
+    <string name="present_net_none_requested">Mirkaneessaan toora waabiin kun irratti hidhame tokkollee hin fudhatu.</string>
+    <string name="present_net_only_accepts">Mirkaneessaan %1$s qofa fudhata, waabiin kunis achirratti hin hidhamne.</string>
+    <string name="present_net_none_reachable">Aappiin kun Chain waabiin kun irratti hidhameef qindaaʼina toora hin qabu.</string>
+    <string name="present_net_unsupported_clause">Mirkaneessaan daangaa toora Aappiin kun hin hubanne gaafateera.</string>
     <string name="present_attributes">Amaloota</string>
     <string name="present_deselect_all">Filannoo hunda kaasi</string>
     <string name="present_select_all">Hunda fili</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">Sanadoota eenyummaa</string>
     <string name="identity_pending_pickups">Fudhannaa eegaa jiran</string>
     <string name="identity_anchoring">Hundeessaa jira…</string>
+    <string name="anchors_sheet_title">Toorawwan hidhaman</string>
+    <string name="anchors_sheet_footer">Kennaan toora hundumaa irratti hundee tuuta barreessa. Gurgurtaa yoo bante, barreeffamni sun sakatta\'aa toorichaa irratti mul\'ata.</string>
+    <string name="anchors_anchored_at">%1$s irratti hidhame</string>
+    <string name="anchors_transaction">Daddabarsa</string>
+    <string name="anchors_registry">Galmee</string>
     <string name="identity_cancel_pending_pickup">Fudhannaa eegaa jiru dhiisi</string>
     <string name="identity_verify_and_pay_unavailable">Mirkaneessii Kaffali hin jiru</string>
     <string name="identity_verify_and_pay_expired">Koodiin Mirkaneessi &amp; Kaffali kanaa yeroon isaa darbeera yookaan duraanuu fayyadameera. Daldalaan koodii haaraa akka agarsiisu gaafadhu.</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">Drop fiduun hin danda\'amne: %1$s</string>
     <string name="iddoc_already_saved">Sanadni kun duraanuu olkaa\'ameera.</string>
     <string name="pending_pickup_verified_identity">Eenyummaa Mirkanaa\'e</string>
+    <string name="pending_pickup_awaiting_review">Gamaaggama kennaa eegaa jira…</string>
+    <string name="pending_pickup_approved_no_link">Mirkanaa\'eera, garuu kennaan hidhaa fudhannaa deebisuu hin dandeenye.</string>
+    <string name="pending_pickup_rejected_reason">Kennaan galchiinsa kana kuffiseera: %1$s</string>
+    <string name="pending_pickup_rejected">Kennaan galchiinsa kana kuffiseera.</string>
+    <string name="pending_pickup_never_received">Kennaan galchiinsa kana hin arganne. Irra deebi\'ii ergi.</string>
     <string name="backup_item_identity">Eenyummaa fi sanyii deebifannaa</string>
     <string name="backup_item_wallets">Waaleetiiwwan %1$s (%2$s)</string>
     <string name="backup_item_settings">Toorawwan, bakka bu\'iinsa RPC/Qorataa, Tokenoota, maallaqaa fi agarsiisa</string>

@@ -52,6 +52,9 @@
     <string name="settings_identity">পরিচয়</string>
     <string name="settings_devices">ডিভাইসগুলি</string>
     <string name="settings_networks">নেটওয়ার্কগুলি</string>
+    <string name="settings_credential_verification">ক্রেডেনশিয়াল যাচাই</string>
+    <string name="settings_identity_network">পরিচয় নেটওয়ার্ক</string>
+    <string name="settings_identity_network_footer">যে নেটওয়ার্ককে জিজ্ঞাসা করা হয় ক্রেডেনশিয়ালের ইস্যুকারী নিবন্ধিত এবং এখনও সক্রিয় কি না। প্রত্যাহার ও অ্যাঙ্কর যাচাই সবসময় সেই নেটওয়ার্কে চলে যা ক্রেডেনশিয়াল নিজেই নির্দিষ্ট করে, এখানে যা-ই নির্বাচন করা হোক।</string>
     <string name="settings_apps">অ্যাপগুলি</string>
     <string name="settings_address_book">ঠিকানা বই</string>
     <string name="settings_currency">মুদ্রা</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">যাচাইকারী</string>
     <string name="present_verifier_lower">যাচাইকারী</string>
     <string name="present_wants">চাইছে: %1$s</string>
+    <string name="present_checked_on">%1$s-এ যাচাই করা হয়েছে</string>
+    <string name="present_verifier_choice">(যাচাইকারীর পছন্দ)</string>
+    <string name="present_net_no_anchors">এই ক্রেডেনশিয়াল এখনও কোনো নেটওয়ার্কে অ্যাঙ্কর করা হয়নি।</string>
+    <string name="present_net_none_requested">এই ক্রেডেনশিয়াল যেসব নেটওয়ার্কে অ্যাঙ্কর করা আছে, যাচাইকারী তার কোনোটিই গ্রহণ করে না।</string>
+    <string name="present_net_only_accepts">যাচাইকারী কেবল %1$s গ্রহণ করে, আর এই ক্রেডেনশিয়াল সেখানে অ্যাঙ্কর করা নেই।</string>
+    <string name="present_net_none_reachable">এই ক্রেডেনশিয়াল যেসব চেইনে অ্যাঙ্কর করা আছে, সেগুলির জন্য এই অ্যাপে কোনো নেটওয়ার্ক সেটিংস নেই।</string>
+    <string name="present_net_unsupported_clause">যাচাইকারী এমন একটি নেটওয়ার্ক শর্ত চেয়েছে যা এই অ্যাপ বোঝে না।</string>
     <string name="present_attributes">অ্যাট্রিবিউট</string>
     <string name="present_deselect_all">সব নির্বাচন বাতিল করুন</string>
     <string name="present_select_all">সব নির্বাচন করুন</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">আইডি নথি</string>
     <string name="identity_pending_pickups">অপেক্ষমাণ সংগ্রহ</string>
     <string name="identity_anchoring">অ্যাঙ্কর করা হচ্ছে…</string>
+    <string name="anchors_sheet_title">অ্যাঙ্কর করা নেটওয়ার্ক</string>
+    <string name="anchors_sheet_footer">ইস্যুকারী প্রতিটি নেটওয়ার্কে একটি ব্যাচ রুট লেখে। লেনদেনটি খুললে সেই লেখাটি নেটওয়ার্কের নিজস্ব এক্সপ্লোরারে দেখা যায়।</string>
+    <string name="anchors_anchored_at">%1$s-এ অ্যাঙ্কর করা হয়েছে</string>
+    <string name="anchors_transaction">লেনদেন</string>
+    <string name="anchors_registry">রেজিস্ট্রি</string>
     <string name="identity_cancel_pending_pickup">অপেক্ষমাণ সংগ্রহ বাতিল করুন</string>
     <string name="identity_verify_and_pay_unavailable">যাচাই ও পরিশোধ উপলব্ধ নয়</string>
     <string name="identity_verify_and_pay_expired">এই যাচাই ও পরিশোধ কোডের মেয়াদ শেষ হয়ে গেছে বা এটি আগেই ব্যবহার করা হয়েছে। বিক্রেতাকে নতুন একটি কোড দেখাতে বলুন।</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">Drop আনা যায়নি: %1$s</string>
     <string name="iddoc_already_saved">এই নথিটি ইতিমধ্যে সংরক্ষিত আছে।</string>
     <string name="pending_pickup_verified_identity">যাচাই হওয়া পরিচয়</string>
+    <string name="pending_pickup_awaiting_review">ইস্যুকারীর পর্যালোচনার অপেক্ষায়…</string>
+    <string name="pending_pickup_approved_no_link">অনুমোদিত হয়েছে, তবে ইস্যুকারী কোনও পিকআপ লিঙ্ক ফেরত দিতে পারেনি।</string>
+    <string name="pending_pickup_rejected_reason">ইস্যুকারী এই জমাটি প্রত্যাখ্যান করেছে: %1$s</string>
+    <string name="pending_pickup_rejected">ইস্যুকারী এই জমাটি প্রত্যাখ্যান করেছে।</string>
+    <string name="pending_pickup_never_received">ইস্যুকারী এই জমাটি কখনও পায়নি। আবার পাঠান।</string>
     <string name="backup_item_identity">পরিচয় ও গোপন বাক্যাংশ</string>
     <string name="backup_item_wallets">%1$s ওয়ালেটগুলি (%2$s)</string>
     <string name="backup_item_settings">নেটওয়ার্ক, RPC/এক্সপ্লোরার ওভাররাইড, টোকেন, মুদ্রা ও প্রদর্শন</string>

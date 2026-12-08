@@ -45,6 +45,9 @@
     <string name="settings_identity">الهوية</string>
     <string name="settings_devices">الأجهزة</string>
     <string name="settings_networks">الشبكات</string>
+    <string name="settings_credential_verification">التحقق من بيانات الاعتماد</string>
+    <string name="settings_identity_network">شبكة الهوية</string>
+    <string name="settings_identity_network_footer">الشبكة التي يُسأل فيها عمّا إذا كانت جهة إصدار بيانات الاعتماد مسجّلة ولا تزال نشطة. أما فحوصات الإبطال والتثبيت فتجري دائمًا على الشبكة التي تحدّدها بيانات الاعتماد نفسها، مهما كان الاختيار هنا.</string>
     <string name="settings_apps">التطبيقات</string>
     <string name="settings_address_book">دفتر العناوين</string>
     <string name="settings_currency">العملة</string>
@@ -336,6 +339,13 @@
     <string name="present_verifier">جهة التحقق</string>
     <string name="present_verifier_lower">جهة التحقق</string>
     <string name="present_wants">يطلب: %1$s</string>
+    <string name="present_checked_on">تم التحقق على %1$s</string>
+    <string name="present_verifier_choice">(اختيار جهة التحقق)</string>
+    <string name="present_net_no_anchors">لم تُثبَّت بيانات الاعتماد هذه على أي شبكة بعد.</string>
+    <string name="present_net_none_requested">لا تقبل جهة التحقق أي شبكة مثبَّتة عليها بيانات الاعتماد هذه.</string>
+    <string name="present_net_only_accepts">لا تقبل جهة التحقق سوى %1$s، وبيانات الاعتماد هذه غير مثبَّتة هناك.</string>
+    <string name="present_net_none_reachable">لا تتوفر في هذا التطبيق إعدادات شبكة للسلاسل المثبَّتة عليها بيانات الاعتماد هذه.</string>
+    <string name="present_net_unsupported_clause">طلبت جهة التحقق قيدًا على الشبكة لا يفهمه هذا التطبيق.</string>
     <string name="present_attributes">السمات</string>
     <string name="present_deselect_all">إلغاء تحديد الكل</string>
     <string name="present_select_all">تحديد الكل</string>
@@ -631,6 +641,11 @@
     <string name="identity_id_documents">وثائق الهوية</string>
     <string name="identity_pending_pickups">الاستلامات المعلقة</string>
     <string name="identity_anchoring">جارٍ التثبيت…</string>
+    <string name="anchors_sheet_title">الشبكات المثبَّتة</string>
+    <string name="anchors_sheet_footer">تكتب جهة الإصدار جذر دفعة على كل شبكة. وفتح المعاملة يعرض عملية الكتابة هذه على مستكشف الشبكة نفسها.</string>
+    <string name="anchors_anchored_at">تم التثبيت في %1$s</string>
+    <string name="anchors_transaction">المعاملة</string>
+    <string name="anchors_registry">السجل</string>
     <string name="identity_cancel_pending_pickup">إلغاء الاستلام المعلق</string>
     <string name="identity_verify_and_pay_unavailable">التحقق والدفع غير متاح</string>
     <string name="identity_verify_and_pay_expired">انتهت صلاحية رمز التحقق والدفع هذا أو تم استخدامه بالفعل. اطلب من التاجر عرض رمز جديد.</string>
@@ -1155,6 +1170,11 @@
     <string name="verify_fetch_drop_failed">تعذّر جلب الإسقاط: %1$s</string>
     <string name="iddoc_already_saved">هذا المستند محفوظ بالفعل.</string>
     <string name="pending_pickup_verified_identity">هوية مُتحقَّق منها</string>
+    <string name="pending_pickup_awaiting_review">في انتظار مراجعة جهة الإصدار…</string>
+    <string name="pending_pickup_approved_no_link">تمت الموافقة، لكن جهة الإصدار لم تتمكن من إرجاع رابط الاستلام.</string>
+    <string name="pending_pickup_rejected_reason">رفضت جهة الإصدار هذا الطلب: %1$s</string>
+    <string name="pending_pickup_rejected">رفضت جهة الإصدار هذا الطلب.</string>
+    <string name="pending_pickup_never_received">لم تستلم جهة الإصدار هذا الطلب. أرسله مرة أخرى.</string>
     <string name="backup_item_identity">الهوية وعبارة الاسترداد</string>
     <string name="backup_item_wallets">محافظ %1$s (%2$s)</string>
     <string name="backup_item_settings">الشبكات، تجاوزات RPC/المستكشف، الرموز، العملة والعرض</string>

@@ -52,6 +52,9 @@
     <string name="settings_identity">身分</string>
     <string name="settings_devices">裝置</string>
     <string name="settings_networks">網路</string>
+    <string name="settings_credential_verification">憑證驗證</string>
+    <string name="settings_identity_network">身分網路</string>
+    <string name="settings_identity_network_footer">用於查詢憑證簽發方是否已註冊且仍然有效的網路。撤銷檢查與錨定檢查一律在憑證本身指定的網路上執行，無論此處選擇哪個網路。</string>
     <string name="settings_apps">應用程式</string>
     <string name="settings_address_book">通訊錄</string>
     <string name="settings_currency">貨幣</string>
@@ -347,6 +350,13 @@
     <string name="present_verifier">驗證方</string>
     <string name="present_verifier_lower">驗證方</string>
     <string name="present_wants">需要：%1$s</string>
+    <string name="present_checked_on">在 %1$s 上查核</string>
+    <string name="present_verifier_choice">（驗證方選擇）</string>
+    <string name="present_net_no_anchors">此憑證尚未錨定至任何網路。</string>
+    <string name="present_net_none_requested">驗證方不接受此憑證已錨定的任何網路。</string>
+    <string name="present_net_only_accepts">驗證方僅接受 %1$s，而此憑證並未錨定於該網路。</string>
+    <string name="present_net_none_reachable">本應用程式沒有此憑證所錨定鏈的網路設定。</string>
+    <string name="present_net_unsupported_clause">驗證方要求的網路限制本應用程式無法識別。</string>
     <string name="present_attributes">屬性</string>
     <string name="present_deselect_all">取消全選</string>
     <string name="present_select_all">全選</string>
@@ -654,6 +664,11 @@
     <string name="identity_id_documents">身分證件</string>
     <string name="identity_pending_pickups">待領取項目</string>
     <string name="identity_anchoring">錨定中…</string>
+    <string name="anchors_sheet_title">錨定網路</string>
+    <string name="anchors_sheet_footer">簽發方會向每個網路寫入一個批次根。開啟交易即可在該網路自己的瀏覽器上查看這次寫入。</string>
+    <string name="anchors_anchored_at">錨定於 %1$s</string>
+    <string name="anchors_transaction">交易</string>
+    <string name="anchors_registry">註冊表</string>
     <string name="identity_cancel_pending_pickup">取消待處理的領取</string>
     <string name="identity_verify_and_pay_unavailable">「驗證並支付」無法使用</string>
     <string name="identity_verify_and_pay_expired">此「驗證並支付」代碼已到期或已使用過。請商家出示新的代碼。</string>
@@ -1174,6 +1189,11 @@
     <string name="verify_fetch_drop_failed">無法擷取投遞：%1$s</string>
     <string name="iddoc_already_saved">此證件已儲存。</string>
     <string name="pending_pickup_verified_identity">已驗證的身分</string>
+    <string name="pending_pickup_awaiting_review">等待簽發方審核…</string>
+    <string name="pending_pickup_approved_no_link">已核准，但簽發方無法提供領取連結。</string>
+    <string name="pending_pickup_rejected_reason">簽發方拒絕了這次提交：%1$s</string>
+    <string name="pending_pickup_rejected">簽發方拒絕了這次提交。</string>
+    <string name="pending_pickup_never_received">簽發方從未收到這次提交。請重新傳送。</string>
     <string name="backup_item_identity">身分與復原詞組</string>
     <string name="backup_item_wallets">%1$s 錢包（%2$s）</string>
     <string name="backup_item_settings">網路、RPC/區塊瀏覽器覆寫、代幣、貨幣與顯示</string>

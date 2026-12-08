@@ -31,6 +31,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.shape.CircleShape
@@ -43,6 +45,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContactPage
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.QrCode
 import androidx.compose.material.icons.filled.QuestionMark
 import androidx.compose.material.icons.filled.Remove
@@ -50,6 +53,8 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -313,7 +318,11 @@ private fun HeroCard(
         // invisible in both modes: Pharos and HashKey anchors landed on chain
         // and never appeared. Any chain added from now on shows under the
         // toggle without needing an app release first.
-        val shownAnchors = anchors.filter { isProductionChain(it.chain) || showTestnet }
+        // Sorted, so the strip is identical on every device holding this
+        // credential: the issuer returns anchors in batch-landing order, which
+        // is a race between chains.
+        val shownAnchors =
+            sortedAnchorsForDisplay(anchors.filter { isProductionChain(it.chain) || showTestnet })
         if (shownAnchors.isNotEmpty()) {
             Spacer(Modifier.height(9.dp))
             PinnedStrip(shownAnchors, fg)
@@ -472,8 +481,18 @@ private fun ChipFactRow(label: String, state: ChipFactState) {
     }
 }
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 private fun PinnedStrip(anchors: List<AnchorEntry>, fg: Color) {
+    var showAll by remember { mutableStateOf(false) }
+    if (showAll) {
+        ModalBottomSheet(
+            onDismissRequest = { showAll = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        ) {
+            AnchorListSheet(anchors)
+        }
+    }
     val primary = anchors.firstOrNull()
     val explorer = primary?.let { explorerUrl(it.chain, it.registry) }
     val uriHandler = LocalUriHandler.current
@@ -509,7 +528,14 @@ private fun PinnedStrip(anchors: List<AnchorEntry>, fg: Color) {
             Text(stringResource(R.string.passport_pinned_registry), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = fg)
         }
         Spacer(Modifier.weight(1f))
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Top) {
+        // The whole cluster is the tap target, not just the "+N" bubble: the
+        // holder's question is "which networks?", and that question is just as
+        // reasonable when all of them happen to fit.
+        Row(
+            modifier = Modifier.clickable { showAll = true },
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.Top,
+        ) {
             anchors.take(3).forEachIndexed { idx, a ->
                 ChainChip(a.chain, pinned = idx == 0, fg = fg)
             }
@@ -653,6 +679,48 @@ private val PRODUCTION_CHAINS = setOf("eip155:1", "eip155:8453", "eip155:137")
 
 fun isProductionChain(chain: String): Boolean = chain.lowercase() in PRODUCTION_CHAINS
 
+/** Every chain we know, in the order a holder should see them: production
+ *  first, then testnets, each group in a deliberate precedence rather than
+ *  alphabetically.
+ *
+ *  The issuer anchors in whatever order the batches land, which is a race
+ *  between nine chains and differs run to run. Rendering that order put the
+ *  gold "primary" ring on whichever chain happened to confirm first, so the
+ *  same credential looked different on two devices.
+ *
+ *  Mirrors iOS ChainMark.canonicalOrder; the two lists are one decision
+ *  expressed twice and must carry the same entries in the same order. */
+private val CANONICAL_CHAIN_ORDER = listOf(
+    // Production.
+    "eip155:1",          // Ethereum
+    "eip155:8453",       // Base
+    "eip155:137",        // Polygon
+    "eip155:177",        // HashKey Chain
+    "eip155:1672",       // Pharos
+    "eip155:42161",      // Arbitrum
+    // Testnets.
+    "eip155:11155111",   // Sepolia
+    "eip155:84532",      // Base Sepolia
+    "eip155:133",        // HashKey Testnet
+    "eip155:688689",     // Pharos Atlantic
+)
+
+/** Rank for sorting. Known chains sort by their position in
+ *  [CANONICAL_CHAIN_ORDER]; anything else sorts after all of them, so a chain
+ *  we have never heard of can never displace a chain we have. */
+private fun chainDisplayRank(chain: String): Int =
+    CANONICAL_CHAIN_ORDER.indexOf(chain.lowercase()).let { if (it < 0) Int.MAX_VALUE else it }
+
+/** Anchors in canonical display order.
+ *
+ *  Total and dependent on nothing but the chain ids, so two devices holding
+ *  the same credential always draw the same strip: rank first, then CAIP-2 id
+ *  to break ties among the unranked. Mirrors iOS ChainMark.sortedForDisplay. */
+fun sortedAnchorsForDisplay(anchors: List<AnchorEntry>): List<AnchorEntry> =
+    anchors.sortedWith(
+        compareBy({ chainDisplayRank(it.chain) }, { it.chain.lowercase() }),
+    )
+
 /** True for a non-production anchor (drives the red testnet pill).
  *
  *  Unknown chains count as non-production. The old substring heuristic returned
@@ -691,6 +759,28 @@ private fun explorerUrl(chain: String, address: String): String? {
     return s
 }
 
+/** Block-explorer URL for a batch anchor TRANSACTION on a chain; null when the
+ *  chain has no transaction explorer we know of. This is the link that lets a
+ *  holder check an anchor claim against the chain itself rather than taking
+ *  the card's word for it. Mirrors iOS ChainMark.explorerTxURL. */
+private fun explorerTxUrl(chain: String, txHash: String): String? {
+    val id = chain.lowercase()
+    val base = when {
+        id == "eip155:1" -> "https://etherscan.io/tx/"
+        id == "eip155:11155111" -> "https://sepolia.etherscan.io/tx/"
+        id == "eip155:8453" -> "https://basescan.org/tx/"
+        id == "eip155:84532" -> "https://sepolia.basescan.org/tx/"
+        id == "eip155:42161" -> "https://arbiscan.io/tx/"
+        id == "eip155:137" -> "https://polygonscan.com/tx/"
+        id.startsWith("solana:") -> "https://explorer.solana.com/tx/"
+        id.startsWith("tron:") || id.contains("tron") -> "https://tronscan.org/#/transaction/"
+        else -> null
+    } ?: return null
+    var s = base + txHash
+    if (id.startsWith("solana:") && (id.contains("devnet") || id.contains("testnet"))) s += "?cluster=devnet"
+    return s
+}
+
 /** Brand-logo drawable for an anchor chain (name or CAIP-2). null -> glyph. */
 private fun chainDrawable(chain: String): Int? {
     val c = chain.lowercase()
@@ -724,3 +814,136 @@ private fun chainTestnetLabel(chain: String): String {
         else -> "Unverified"
     }
 }
+
+/** Friendly name for an anchor chain. An unrecognised chain is named by its own
+ *  CAIP-2 id, which is honest and is also exactly what a holder needs to look
+ *  it up. Mirrors iOS ChainMark.forCAIP2(...).name. */
+private fun chainDisplayName(chain: String): String = when (chain.lowercase()) {
+    "eip155:1" -> "Ethereum"
+    "eip155:11155111" -> "Ethereum Sepolia"
+    "eip155:8453" -> "Base"
+    "eip155:84532" -> "Base Sepolia"
+    "eip155:42161" -> "Arbitrum"
+    "eip155:137" -> "Polygon"
+    "eip155:1672" -> "Pharos"
+    "eip155:688689" -> "Pharos Atlantic"
+    "eip155:177" -> "HashKey Chain"
+    "eip155:133" -> "HashKey"
+    else -> {
+        val c = chain.lowercase()
+        when {
+            c.startsWith("solana:") -> "Solana"
+            c.startsWith("bip122:") || c.contains("bitcoin") -> "Bitcoin"
+            c.startsWith("tron:") || c.contains("tron") -> "Tron"
+            else -> chain
+        }
+    }
+}
+
+/**
+ * Every network a credential is anchored on, in canonical order.
+ *
+ * The card's strip fits three chips and then says "+6", which names nothing.
+ * This is where the holder finds out which six, and can follow each one to the
+ * chain to check the claim rather than trusting the card.
+ *
+ * A LazyColumn, so the list is never truncated however many chains are added.
+ * Mirrors iOS AnchorListSheet.
+ */
+@Composable
+private fun AnchorListSheet(anchors: List<AnchorEntry>) {
+    LazyColumn(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        item {
+            Text(
+                stringResource(R.string.anchors_sheet_title),
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        }
+        items(anchors) { a -> AnchorRow(a) }
+        item {
+            Text(
+                stringResource(R.string.anchors_sheet_footer),
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 28.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun AnchorRow(anchor: AnchorEntry) {
+    val uriHandler = LocalUriHandler.current
+    val linkColor = MaterialTheme.colorScheme.primary
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ChainChip(anchor.chain, pinned = false, fg = MaterialTheme.colorScheme.onSurface)
+            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                Text(
+                    chainDisplayName(anchor.chain),
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                // The raw CAIP-2 id, because the friendly name for an
+                // unrecognised chain IS the id and a holder checking an anchor
+                // needs the exact one either way.
+                Text(
+                    anchor.chain,
+                    fontSize = 11.sp,
+                    fontFamily = FontFamily.Monospace,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        Text(
+            stringResource(R.string.anchors_anchored_at, formatAnchorTime(anchor.anchoredAt)),
+            fontSize = 12.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            explorerTxUrl(anchor.chain, anchor.batchTxHash)?.let { url ->
+                AnchorLink(stringResource(R.string.anchors_transaction), linkColor) {
+                    uriHandler.openUri(url)
+                }
+            }
+            explorerUrl(anchor.chain, anchor.registry)?.let { url ->
+                AnchorLink(stringResource(R.string.anchors_registry), linkColor) {
+                    uriHandler.openUri(url)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AnchorLink(label: String, color: Color, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier.clickable(onClick = onClick),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Filled.OpenInNew, contentDescription = null, tint = color, modifier = Modifier.size(14.dp))
+        Text(
+            label,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Medium,
+            color = color,
+            textDecoration = TextDecoration.Underline,
+        )
+    }
+}
+
+/** Anchor timestamp (unix seconds) in the device's locale and time zone. */
+private fun formatAnchorTime(epochSeconds: Long): String =
+    java.text.DateFormat
+        .getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT)
+        .format(java.util.Date(epochSeconds * 1000L))

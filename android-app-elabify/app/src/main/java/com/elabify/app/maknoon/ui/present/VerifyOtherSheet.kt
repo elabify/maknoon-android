@@ -98,6 +98,7 @@ import com.elabify.musnad.present.LocalVerdict
 import com.elabify.musnad.present.OnChainTier
 import com.elabify.musnad.present.OnChainVerdict
 import com.elabify.musnad.present.OnChainVerifier
+import com.elabify.app.maknoon.ui.settings.VerificationPreferences
 import com.elabify.musnad.present.RegistryConfig
 import com.elabify.musnad.present.Presentation
 import kotlinx.coroutines.launch
@@ -353,6 +354,38 @@ private fun ScanningView(onCode: (String) -> Unit, onClose: () -> Unit, status: 
     }
 }
 
+// Registries for the configured identity chain, or null when this build pins
+// none for it or has no RPC to reach it.
+//
+// Null rather than a Sepolia fallback. Falling back would read a DIFFERENT
+// chain's IdentityRegistry and report whatever it said about this issuer,
+// which for an issuer registered only on Base is a confident "not registered".
+// Saying nothing is the honest answer.
+private fun identityRegistryConfig(
+    identityChain: String,
+    actions: VerifyOtherActions,
+): RegistryConfig? {
+    val rpc = actions.chainRpcUrl(identityChain)?.takeIf { it.isNotBlank() } ?: return null
+    return RegistryConfig.forCaip2(identityChain, rpc)
+}
+
+// Prefer an anchor on the identity chain so both halves of the check agree when
+// they can, then any anchor this build has an RPC for. The anchor's own chain
+// is what gets read either way.
+// Generic over the anchor type because a badge carries a trimmed local view of
+// an anchor and a full presentation carries the SDK's AnchorEntry; the rule for
+// choosing between them is the same and must not be written twice.
+private fun <T> pickAnchor(
+    anchors: List<T>,
+    identityChain: String,
+    actions: VerifyOtherActions,
+    chainOf: (T) -> String,
+): T? {
+    fun reachable(chain: String) = !actions.chainRpcUrl(chain).isNullOrBlank()
+    return anchors.firstOrNull { chainOf(it) == identityChain && reachable(chainOf(it)) }
+        ?: anchors.firstOrNull { reachable(chainOf(it)) }
+}
+
 @Composable
 private fun VerifyProgress(text: String) {
     Column(
@@ -376,12 +409,20 @@ private fun BadgeViewBody(b: BadgeView, actions: VerifyOtherActions, onScanAnoth
     var running by remember(b.cid) { mutableStateOf(false) }
     LaunchedEffect(b.cid) {
         running = true
-        val identityRpc = actions.chainRpcUrl("eip155:11155111")
-            ?: "https://ethereum-sepolia-rpc.publicnode.com"
-        val anchor = b.anchors.firstOrNull { it.chain == "eip155:11155111" && actions.chainRpcUrl(it.chain) != null }
-            ?: b.anchors.firstOrNull { actions.chainRpcUrl(it.chain) != null }
+        // Identity checks run on the holder's configured identity chain, not a
+        // hardcoded Sepolia: an issuer registered only on Base reads as "not
+        // registered" when Sepolia's IdentityRegistry is asked about it, and
+        // that false is indistinguishable from a real revocation.
+        val identityChain = VerificationPreferences.identityChain
+        val config = identityRegistryConfig(identityChain, actions)
+        if (config == null) {
+            onChain = OnChainVerifier.unreachable("No pinned registry for $identityChain")
+            running = false
+            return@LaunchedEffect
+        }
+        val anchor = pickAnchor(b.anchors, identityChain, actions) { it.chain }
         val ref = OnChainVerifier.verifyReference(
-            RegistryConfig.sepolia(identityRpc),
+            config,
             b.iss, b.cid, b.iat, null,
             anchor?.batchRoot,
             anchor?.let { actions.chainRpcUrl(it.chain) },
@@ -515,16 +556,23 @@ private fun VerdictBody(
         LaunchedEffect(presentation.header.cid) {
             running = true
             val certId = (bundle.disclosed["cscaCertId"] as? JsonValue.Str)?.value
-            // Identity checks on Sepolia; revocation + root on whichever chain the
-            // credential is anchored on (e.g. Base Sepolia), using the anchor's own
-            // RevocationRegistry address + that chain's RPC (ADR-0022 / ADR-0054).
-            val identityRpc = actions.chainRpcUrl("eip155:11155111")
-                ?: "https://ethereum-sepolia-rpc.publicnode.com"
+            // Identity checks on the configured identity chain; revocation + root
+            // on whichever chain the credential is anchored on, using the anchor's
+            // own RevocationRegistry address + that chain's RPC (ADR-0022 /
+            // ADR-0054). The anchor chain is never substituted: asking one chain
+            // about another chain's root returns a truthful false that MEANS
+            // "not anchored", which is a lie about the chain that holds it.
+            val identityChain = VerificationPreferences.identityChain
+            val config = identityRegistryConfig(identityChain, actions)
+            if (config == null) {
+                onChain = OnChainVerifier.unreachable("No pinned registry for $identityChain")
+                running = false
+                return@LaunchedEffect
+            }
             val anchors = presentation.anchor?.anchors.orEmpty()
-            val anchor = anchors.firstOrNull { it.chain == "eip155:11155111" && actions.chainRpcUrl(it.chain) != null }
-                ?: anchors.firstOrNull { actions.chainRpcUrl(it.chain) != null }
+            val anchor = pickAnchor(anchors, identityChain, actions) { it.chain }
             onChain = OnChainVerifier.verify(
-                RegistryConfig.sepolia(identityRpc),
+                config,
                 presentation.header,
                 presentation.headerSig,
                 certId,

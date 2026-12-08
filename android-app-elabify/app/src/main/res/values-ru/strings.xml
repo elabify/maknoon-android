@@ -52,6 +52,9 @@
     <string name="settings_identity">Личность</string>
     <string name="settings_devices">Устройства</string>
     <string name="settings_networks">Сети</string>
+    <string name="settings_credential_verification">Проверка удостоверений</string>
+    <string name="settings_identity_network">Сеть идентификации</string>
+    <string name="settings_identity_network_footer">Сеть, у которой запрашивается, зарегистрирован ли эмитент удостоверения и остаётся ли он активным. Проверки отзыва и привязки всегда выполняются в сети, указанной самим удостоверением, независимо от выбора здесь.</string>
     <string name="settings_apps">Приложения</string>
     <string name="settings_address_book">Адресная книга</string>
     <string name="settings_currency">Валюта</string>
@@ -350,6 +353,13 @@
     <string name="present_verifier">Верификатор</string>
     <string name="present_verifier_lower">верификатор</string>
     <string name="present_wants">Запрашивает: %1$s</string>
+    <string name="present_checked_on">Проверено в сети %1$s</string>
+    <string name="present_verifier_choice">(выбор верификатора)</string>
+    <string name="present_net_no_anchors">Это удостоверение ещё не привязано ни к одной сети.</string>
+    <string name="present_net_none_requested">Верификатор не принимает ни одну сеть, к которой привязано это удостоверение.</string>
+    <string name="present_net_only_accepts">Верификатор принимает только %1$s, а это удостоверение там не привязано.</string>
+    <string name="present_net_none_reachable">В приложении нет настроек сети для блокчейнов, к которым привязано это удостоверение.</string>
+    <string name="present_net_unsupported_clause">Верификатор запросил ограничение по сети, которое приложение не понимает.</string>
     <string name="present_attributes">Атрибуты</string>
     <string name="present_deselect_all">Снять выбор</string>
     <string name="present_select_all">Выбрать все</string>
@@ -663,6 +673,11 @@
     <string name="identity_id_documents">ID-документы</string>
     <string name="identity_pending_pickups">Ожидают приёма</string>
     <string name="identity_anchoring">Привязка…</string>
+    <string name="anchors_sheet_title">Сети привязки</string>
+    <string name="anchors_sheet_footer">Эмитент записывает корень пакета в каждую сеть. Открыв транзакцию, вы увидите эту запись в обозревателе самой сети.</string>
+    <string name="anchors_anchored_at">Привязано %1$s</string>
+    <string name="anchors_transaction">Транзакция</string>
+    <string name="anchors_registry">Реестр</string>
     <string name="identity_cancel_pending_pickup">Отменить ожидающий приём</string>
     <string name="identity_verify_and_pay_unavailable">«Проверить и оплатить» недоступно</string>
     <string name="identity_verify_and_pay_expired">Этот код Проверить и оплатить истёк или уже использован. Попросите продавца показать новый.</string>
@@ -1189,6 +1204,11 @@
     <string name="verify_fetch_drop_failed">Не удалось получить передачу: %1$s</string>
     <string name="iddoc_already_saved">Этот документ уже сохранён.</string>
     <string name="pending_pickup_verified_identity">Проверенная личность</string>
+    <string name="pending_pickup_awaiting_review">Ожидание проверки эмитентом…</string>
+    <string name="pending_pickup_approved_no_link">Одобрено, но эмитент не смог выдать ссылку для получения.</string>
+    <string name="pending_pickup_rejected_reason">Эмитент отклонил эту заявку: %1$s</string>
+    <string name="pending_pickup_rejected">Эмитент отклонил эту заявку.</string>
+    <string name="pending_pickup_never_received">Эмитент не получил эту заявку. Отправьте её ещё раз.</string>
     <string name="backup_item_identity">Идентичность и фраза восстановления</string>
     <string name="backup_item_wallets">Кошельки %1$s (%2$s)</string>
     <string name="backup_item_settings">Сети, свои RPC/обозреватели, токены, валюта и отображение</string>

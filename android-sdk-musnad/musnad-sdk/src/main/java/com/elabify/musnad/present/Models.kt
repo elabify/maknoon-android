@@ -399,12 +399,23 @@ data class VerifierFilter(
     val issuers: VerifierFilterClause?,
     val schemas: VerifierFilterClause?,
     val requiredClaims: List<String>,
+    /** CAIP-2 chain ids this verifier can check an anchor on. Null means no
+     *  constraint, which is what every request written before this field meant.
+     *  A selection HINT, resolved by [NetworkSelector]: the holder uses it to
+     *  present an anchor that will actually verify, and the server still
+     *  enforces against its own chain pool.
+     *
+     *  OMITTED from toJson when null, like every other optional field here, so
+     *  the canonical bytes of a request that does not set it are unchanged and
+     *  its signature still verifies. */
+    val networks: VerifierFilterClause? = null,
 ) {
     fun toJson(): JSONObject {
         val o = JSONObject()
         if (issuers != null) o.put("issuers", issuers.toJson())
         if (schemas != null) o.put("schemas", schemas.toJson())
         o.put("requiredClaims", JSONArray(requiredClaims))
+        if (networks != null) o.put("networks", networks.toJson())
         return o
     }
 
@@ -413,6 +424,7 @@ data class VerifierFilter(
             issuers = o.optJSONObject("issuers")?.let { VerifierFilterClause.fromJson(it) },
             schemas = o.optJSONObject("schemas")?.let { VerifierFilterClause.fromJson(it) },
             requiredClaims = o.optStringList("requiredClaims") ?: emptyList(),
+            networks = o.optJSONObject("networks")?.let { VerifierFilterClause.fromJson(it) },
         )
     }
 }

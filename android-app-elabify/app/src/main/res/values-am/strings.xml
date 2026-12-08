@@ -52,6 +52,9 @@
     <string name="settings_identity">ማንነት</string>
     <string name="settings_devices">መሣሪያዎች</string>
     <string name="settings_networks">ኔትወርኮች</string>
+    <string name="settings_credential_verification">የክሬደንሻል ማረጋገጫ</string>
+    <string name="settings_identity_network">የማንነት ኔትወርክ</string>
+    <string name="settings_identity_network_footer">የክሬደንሻሉ አውጪ የተመዘገበ እና አሁንም ንቁ መሆኑን የሚጠየቅበት ኔትወርክ። የስረዛ እና የመልሕቅ ማረጋገጫዎች እዚህ ምንም ቢመረጥ ሁልጊዜ ክሬደንሻሉ ራሱ በሚጠቅሰው ኔትወርክ ላይ ይከናወናሉ።</string>
     <string name="settings_apps">መተግበሪያዎች</string>
     <string name="settings_address_book">የአድራሻ ደብተር</string>
     <string name="settings_currency">ምንዛሬ</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">አረጋጋጭ</string>
     <string name="present_verifier_lower">አረጋጋጭ</string>
     <string name="present_wants">ይፈልጋል: %1$s</string>
+    <string name="present_checked_on">በ%1$s ላይ ተረጋግጧል</string>
+    <string name="present_verifier_choice">(የአረጋጋጩ ምርጫ)</string>
+    <string name="present_net_no_anchors">ይህ ክሬደንሻል እስካሁን በየትኛውም ኔትወርክ ላይ መልሕቅ አልተደረገም።</string>
+    <string name="present_net_none_requested">ይህ ክሬደንሻል መልሕቅ የተደረገበትን ማንኛውንም ኔትወርክ አረጋጋጩ አይቀበልም።</string>
+    <string name="present_net_only_accepts">አረጋጋጩ %1$s ብቻ ነው የሚቀበለው፣ ይህ ክሬደንሻል ደግሞ እዚያ መልሕቅ አልተደረገም።</string>
+    <string name="present_net_none_reachable">ይህ ክሬደንሻል መልሕቅ ለተደረገባቸው ቼይኖች በዚህ መተግበሪያ ውስጥ የኔትወርክ ቅንብሮች የሉም።</string>
+    <string name="present_net_unsupported_clause">አረጋጋጩ ይህ መተግበሪያ የማይረዳውን የኔትወርክ ገደብ ጠይቋል።</string>
     <string name="present_attributes">ባህሪያት</string>
     <string name="present_deselect_all">ሁሉንም አትምረጥ</string>
     <string name="present_select_all">ሁሉንም ምረጥ</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">የመታወቂያ ሰነዶች</string>
     <string name="identity_pending_pickups">ያልተወሰዱ ክሬደንሻሎች</string>
     <string name="identity_anchoring">መልሕቅ በማድረግ ላይ…</string>
+    <string name="anchors_sheet_title">የተመለሕቁ ኔትወርኮች</string>
+    <string name="anchors_sheet_footer">አውጪው በእያንዳንዱ ኔትወርክ ላይ የቡድን ሥር ይጽፋል። ግብይቱን ሲከፍቱ ያንን ጽሑፍ በኔትወርኩ ራሱ አሳሽ ላይ ያዩታል።</string>
+    <string name="anchors_anchored_at">በ%1$s ተመልሕቋል</string>
+    <string name="anchors_transaction">ግብይት</string>
+    <string name="anchors_registry">መዝገብ</string>
     <string name="identity_cancel_pending_pickup">ያልተወሰደ ክሬደንሻል አቋርጥ</string>
     <string name="identity_verify_and_pay_unavailable">አረጋግጥና ክፈል አይገኝም</string>
     <string name="identity_verify_and_pay_expired">ይህ የአረጋግጥና ክፈል ኮድ ጊዜው አልፎበታል ወይም አስቀድሞ ጥቅም ላይ ውሏል። ነጋዴውን አዲስ ኮድ እንዲያሳይ ይጠይቁ።</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">Dropን ማምጣት አልተቻለም: %1$s</string>
     <string name="iddoc_already_saved">ይህ ሰነድ አስቀድሞ ተቀምጧል።</string>
     <string name="pending_pickup_verified_identity">የተረጋገጠ ማንነት</string>
+    <string name="pending_pickup_awaiting_review">የአውጪውን ግምገማ በመጠበቅ ላይ…</string>
+    <string name="pending_pickup_approved_no_link">ጸድቋል፣ ነገር ግን አውጪው የመውሰጃ አገናኝ መመለስ አልቻለም።</string>
+    <string name="pending_pickup_rejected_reason">አውጪው ይህን ማስረከቢያ ውድቅ አድርጎታል፦ %1$s</string>
+    <string name="pending_pickup_rejected">አውጪው ይህን ማስረከቢያ ውድቅ አድርጎታል።</string>
+    <string name="pending_pickup_never_received">አውጪው ይህን ማስረከቢያ አልደረሰውም። እንደገና ይላኩት።</string>
     <string name="backup_item_identity">ማንነት እና የመልሶ ማግኛ ቃላት</string>
     <string name="backup_item_wallets">%1$s ቦርሳዎች (%2$s)</string>
     <string name="backup_item_settings">ኔትወርኮች፣ የRPC/አሳሽ ተለዋጮች፣ ቶከኖች፣ ምንዛሬ እና ማሳያ</string>

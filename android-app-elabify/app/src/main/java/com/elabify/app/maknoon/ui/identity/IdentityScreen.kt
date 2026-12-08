@@ -310,6 +310,7 @@ fun IdentityScreen(
 
     val documents by idDocumentStore.documents.collectAsState()
     val pending by pendingPickups.pending.collectAsState()
+    val pendingPickupErrors by pendingPickups.errors.collectAsState()
 
     // Auto-poll the issuer for any pending pickups on Identity-tab load and then
     // every ~10s while entries remain (iOS PendingPickupsStore poll loop). A
@@ -629,22 +630,50 @@ fun IdentityScreen(
                         ?: throw IllegalStateException("Document not found.")
                     val sandwich = withContext(Dispatchers.IO) { IdentitySandwich.load(store) }
                         ?: throw IllegalStateException("Identity is locked. Unlock and retry.")
-                    val ack = IDDocumentIssuanceClient()
-                        .submit(sandwich, doc.toPassportIssuanceInput(), issuerBaseUrl)
-                    // Queue the pending pickup so it imports + surfaces after the
-                    // user returns to the hub (iOS PendingPickupsStore parity).
+                    // Reserve the row BEFORE the packet leaves the device.
+                    // Holding the submission only in this screen's state is
+                    // what made a pending review vanish when the user left:
+                    // nothing on disk, nothing on the Identity tab, and no
+                    // recovery but deleting the passport and rescanning.
+                    var rowId: String? = null
+                    val ack = IDDocumentIssuanceClient().submit(
+                        sandwich,
+                        doc.toPassportIssuanceInput(),
+                        issuerBaseUrl,
+                        onPacketId = { packetId ->
+                            rowId = packetId
+                            pendingPickups.add(
+                                PendingPickup(
+                                    credentialId = "",
+                                    pickupUrl = "",
+                                    humanLabel = PendingPickupsStore.PASSPORT_LABEL,
+                                    schemaUri = PASSPORT_SCHEMA,
+                                    startedAt = System.currentTimeMillis(),
+                                    packetId = packetId,
+                                    issuerBaseUrl = issuerBaseUrl,
+                                ),
+                            )
+                        },
+                    )
+                    // Auto-minted: promote the reserved row in place rather
+                    // than adding a second one beside it.
                     val pickupUrl = ack.pickupUrl?.takeIf { it.isNotEmpty() }
                     val credentialId = ack.credentialId?.takeIf { it.isNotEmpty() }
+                    val reserved = rowId
                     if (ack.status == "approved" && pickupUrl != null && credentialId != null) {
-                        pendingPickups.add(
-                            PendingPickup(
-                                credentialId = credentialId,
-                                pickupUrl = pickupUrl,
-                                humanLabel = PendingPickupsStore.PASSPORT_LABEL,
-                                schemaUri = PASSPORT_SCHEMA,
-                                startedAt = System.currentTimeMillis(),
-                            ),
-                        )
+                        if (reserved != null) {
+                            pendingPickups.promote(reserved, credentialId, pickupUrl)
+                        } else {
+                            pendingPickups.add(
+                                PendingPickup(
+                                    credentialId = credentialId,
+                                    pickupUrl = pickupUrl,
+                                    humanLabel = PendingPickupsStore.PASSPORT_LABEL,
+                                    schemaUri = PASSPORT_SCHEMA,
+                                    startedAt = System.currentTimeMillis(),
+                                ),
+                            )
+                        }
                     }
                     ack.toIssuanceOutcome()
                 },
@@ -868,14 +897,27 @@ fun IdentityScreen(
                                     presentError = "Unlock cancelled. Tap Share QR again to show the QR."
                                     return@launch
                                 }
-                                val sw = sandwich
-                                    ?: withContext(Dispatchers.IO) { IdentitySandwich.load(store) }?.also { sandwich = it }
-                                if (sw == null) {
-                                    presentError = "Could not unlock your identity. Try again."
-                                    return@launch
+                                // Mirrors doPresentQr()'s handling. Without the
+                                // SecondFactorRequiredException arm, a holder
+                                // with a key enrolled hit an uncaught throw from
+                                // load() on this branch only, because the
+                                // matched-credential path never routed to the
+                                // key-tap dialog the self-mint path already used.
+                                try {
+                                    val sw = sandwich
+                                        ?: withContext(Dispatchers.IO) { IdentitySandwich.load(store) }?.also { sandwich = it }
+                                    if (sw == null) {
+                                        presentError = "Could not unlock your identity. Try again."
+                                        return@launch
+                                    }
+                                    presentError = null
+                                    presentedSelfCredential = m.parsed
+                                } catch (e: com.elabify.musnad.identity.SecondFactorRequiredException) {
+                                    presentError = null
+                                    presentNeedsSecondFactor = true
+                                } catch (e: Throwable) {
+                                    presentError = e.userMessage(context, fallback = createCredentialFailedMsg)
                                 }
-                                presentError = null
-                                presentedSelfCredential = m.parsed
                             }
                         } else {
                             doPresentQr()
@@ -958,23 +1000,50 @@ fun IdentityScreen(
                 submitIssuance = {
                     val sandwich = withContext(Dispatchers.IO) { IdentitySandwich.load(store) }
                         ?: throw IllegalStateException("Identity is locked. Unlock and retry.")
-                    val ack = IDDocumentIssuanceClient()
-                        .submit(sandwich, doc.toPassportIssuanceInput(), issuerBaseUrl)
-                    // Approved + auto-minted packets come back with a pickupUrl +
-                    // credentialId; queue a pending pickup so the Identity tab
-                    // polls + imports the credential in the background (iOS parity).
+                    // Reserve the row BEFORE the packet leaves the device.
+                    // Holding the submission only in this screen's state is
+                    // what made a pending review vanish when the user left:
+                    // nothing on disk, nothing on the Identity tab, and no
+                    // recovery but deleting the passport and rescanning.
+                    var rowId: String? = null
+                    val ack = IDDocumentIssuanceClient().submit(
+                        sandwich,
+                        doc.toPassportIssuanceInput(),
+                        issuerBaseUrl,
+                        onPacketId = { packetId ->
+                            rowId = packetId
+                            pendingPickups.add(
+                                PendingPickup(
+                                    credentialId = "",
+                                    pickupUrl = "",
+                                    humanLabel = PendingPickupsStore.PASSPORT_LABEL,
+                                    schemaUri = PASSPORT_SCHEMA,
+                                    startedAt = System.currentTimeMillis(),
+                                    packetId = packetId,
+                                    issuerBaseUrl = issuerBaseUrl,
+                                ),
+                            )
+                        },
+                    )
+                    // Auto-minted: promote the reserved row in place rather
+                    // than adding a second one beside it.
                     val pickupUrl = ack.pickupUrl?.takeIf { it.isNotEmpty() }
                     val credentialId = ack.credentialId?.takeIf { it.isNotEmpty() }
+                    val reserved = rowId
                     if (ack.status == "approved" && pickupUrl != null && credentialId != null) {
-                        pendingPickups.add(
-                            PendingPickup(
-                                credentialId = credentialId,
-                                pickupUrl = pickupUrl,
-                                humanLabel = PendingPickupsStore.PASSPORT_LABEL,
-                                schemaUri = PASSPORT_SCHEMA,
-                                startedAt = System.currentTimeMillis(),
-                            ),
-                        )
+                        if (reserved != null) {
+                            pendingPickups.promote(reserved, credentialId, pickupUrl)
+                        } else {
+                            pendingPickups.add(
+                                PendingPickup(
+                                    credentialId = credentialId,
+                                    pickupUrl = pickupUrl,
+                                    humanLabel = PendingPickupsStore.PASSPORT_LABEL,
+                                    schemaUri = PASSPORT_SCHEMA,
+                                    startedAt = System.currentTimeMillis(),
+                                ),
+                            )
+                        }
                     }
                     ack.toIssuanceOutcome()
                 },
@@ -1021,6 +1090,7 @@ fun IdentityScreen(
                 buildHubCards(context, credentials, documents, holderDid)
             },
             pendingPickups = pending,
+            pendingErrors = pendingPickupErrors,
             onCancelPending = { pendingPickups.cancel(it) },
             onOpenSettings = { route = IdentityRoute.Settings },
             onReceive = { route = IdentityRoute.Receive },
@@ -1088,6 +1158,7 @@ private fun IdentityHub(
     error: String?,
     cards: List<HubCard>,
     pendingPickups: List<PendingPickup>,
+    pendingErrors: Map<String, String>,
     onCancelPending: (String) -> Unit,
     onOpenSettings: () -> Unit,
     onReceive: () -> Unit,
@@ -1172,7 +1243,7 @@ private fun IdentityHub(
             // waiting to be anchored + imported. Shown at the top of the hub
             // with a cancel option (iOS PendingPickupsStore section).
             if (pendingPickups.isNotEmpty()) {
-                PendingPickupsSection(pendingPickups, onCancelPending)
+                PendingPickupsSection(pendingPickups, pendingErrors, onCancelPending)
             }
 
             val credentialCards = cards.filterIsInstance<HubCard.Credential>()
@@ -1351,12 +1422,13 @@ private fun FolderEmptyState(onShowAll: () -> Unit) {
 @Composable
 private fun PendingPickupsSection(
     pending: List<PendingPickup>,
+    errors: Map<String, String>,
     onCancel: (String) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
         SectionHeader(title = stringResource(R.string.identity_pending_pickups))
         pending.forEach { entry ->
-            PendingPickupRow(entry, onCancel)
+            PendingPickupRow(entry, errors[entry.rowId], onCancel)
         }
     }
 }
@@ -1364,6 +1436,7 @@ private fun PendingPickupsSection(
 @Composable
 private fun PendingPickupRow(
     entry: PendingPickup,
+    error: String?,
     onCancel: (String) -> Unit,
 ) {
     val palette = CardPalette.forSchema(entry.schemaUri ?: "")
@@ -1400,26 +1473,46 @@ private fun PendingPickupRow(
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium,
                 )
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    CircularProgressIndicator(modifier = Modifier.size(12.dp), strokeWidth = 2.dp)
+                if (error != null) {
+                    // A terminal answer (rejected, or never received) stops
+                    // the spinner: there is nothing left to wait for, and a
+                    // spinner next to it would say otherwise.
                     Text(
-                        stringResource(R.string.identity_anchoring),
+                        error,
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MaterialTheme.colorScheme.error,
                     )
+                } else {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(12.dp),
+                            strokeWidth = 2.dp,
+                        )
+                        Text(
+                            stringResource(
+                                if (entry.isAwaitingIssuerDecision) {
+                                    R.string.pending_pickup_awaiting_review
+                                } else {
+                                    R.string.identity_anchoring
+                                },
+                            ),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
                 Text(
-                    shortCid(entry.credentialId),
+                    shortCid(entry.rowId),
                     style = MaterialTheme.typography.labelSmall,
                     fontFamily = FontFamily.Monospace,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                     maxLines = 1,
                 )
             }
-            IconButton(onClick = { onCancel(entry.credentialId) }) {
+            IconButton(onClick = { onCancel(entry.rowId) }) {
                 Icon(
                     Icons.Filled.Close,
                     contentDescription = stringResource(R.string.identity_cancel_pending_pickup),

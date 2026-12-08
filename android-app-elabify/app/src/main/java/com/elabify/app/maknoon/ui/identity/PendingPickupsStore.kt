@@ -30,6 +30,8 @@ import com.elabify.app.maknoon.R
 import android.content.Context
 import android.net.Uri
 import com.elabify.app.maknoon.MaknoonSdkProvider
+import com.elabify.app.maknoon.iddocument.AttestationStatus
+import com.elabify.app.maknoon.iddocument.AttestationStatusClient
 import com.elabify.maknoon.MaknoonError
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -49,6 +51,11 @@ import org.json.JSONObject
  * @param schemaUri credential schema URI when known (forward-compat; not
  *   required for the import, which reads the schema from the parsed header).
  * @param startedAt epoch millis the pickup was queued; drives the row caption.
+ * @param packetId the attestation packetId, set on a row RESERVED at submit
+ *   time, before the issuer has decided anything. It is the only key the
+ *   issuer will answer on, so it is recorded before the POST goes out.
+ * @param issuerBaseUrl which issuer to ask about [packetId]. Stored per row
+ *   because the issuer picker can change between submitting and resolving.
  */
 data class PendingPickup(
     val credentialId: String,
@@ -56,7 +63,23 @@ data class PendingPickup(
     val humanLabel: String,
     val schemaUri: String?,
     val startedAt: Long,
-)
+    val packetId: String? = null,
+    val issuerBaseUrl: String? = null,
+) {
+    /**
+     * Stable identity of the row. A reserved row has no credentialId yet (the
+     * issuer has not minted anything), so it is keyed by its packetId until
+     * [PendingPickupsStore.promote] fills the real id in.
+     */
+    val rowId: String get() = credentialId.ifEmpty { packetId.orEmpty() }
+
+    /**
+     * True while this row is waiting on an operator rather than on a mint.
+     * These two states look identical to a holder otherwise, and conflating
+     * them is what made a stuck review indistinguishable from a lost one.
+     */
+    val isAwaitingIssuerDecision: Boolean get() = pickupUrl.isEmpty() && packetId != null
+}
 
 /**
  * The label to draw for [this] row, in the language active right now.
@@ -91,19 +114,52 @@ class PendingPickupsStore(context: Context) {
     /** Observable list of pending pickups. Collect this from Compose. */
     val pending: StateFlow<List<PendingPickup>> = _pending.asStateFlow()
 
+    private val _errors = MutableStateFlow<Map<String, String>>(emptyMap())
+
+    /**
+     * Last error per rowId, keyed the same way [pending] is. Deliberately not
+     * persisted: an error is about the last sweep, and a stale one restored
+     * from disk would be a lie about the current state.
+     */
+    val errors: StateFlow<Map<String, String>> = _errors.asStateFlow()
+
     init {
         _pending.value = load()
     }
 
-    /** Queue a pickup. Deduped on credentialId; no-op if already present. */
+    /** Queue a pickup. Deduped on rowId; no-op if already present. */
     fun add(pickup: PendingPickup) {
-        if (_pending.value.any { it.credentialId == pickup.credentialId }) return
+        if (pickup.rowId.isEmpty()) return
+        if (_pending.value.any { it.rowId == pickup.rowId }) return
         update(_pending.value + pickup)
     }
 
+    /**
+     * Fill in the issuer's answer on a row reserved at submit time, in place.
+     *
+     * In place, not add-then-remove: the row the holder is already looking at
+     * becomes the anchoring row, instead of one disappearing and another
+     * appearing in its place.
+     */
+    fun promote(rowId: String, credentialId: String, pickupUrl: String) {
+        val next = _pending.value.map {
+            if (it.rowId == rowId) {
+                it.copy(
+                    credentialId = credentialId.ifEmpty { it.credentialId },
+                    pickupUrl = pickupUrl,
+                )
+            } else {
+                it
+            }
+        }
+        _errors.value = _errors.value - rowId
+        update(next)
+    }
+
     /** Remove a pickup the user cancelled (server-side credential untouched). */
-    fun cancel(credentialId: String) {
-        update(_pending.value.filterNot { it.credentialId == credentialId })
+    fun cancel(rowId: String) {
+        _errors.value = _errors.value - rowId
+        update(_pending.value.filterNot { it.rowId == rowId })
     }
 
     /**
@@ -120,6 +176,12 @@ class PendingPickupsStore(context: Context) {
         var importedAny = false
         // Snapshot so a cancel during the sweep does not surprise us.
         for (entry in _pending.value) {
+            // A reserved row has no pickup URL to poll yet: the issuer has not
+            // minted anything. Ask what became of the packet instead.
+            if (entry.isAwaitingIssuerDecision) {
+                pollIssuerDecision(entry)
+                continue
+            }
             // resolvePickup does pickup -> parse -> preview; acceptIssuance
             // does the upsert. Together they are the pickup/parse/upsert this
             // store used to open-code against IssuerClient + MaknoonStore.
@@ -137,11 +199,62 @@ class PendingPickupsStore(context: Context) {
                 continue                    // transient: retry next sweep
             }
             runCatching { issuance.acceptIssuance(preview) }.onSuccess {
-                cancel(entry.credentialId)
+                cancel(entry.rowId)
                 importedAny = true
             }
         }
         importedAny
+    }
+
+    /**
+     * Ask the issuer what became of one reserved submission.
+     *
+     * Every outcome is terminal for the ROW except pendingReview, and each
+     * says something different to the holder. UnknownPacket in particular is
+     * the case the old code could not express at all: the POST never landed,
+     * so no amount of waiting will help and the holder has to send it again.
+     */
+    private suspend fun pollIssuerDecision(entry: PendingPickup) {
+        val packetId = entry.packetId ?: return
+        val base = entry.issuerBaseUrl ?: return
+        try {
+            when (val status = AttestationStatusClient().status(base, packetId)) {
+                is AttestationStatus.PendingReview ->
+                    _errors.value = _errors.value - entry.rowId
+                is AttestationStatus.Approved -> {
+                    val url = status.pickupUrl
+                    if (url.isNullOrEmpty()) {
+                        // Approved but not collectable (revoked, or the
+                        // issuance row is gone). Say so rather than spinning
+                        // forever on a pickup that will never arrive.
+                        setError(
+                            entry.rowId,
+                            appContext.getString(R.string.pending_pickup_approved_no_link),
+                        )
+                    } else {
+                        promote(entry.rowId, status.credentialId, url)
+                    }
+                }
+                is AttestationStatus.Rejected -> setError(
+                    entry.rowId,
+                    status.reason?.let {
+                        appContext.getString(R.string.pending_pickup_rejected_reason, it)
+                    } ?: appContext.getString(R.string.pending_pickup_rejected),
+                )
+                AttestationStatus.UnknownPacket -> setError(
+                    entry.rowId,
+                    appContext.getString(R.string.pending_pickup_never_received),
+                )
+            }
+        } catch (e: Exception) {
+            // Soft-fail: the row survives to the next sweep. Transport errors
+            // here are usually transient and recover on their own.
+            setError(entry.rowId, e.message ?: e.toString())
+        }
+    }
+
+    private fun setError(rowId: String, message: String) {
+        _errors.value = _errors.value + (rowId to message)
     }
 
     // ---- persistence ----
@@ -160,6 +273,8 @@ class PendingPickupsStore(context: Context) {
                     .put("pickupUrl", p.pickupUrl)
                     .put("humanLabel", p.humanLabel)
                     .apply { p.schemaUri?.let { put("schemaUri", it) } }
+                    .apply { p.packetId?.let { put("packetId", it) } }
+                    .apply { p.issuerBaseUrl?.let { put("issuerBaseUrl", it) } }
                     .put("startedAt", p.startedAt),
             )
         }
@@ -172,8 +287,13 @@ class PendingPickupsStore(context: Context) {
             val arr = JSONArray(raw)
             (0 until arr.length()).mapNotNull { i ->
                 val o = arr.optJSONObject(i) ?: return@mapNotNull null
-                val cid = o.optString("credentialId").ifEmpty { return@mapNotNull null }
-                val url = o.optString("pickupUrl").ifEmpty { return@mapNotNull null }
+                // A row persisted by an older build always had both of
+                // these; a reserved row has neither. Require only that the
+                // row can still be identified, so old rows keep loading.
+                val cid = o.optString("credentialId")
+                val url = o.optString("pickupUrl")
+                val packetId = o.optString("packetId").ifEmpty { null }
+                if (cid.isEmpty() && packetId == null) return@mapNotNull null
                 PendingPickup(
                     credentialId = cid,
                     pickupUrl = url,
@@ -184,6 +304,8 @@ class PendingPickupsStore(context: Context) {
                         null
                     },
                     startedAt = o.optLong("startedAt", System.currentTimeMillis()),
+                    packetId = packetId,
+                    issuerBaseUrl = o.optString("issuerBaseUrl").ifEmpty { null },
                 )
             }
         }.getOrDefault(emptyList())

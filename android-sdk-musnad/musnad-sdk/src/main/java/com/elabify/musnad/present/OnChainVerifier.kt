@@ -122,6 +122,30 @@ data class RegistryConfig(
                 "eip155:11155111" -> sepolia(rpcURL)
                 else -> null
             }
+
+        /** Chains this build pins registries for, in presentation order.
+         *  Mirrors RegistryConfig.pinnedChains on iOS; a chain here must be
+         *  resolvable by [forCaip2] or the picker offers something that cannot
+         *  be checked. */
+        val pinnedChains: List<String> = listOf(
+            "eip155:8453",
+            "eip155:1",
+            "eip155:137",
+            "eip155:11155111",
+        )
+
+        /** Human label for a pinned chain, for pickers and failure messages. */
+        fun chainLabel(caip2: String): String = when (caip2.lowercase()) {
+            "eip155:8453" -> "Base"
+            "eip155:1" -> "Ethereum"
+            "eip155:137" -> "Polygon"
+            "eip155:11155111" -> "Ethereum Sepolia"
+            else -> caip2
+        }
+
+        /** The network asked whether an issuer is registered when the holder
+         *  has expressed no preference. Matches the iOS default. */
+        const val DEFAULT_IDENTITY_CHAIN: String = "eip155:8453"
     }
 }
 
@@ -275,7 +299,11 @@ object OnChainVerifier {
         )
     }
 
-    private fun unreachable(why: String) = OnChainVerdict(
+    /** A verdict that says "I could not look", distinct from "the check
+     *  failed". Public because callers that cannot even resolve a registry for
+     *  the configured identity chain have to report the same shape rather than
+     *  invent a pass or a fail. Mirrors iOS OnChainVerdict.unreachable. */
+    fun unreachable(why: String) = OnChainVerdict(
         reachedChain = false,
         issuerRegistered = OnChainTier.Unknown(why),
         notRevoked = OnChainTier.Unknown(why),

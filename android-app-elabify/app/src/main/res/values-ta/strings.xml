@@ -52,6 +52,9 @@
     <string name="settings_identity">அடையாளம்</string>
     <string name="settings_devices">சாதனங்கள்</string>
     <string name="settings_networks">நெட்வொர்க்குகள்</string>
+    <string name="settings_credential_verification">அத்தாட்சி சரிபார்ப்பு</string>
+    <string name="settings_identity_network">அடையாள நெட்வொர்க்</string>
+    <string name="settings_identity_network_footer">ஒரு அத்தாட்சியின் வழங்குநர் பதிவு செய்யப்பட்டுள்ளாரா, இன்னும் செயலில் உள்ளாரா என்று கேட்கப்படும் நெட்வொர்க். திரும்பப்பெறுதல் மற்றும் ஆங்கர் சரிபார்ப்புகள், இங்கு எதைத் தேர்ந்தெடுத்தாலும், எப்போதும் அத்தாட்சியே குறிப்பிடும் நெட்வொர்க்கில் நடக்கும்.</string>
     <string name="settings_apps">செயலிகள்</string>
     <string name="settings_address_book">முகவரிப் புத்தகம்</string>
     <string name="settings_currency">நாணயம்</string>
@@ -348,6 +351,13 @@
     <string name="present_verifier">சரிபார்ப்பாளர்</string>
     <string name="present_verifier_lower">சரிபார்ப்பாளர்</string>
     <string name="present_wants">கோருவது: %1$s</string>
+    <string name="present_checked_on">%1$s இல் சரிபார்க்கப்பட்டது</string>
+    <string name="present_verifier_choice">(சரிபார்ப்பாளரின் தேர்வு)</string>
+    <string name="present_net_no_anchors">இந்த அத்தாட்சி இன்னும் எந்த நெட்வொர்க்கிலும் நங்கூரமிடப்படவில்லை.</string>
+    <string name="present_net_none_requested">இந்த அத்தாட்சி நங்கூரமிடப்பட்டுள்ள எந்த நெட்வொர்க்கையும் சரிபார்ப்பாளர் ஏற்கவில்லை.</string>
+    <string name="present_net_only_accepts">சரிபார்ப்பாளர் %1$s ஐ மட்டுமே ஏற்கிறார், இந்த அத்தாட்சி அங்கு நங்கூரமிடப்படவில்லை.</string>
+    <string name="present_net_none_reachable">இந்த அத்தாட்சி நங்கூரமிடப்பட்டுள்ள செயின்களுக்கான நெட்வொர்க் அமைப்புகள் இந்த செயலியில் இல்லை.</string>
+    <string name="present_net_unsupported_clause">இந்த செயலி புரிந்துகொள்ளாத நெட்வொர்க் கட்டுப்பாட்டை சரிபார்ப்பாளர் கேட்டுள்ளார்.</string>
     <string name="present_attributes">பண்புகள்</string>
     <string name="present_deselect_all">அனைத்தையும் விலக்கு</string>
     <string name="present_select_all">அனைத்தையும் தேர்வுசெய்</string>
@@ -657,6 +667,11 @@
     <string name="identity_id_documents">அடையாள ஆவணங்கள்</string>
     <string name="identity_pending_pickups">நிலுவைப் பெற்றுக்கொள்ளல்கள்</string>
     <string name="identity_anchoring">நங்கூரமிடுகிறது…</string>
+    <string name="anchors_sheet_title">நங்கூரமிட்ட நெட்வொர்க்குகள்</string>
+    <string name="anchors_sheet_footer">ஒவ்வொரு நெட்வொர்க்கிலும் வழங்குநர் ஒரு தொகுப்பு மூலத்தை எழுதுகிறார். பரிவர்த்தனையைத் திறந்தால், அந்த எழுத்தை நெட்வொர்க்கின் சொந்த எக்ஸ்ப்ளோரரில் காணலாம்.</string>
+    <string name="anchors_anchored_at">%1$s அன்று நங்கூரமிடப்பட்டது</string>
+    <string name="anchors_transaction">பரிவர்த்தனை</string>
+    <string name="anchors_registry">பதிவகம்</string>
     <string name="identity_cancel_pending_pickup">நிலுவைப் பெற்றுக்கொள்ளலை ரத்துசெய்</string>
     <string name="identity_verify_and_pay_unavailable">சரிபார்த்து செலுத்து கிடைக்கவில்லை</string>
     <string name="identity_verify_and_pay_expired">இந்த சரிபார்த்து செலுத்து குறியீடு காலாவதியாகிவிட்டது அல்லது ஏற்கனவே பயன்படுத்தப்பட்டது. புதிய குறியீட்டைக் காட்டுமாறு வணிகரிடம் கேள்.</string>
@@ -1179,6 +1194,11 @@
     <string name="verify_fetch_drop_failed">Drop பெற முடியவில்லை: %1$s</string>
     <string name="iddoc_already_saved">இந்த ஆவணம் ஏற்கனவே சேமிக்கப்பட்டுள்ளது.</string>
     <string name="pending_pickup_verified_identity">சரிபார்க்கப்பட்ட அடையாளம்</string>
+    <string name="pending_pickup_awaiting_review">வழங்குநரின் மதிப்பாய்வுக்குக் காத்திருக்கிறது…</string>
+    <string name="pending_pickup_approved_no_link">அங்கீகரிக்கப்பட்டது, ஆனால் வழங்குநரால் பெறுதல் இணைப்பைத் தர முடியவில்லை.</string>
+    <string name="pending_pickup_rejected_reason">வழங்குநர் இந்தச் சமர்ப்பிப்பை நிராகரித்தார்: %1$s</string>
+    <string name="pending_pickup_rejected">வழங்குநர் இந்தச் சமர்ப்பிப்பை நிராகரித்தார்.</string>
+    <string name="pending_pickup_never_received">வழங்குநருக்கு இந்தச் சமர்ப்பிப்பு கிடைக்கவில்லை. மீண்டும் அனுப்பவும்.</string>
     <string name="backup_item_identity">அடையாளம் மற்றும் மீட்புச் சொற்றொடர்</string>
     <string name="backup_item_wallets">%1$s பணப்பைகள் (%2$s)</string>
     <string name="backup_item_settings">நெட்வொர்க்குகள், RPC/எக்ஸ்ப்ளோரர் மேலெழுதல்கள், டோக்கன்கள், நாணயம் மற்றும் காட்சி</string>
