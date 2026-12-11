@@ -67,14 +67,14 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -100,6 +100,8 @@ import com.elabify.app.maknoon.iddocument.CSCATrustStore
 import com.elabify.app.maknoon.iddocument.KnownIssuersProvider
 import com.elabify.app.maknoon.ui.components.AdvancedSection
 import com.elabify.app.maknoon.ui.components.SectionHeader
+import com.elabify.app.maknoon.ui.identity.LedgerUpgrade
+import com.elabify.app.maknoon.ui.identity.PendingPickupsStore
 import com.elabify.app.maknoon.ui.theme.MaknoonBrand
 import com.elabify.app.maknoon.ui.theme.MaknoonColors
 import com.elabify.app.maknoon.ui.theme.Radii
@@ -108,6 +110,8 @@ import com.elabify.app.maknoon.ui.theme.tint
 import com.elabify.musnad.devices.DeviceKind
 import com.elabify.musnad.devices.DeviceRegistry
 import com.elabify.musnad.devices.RegisteredDevice
+import com.elabify.musnad.identity.IdentitySession
+import com.elabify.musnad.identity.IdentityStore
 import com.elabify.musnad.net.MaknoonHttp
 import com.elabify.musnad.net.NetworkException
 import kotlinx.coroutines.Dispatchers

@@ -20,6 +20,7 @@ import com.elabify.core.claimLeafHash
 import com.elabify.core.rpo256Tagged
 import com.elabify.musnad.crypto.MasterKey
 import com.elabify.musnad.crypto.toHex
+import com.elabify.musnad.identity.HolderDid
 
 object PresentationVerifier {
 
@@ -34,7 +35,7 @@ object PresentationVerifier {
     /** RPO-256 domain tag for the holder-DID fingerprint (matches HolderDid). */
     private const val HOLDER_DID_TAG = 0x03
     private const val FINGERPRINT_LEN = 20
-    private const val HOLDER_DID_PREFIX = "did:elabify:sepolia:holder:0x"
+    // Derivation + matching live in HolderDid so the token change is one edit.
 
     /**
      * Run every check that does not require a chain RPC. The verdict is GRANT
@@ -50,7 +51,7 @@ object PresentationVerifier {
 
         // 0. Self-issued detection: header.iss == holderDID(holderLongTermPk).
         val holderPk = hexFrom0xOrNull(p.holderLongTermPk)
-        val selfIssued = holderPk != null && p.header.iss == holderDidFromPk(holderPk)
+        val selfIssued = holderPk != null && HolderDid.same(p.header.iss, holderDidFromPk(holderPk))
 
         // 1. Header signature.
         //    Self-issued: verify headerSig against holderLongTermPk over the
@@ -245,7 +246,7 @@ object PresentationVerifier {
      *  HolderDid.fromMasterPublicKey / iOS CredentialCanonical.holderDID. */
     private fun holderDidFromPk(pk: ByteArray): String {
         val fingerprint = rpo256Tagged(HOLDER_DID_TAG, pk).copyOfRange(0, FINGERPRINT_LEN)
-        return HOLDER_DID_PREFIX + fingerprint.toHex()
+        return HolderDid.PREFIX + fingerprint.toHex()
     }
 
     private fun firstFailureSummary(checks: LocalCheckMatrix): String? {

@@ -5,6 +5,7 @@ package com.elabify.musnad.net
 
 import com.elabify.musnad.present.JsonValue
 import com.elabify.musnad.present.Presentation
+import org.json.JSONArray
 import org.json.JSONObject
 
 /** Outcome of an issuance pickup poll (ADR-0022 batch-anchor window). */
@@ -102,12 +103,30 @@ class IssuerClient(
             .getString("nonce")
     }
 
-    /** POST /v1/issuance/reissue -> raw result JSON ({ reissued, skipped }). */
+    /**
+     * POST /v1/issuance/reissue -> raw result JSON ({ reissued, skipped }).
+     *
+     * [onlyIfNewLedger] re-mints ONLY when doing so reaches a ledger the
+     * credential cannot otherwise reach. A credential's allowedNetworks is
+     * frozen in its ML-DSA-signed header, so a credential issued when only
+     * testnets existed can never declare a mainnet that came later; a fresh
+     * one can. With no new ledger the issuer skips with `no_new_ledger` and
+     * the wallet simply keeps what it has.
+     *
+     * [revokeSuperseded] revokes each replaced credential, but only AFTER its
+     * replacement has been minted.
+     *
+     * Both default to false so the restore path, which is why this endpoint
+     * exists, is unchanged.
+     */
     fun reissue(
         holderDid: String,
         masterPublicKeyHex: String,
         nonce: String,
         signatureHex: String,
+        onlyIfNewLedger: Boolean = false,
+        revokeSuperseded: Boolean = false,
+        credentialIds: List<String>? = null,
     ): String {
         val body = JSONObject()
             .put("v", 1)
@@ -115,6 +134,15 @@ class IssuerClient(
             .put("masterPublicKey", masterPublicKeyHex)
             .put("nonce", nonce)
             .put("signature", signatureHex)
+            .put("onlyIfNewLedger", onlyIfNewLedger)
+            .put("revokeSuperseded", revokeSuperseded)
+            // Omitted entirely when null, so the restore flow keeps posting
+            // exactly the body it posted before.
+            .apply {
+                if (credentialIds != null) {
+                    put("credentialIds", JSONArray().also { a -> credentialIds.forEach(a::put) })
+                }
+            }
             .toString()
         return http.postJson("$baseUrl/v1/issuance/reissue", body)
     }

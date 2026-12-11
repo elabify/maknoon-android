@@ -1,6 +1,7 @@
 package com.elabify.musnad.data
 
 import com.elabify.musnad.present.ParsedCredential
+import com.elabify.musnad.identity.HolderDid
 
 /**
  * Which claims distinguish two credentials of the SAME schema from the same
@@ -36,6 +37,12 @@ object CredentialInstanceKey {
         "elabify://schema/global/walletControlBtc/v1" -> listOf("chain", "addressList")
         // Someone can be an officer of more than one corporation.
         "elabify://schema/global/corporateOfficer/v1" -> listOf("corporationDid")
+        // A wallet holds more than one passport: your own, a child's, a
+        // renewed one alongside the expired original. All of them match on
+        // issuer, subject and schema, so without this a credential for one
+        // passport silently destroyed the credential for another.
+        "elabify://schema/global/passport/v1" ->
+            listOf("passportNumber", "dateOfBirth", "expiryDate")
         else -> emptyList()
     }
 
@@ -71,7 +78,7 @@ object CredentialInstanceKey {
 suspend fun CredentialDao.upsertSuperseding(cred: CredentialEntity) {
     val superseded = all().filter {
         it.issuerDid == cred.issuerDid &&
-            it.subjectDid == cred.subjectDid &&
+            HolderDid.same(it.subjectDid, cred.subjectDid) &&
             it.schema == cred.schema &&
             it.cid != cred.cid &&
             it.createdAt <= cred.createdAt &&

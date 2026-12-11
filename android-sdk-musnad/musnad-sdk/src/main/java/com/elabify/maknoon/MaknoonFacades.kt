@@ -164,5 +164,5 @@ interface MaknoonHardware {
  * keeps in step does not stay in step.
  */
 internal object MaknoonSdkVersion {
-    const val VALUE: String = "0.7.3"
+    const val VALUE: String = "0.7.4"
 }

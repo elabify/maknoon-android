@@ -48,11 +48,33 @@ class CredentialInstanceKeyTest {
     private val passport = "elabify://schema/global/passport/v1"
 
     @Test
-    fun `passport has no instance key and still supersedes`() {
-        assertTrue(CredentialInstanceKey.claimsForSchema(passport).isEmpty())
-        val old = entity("a", passport, mapOf("givenName" to "Ada"))
-        val new = entity("b", passport, mapOf("givenName" to "Ada Grace"))
+    fun `reissuing the same passport still supersedes`() {
+        val id = mapOf(
+            "passportNumber" to "X00000001",
+            "dateOfBirth" to "1990-01-01",
+            "expiryDate" to "2035-01-01",
+        )
+        val old = entity("a", passport, id + mapOf("givenName" to "Ada"))
+        val new = entity("b", passport, id + mapOf("givenName" to "Ada Grace"))
         assertTrue(CredentialInstanceKey.sameInstance(old, new, passport))
+    }
+
+    @Test
+    fun `a second passport does not supersede the first`() {
+        // A holder can carry their own passport and a child's. Both match on
+        // issuer, subject and schema, so without an instance key the newer one
+        // silently destroyed the older one's credential.
+        val mine = entity("a", passport, mapOf(
+            "passportNumber" to "X00000001",
+            "dateOfBirth" to "1990-01-01",
+            "expiryDate" to "2035-01-01",
+        ))
+        val childs = entity("b", passport, mapOf(
+            "passportNumber" to "X00000002",
+            "dateOfBirth" to "2015-06-15",
+            "expiryDate" to "2030-06-15",
+        ))
+        assertFalse(CredentialInstanceKey.sameInstance(mine, childs, passport))
     }
 
     @Test

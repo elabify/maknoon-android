@@ -85,9 +85,15 @@ import android.view.WindowManager
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.fragment.app.FragmentActivity
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import java.text.DateFormat
 import java.util.Date
 import androidx.activity.compose.LocalActivity
+import com.elabify.app.maknoon.ui.components.CopyableIdRow
+import androidx.compose.material3.HorizontalDivider
 
 private const val THIRTY_DAYS_MILLIS: Long = 30L * 24L * 60L * 60L * 1000L
 
@@ -156,6 +162,10 @@ fun IDDocumentDetailScreen(
     availableFolders: List<Pair<String, String>> = emptyList(),
     currentFolderId: String? = null,
     onAssignFolder: (String?) -> Unit = {},
+    // The verified credential paired with this document, already resolved by
+    // the caller. Advanced must always be able to answer "which credential is
+    // this, and why will it not anchor there?" without issuing anything.
+    matchedCredential: PassportPairing.Matched? = null,
 ) {
     val context = LocalContext.current
     val submissionFailedMsg = stringResource(R.string.iddoc_submission_failed)
@@ -233,7 +243,7 @@ fun IDDocumentDetailScreen(
                 .padding(Spacing.lg),
             verticalArrangement = Arrangement.spacedBy(Spacing.lg),
         ) {
-            SectionCard { PhotoSection(document, photo) }
+            SectionCard { PhotoSection(document, photo, matchedCredential) }
             // The field-by-field details table was removed from Advanced (0.6.2):
             // the hero card already shows the key fields.
             // Present moved to the passport card's Build QR flow (ADR-0039);
@@ -347,7 +357,7 @@ private fun SectionCard(content: @Composable () -> Unit) {
 // MARK: -- photo + details
 
 @Composable
-private fun PhotoSection(doc: IDDocument, photo: ImageBitmap?) {
+private fun PhotoSection(doc: IDDocument, photo: ImageBitmap?, matchedCredential: PassportPairing.Matched?) {
     Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
         IDDocumentThumbnail(document = doc, photo = photo, width = 90.dp, height = 110.dp, cornerRadius = 10.dp)
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -367,6 +377,12 @@ private fun PhotoSection(doc: IDDocument, photo: ImageBitmap?) {
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            // The credential and the document it was minted from are one
+            // subject, so they read as one box rather than two.
+            Spacer(Modifier.size(Spacing.sm))
+            HorizontalDivider()
+            Spacer(Modifier.size(Spacing.sm))
+            VerifiedCredentialSection(matchedCredential)
         }
     }
 }
@@ -407,6 +423,63 @@ private fun PresentSection(canPresent: Boolean, presentError: String?, onPresent
 }
 
 // MARK: -- chip authenticity (ICAO 9303 Passive Auth)
+
+@Composable
+private fun VerifiedCredentialSection(matched: PassportPairing.Matched?) {
+    val parsed = matched?.parsed
+    if (parsed == null) {
+        Text(
+            stringResource(R.string.iddoc_no_verified_credential),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        return
+    }
+    CopyableIdRow(
+        title = stringResource(R.string.credential_id_label),
+        value = parsed.header.cid,
+    )
+    Text(
+        stringResource(R.string.iddoc_anchored_on_n_networks, (parsed.anchor?.anchors?.size ?: 0).toString()),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    // The signed header fixes which networks this credential may ever use, so
+    // it is the answer to "why will it not anchor there?". A credential cannot
+    // gain a network; only a replacement can carry a wider set.
+    val allowed = parsed.header.allowedNetworks
+    if (!allowed.isNullOrEmpty()) {
+        var expanded by remember { mutableStateOf(false) }
+        Spacer(Modifier.size(Spacing.sm))
+        Row(
+            modifier = Modifier.fillMaxWidth().clickable { expanded = !expanded },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(R.string.iddoc_networks_it_may_use),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.weight(1f),
+            )
+            Icon(
+                if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                contentDescription = null,
+            )
+        }
+        if (expanded) {
+            allowed.forEach { c ->
+                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(chainDisplayName(c), style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                    Text(
+                        c,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontFamily = FontFamily.Monospace,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
+}
 
 @Composable
 private fun ChipAuthSection(

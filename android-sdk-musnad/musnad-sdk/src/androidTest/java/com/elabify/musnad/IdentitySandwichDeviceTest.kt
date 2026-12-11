@@ -44,7 +44,7 @@ class IdentitySandwichDeviceTest {
         // Identity shape.
         assertEquals(1952, sandwich.masterPublicKey.size)
         assertEquals(1952, sandwich.ephemeralPublicKey.size)
-        assertTrue(sandwich.holderDid.startsWith("did:elabify:sepolia:holder:0x"))
+        assertTrue(sandwich.holderDid.startsWith("did:elabify:key:holder:0x"))
 
         // Delegation verifies under the master, on-device.
         assertTrue("delegation verifies", Delegation.verify(sandwich.masterPublicKey, sandwich.delegation))

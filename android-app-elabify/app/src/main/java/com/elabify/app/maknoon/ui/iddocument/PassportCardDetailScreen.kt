@@ -12,6 +12,8 @@
 
 package com.elabify.app.maknoon.ui.iddocument
 
+import android.view.WindowManager
+import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -34,11 +36,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -53,8 +57,6 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -63,16 +65,19 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -85,29 +90,31 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
-import androidx.core.content.ContextCompat
-import androidx.core.graphics.drawable.toBitmap
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import android.view.WindowManager
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.toBitmap
 import androidx.fragment.app.FragmentActivity
 import com.elabify.app.maknoon.R
 import com.elabify.app.maknoon.iddocument.IDDocument
 import com.elabify.app.maknoon.iddocument.PassiveAuthResult
 import com.elabify.app.maknoon.ui.components.CardPalette
+import com.elabify.app.maknoon.ui.identity.LedgerUpgrade
 import com.elabify.musnad.present.AnchorEntry
 import java.util.Calendar
 import java.util.TimeZone
-import androidx.activity.compose.LocalActivity
+import kotlinx.coroutines.launch
+import com.elabify.app.maknoon.ui.components.CopyableIdRow
+import androidx.compose.material3.HorizontalDivider
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -115,6 +122,10 @@ fun PassportCardDetailScreen(
     document: IDDocument,
     photo: ImageBitmap?,
     anchors: List<AnchorEntry>,
+    /** The credential these anchors belong to. Scopes the new-networks
+     *  action to this one card: acting across every credential the holder
+     *  owns would re-mint, and pay gas for, cards nobody asked about. */
+    credentialId: String?,
     passiveAuth: PassiveAuthResult?,
     canShowQr: Boolean,
     onShowQr: () -> Unit,
@@ -155,7 +166,7 @@ fun PassportCardDetailScreen(
                 .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            HeroCard(document, photo, anchors, passiveAuth, passiveAuthRunning)
+            HeroCard(document, photo, anchors, credentialId, passiveAuth, passiveAuthRunning)
 
             Button(
                 onClick = onShowQr,
@@ -187,6 +198,7 @@ private fun HeroCard(
     doc: IDDocument,
     photo: ImageBitmap?,
     anchors: List<AnchorEntry>,
+    credentialId: String?,
     passiveAuth: PassiveAuthResult?,
     passiveAuthRunning: Boolean = false,
 ) {
@@ -323,10 +335,11 @@ private fun HeroCard(
         // is a race between chains.
         val shownAnchors =
             sortedAnchorsForDisplay(anchors.filter { isProductionChain(it.chain) || showTestnet })
-        if (shownAnchors.isNotEmpty()) {
-            Spacer(Modifier.height(9.dp))
-            PinnedStrip(shownAnchors, fg)
-        }
+        // Rendered even with nothing to show. A credential with no visible
+        // anchor is the one that most needs the networks sheet, and gating the
+        // strip on a non-empty list made that case the only one with no way in.
+        Spacer(Modifier.height(9.dp))
+        PinnedStrip(shownAnchors, anchors, credentialId, fg)
     }
 }
 
@@ -483,27 +496,39 @@ private fun ChipFactRow(label: String, state: ChipFactState) {
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-private fun PinnedStrip(anchors: List<AnchorEntry>, fg: Color) {
+private fun PinnedStrip(anchors: List<AnchorEntry>, allAnchors: List<AnchorEntry>, credentialId: String?, fg: Color) {
     var showAll by remember { mutableStateOf(false) }
     if (showAll) {
         ModalBottomSheet(
             onDismissRequest = { showAll = false },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         ) {
-            AnchorListSheet(anchors)
+            // The testnet toggle applies here too, but the sheet is told how
+            // many it removed: a credential anchored only on test networks
+            // must not read as anchored on nothing.
+            AnchorListSheet(
+                anchors,
+                hiddenCount = allAnchors.size - anchors.size,
+                credentialId = credentialId,
+                onReplaced = { showAll = false },
+            )
         }
     }
     val primary = anchors.firstOrNull()
     val explorer = primary?.let { explorerUrl(it.chain, it.registry) }
     val uriHandler = LocalUriHandler.current
     val linkColor = Color(0xFF9DC0FF)
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(fg.copy(alpha = 0.07f))
             .border(1.dp, fg.copy(alpha = 0.10f), RoundedCornerShape(12.dp))
             .padding(horizontal = 11.dp, vertical = 9.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (explorer != null) {
@@ -536,17 +561,38 @@ private fun PinnedStrip(anchors: List<AnchorEntry>, fg: Color) {
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.Top,
         ) {
-            anchors.take(3).forEachIndexed { idx, a ->
-                ChainChip(a.chain, pinned = idx == 0, fg = fg)
-            }
-            if (anchors.size > 3) {
-                Box(
-                    modifier = Modifier.size(22.dp).clip(CircleShape).background(fg.copy(alpha = 0.14f)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text("+${anchors.size - 3}", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = fg)
+            if (anchors.isEmpty()) {
+                Text(
+                    stringResource(R.string.anchors_networks_label),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = fg,
+                )
+                Text("›", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = fg.copy(alpha = 0.6f))
+            } else {
+                anchors.take(3).forEachIndexed { idx, a ->
+                    ChainChip(a.chain, pinned = idx == 0, fg = fg)
+                }
+                if (anchors.size > 3) {
+                    Box(
+                        modifier = Modifier.size(22.dp).clip(CircleShape).background(fg.copy(alpha = 0.14f)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("+${anchors.size - 3}", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = fg)
+                    }
                 }
             }
+        }
+    }
+        // The credential id sits with the registry link because together they
+        // answer one question: which record on that registry is this card?
+        if (credentialId != null) {
+            HorizontalDivider(color = fg.copy(alpha = 0.14f))
+            CopyableIdRow(
+                title = stringResource(R.string.credential_id_label),
+                value = credentialId,
+                tint = fg,
+            )
         }
     }
 }
@@ -818,7 +864,7 @@ private fun chainTestnetLabel(chain: String): String {
 /** Friendly name for an anchor chain. An unrecognised chain is named by its own
  *  CAIP-2 id, which is honest and is also exactly what a holder needs to look
  *  it up. Mirrors iOS ChainMark.forCAIP2(...).name. */
-private fun chainDisplayName(chain: String): String = when (chain.lowercase()) {
+internal fun chainDisplayName(chain: String): String = when (chain.lowercase()) {
     "eip155:1" -> "Ethereum"
     "eip155:11155111" -> "Ethereum Sepolia"
     "eip155:8453" -> "Base"
@@ -851,7 +897,18 @@ private fun chainDisplayName(chain: String): String = when (chain.lowercase()) {
  * Mirrors iOS AnchorListSheet.
  */
 @Composable
-private fun AnchorListSheet(anchors: List<AnchorEntry>) {
+internal fun AnchorListSheet(
+    anchors: List<AnchorEntry>,
+    /** Anchors the testnet toggle removed, shown as a count so a filtered
+     *  list never reads as "anchored on nothing". */
+    hiddenCount: Int = 0,
+    credentialId: String? = null,
+    onReplaced: () -> Unit = {},
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    var result by remember { mutableStateOf<String?>(null) }
     LazyColumn(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -864,14 +921,108 @@ private fun AnchorListSheet(anchors: List<AnchorEntry>) {
                 color = MaterialTheme.colorScheme.onSurface,
             )
         }
-        items(anchors) { a -> AnchorRow(a) }
-        item {
-            Text(
-                stringResource(R.string.anchors_sheet_footer),
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 28.dp),
-            )
+        if (anchors.isEmpty() && hiddenCount == 0) {
+            // An empty list is still worth showing: this is the credential that
+            // needs the screen most, and hiding it hid the only way in.
+            item {
+                Text(
+                    stringResource(R.string.anchors_sheet_empty),
+                    fontSize = 14.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        } else {
+            items(anchors) { a -> AnchorRow(a) }
+        }
+        if (hiddenCount > 0) {
+            item {
+                Text(
+                    stringResource(R.string.anchors_hidden_testnets, hiddenCount.toString()),
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        if (credentialId != null) {
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(
+                            enabled = !busy,
+                            onClick = {
+                                busy = true
+                                result = null
+                                scope.launch {
+                                    val outcome = LedgerUpgrade.runForCredential(context, credentialId)
+                                    busy = false
+                                    val replaced = outcome is LedgerUpgrade.Outcome.Collect ||
+                                        outcome is LedgerUpgrade.Outcome.Upgraded
+                                    result = when (outcome) {
+                                        is LedgerUpgrade.Outcome.Upgraded -> context.getString(
+                                            R.string.anchors_new_networks_reissuing,
+                                            outcome.newLedgers.joinToString(", ") { chainDisplayName(it) },
+                                        )
+                                        // The case that made this look broken:
+                                        // the wallet held an older card while
+                                        // the issuer already had a newer one.
+                                        LedgerUpgrade.Outcome.Collect ->
+                                            context.getString(R.string.anchors_new_networks_collect)
+                                        // Both success paths hand back a NEW
+                                        // cid that supersedes the one this
+                                        // sheet was opened for, so the sheet
+                                        // would otherwise keep showing the
+                                        // anchors it captured on open and a
+                                        // successful collect would look
+                                        // identical to a hang.
+                                        LedgerUpgrade.Outcome.AlreadyCurrent ->
+                                            context.getString(R.string.anchors_new_networks_current)
+                                        // No new credential: the card keeps
+                                        // its identity and gains anchors.
+                                        is LedgerUpgrade.Outcome.Anchoring -> context.getString(
+                                            R.string.anchors_anchoring,
+                                            outcome.chains.joinToString(", ") { chainDisplayName(it) },
+                                        )
+                                        is LedgerUpgrade.Outcome.Declined -> outcome.why
+                                        // Never report a failure as "nothing to
+                                        // do": only one of them is worth a retry.
+                                        is LedgerUpgrade.Outcome.Failed -> context.getString(
+                                            R.string.anchors_new_networks_failed,
+                                            outcome.reason,
+                                        )
+                                    }
+                                    if (replaced) {
+                                        // The pickup poller runs on a
+                                        // 10-second cadence; give it a few
+                                        // turns before giving up and leaving
+                                        // the message on screen.
+                                        repeat(12) {
+                                            kotlinx.coroutines.delay(5_000)
+                                            if (!LedgerUpgrade.holdsCredential(context, credentialId)) {
+                                                onReplaced()
+                                                return@launch
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                        ) { Text(stringResource(R.string.anchors_new_networks_action)) }
+                        if (busy) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(18.dp),
+                                strokeWidth = 2.dp,
+                            )
+                        }
+                    }
+                    result?.let {
+                        Text(
+                            it,
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Spacer(Modifier.height(28.dp))
+                }
+            }
         }
     }
 }

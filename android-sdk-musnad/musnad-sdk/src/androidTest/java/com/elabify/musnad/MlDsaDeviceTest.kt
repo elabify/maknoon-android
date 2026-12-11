@@ -62,7 +62,7 @@ class MlDsaDeviceTest {
         val did1 = HolderDid.fromMasterPublicKey(pk)
         val did2 = HolderDid.fromMasterPublicKey(pk)
         assertEquals(did1, did2)
-        assertTrue(did1.startsWith("did:elabify:sepolia:holder:0x"))
+        assertTrue(did1.startsWith("did:elabify:key:holder:0x"))
         assertEquals(40, did1.removePrefix(HolderDid.PREFIX).length)
     }
 }

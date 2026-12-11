@@ -19,6 +19,7 @@ import com.elabify.musnad.data.CredentialEntity
 import com.elabify.musnad.present.AnchorEntry
 import com.elabify.musnad.present.JsonValue
 import com.elabify.musnad.present.ParsedCredential
+import com.elabify.musnad.identity.HolderDid
 
 object PassportPairing {
 
@@ -72,7 +73,7 @@ object PassportPairing {
                 compareByDescending<Pair<CredentialEntity, ParsedCredential>> { (_, p) ->
                     p.anchor?.anchors?.isNotEmpty() == true
                 }
-                    .thenByDescending { (_, p) -> p.header.iss != holderDid }
+                    .thenByDescending { (_, p) -> !HolderDid.same(p.header.iss, holderDid) }
                     .thenByDescending { (_, p) -> p.header.iat },
             )
             .firstOrNull()

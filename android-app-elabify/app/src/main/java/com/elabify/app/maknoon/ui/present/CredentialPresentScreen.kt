@@ -76,7 +76,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.elabify.app.maknoon.ui.components.QrCode
-import com.elabify.app.maknoon.ui.iddocument.isProductionChain
 import com.elabify.app.maknoon.ui.theme.Elevation
 import com.elabify.app.maknoon.ui.theme.Radii
 import com.elabify.app.maknoon.ui.theme.Spacing
@@ -88,6 +87,14 @@ import com.elabify.musnad.present.VerifierRequest
 import java.text.DateFormat
 import java.util.Date
 import java.util.TimeZone
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import com.elabify.app.maknoon.ui.iddocument.AnchorListSheet
+import com.elabify.app.maknoon.ui.iddocument.isProductionChain
+import com.elabify.app.maknoon.ui.iddocument.isProductionChain
+import com.elabify.app.maknoon.ui.iddocument.sortedAnchorsForDisplay
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -193,30 +200,11 @@ fun CredentialPresentScreen(
             }
 
             if (!passportMode) {
-                // Technical details (collapsible).
-                SoftCard {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            stringResource(R.string.present_technical_details),
-                            style = MaterialTheme.typography.titleSmall,
-                            modifier = Modifier.weight(1f),
-                        )
-                        IconButton(onClick = { technicalOpen = !technicalOpen }) {
-                            Icon(
-                                if (technicalOpen) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
-                                contentDescription = if (technicalOpen) stringResource(R.string.present_collapse) else stringResource(R.string.present_expand),
-                            )
-                        }
-                    }
-                    if (technicalOpen) {
-                        TechnicalDetails(credential, modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 16.dp))
-                    }
-                }
+                // Every credential can be anchored, not only passports. The
+                // action lived on the passport card alone, so a membership or
+                // wallet attestation had no way to reach networks added after
+                // it was issued.
+                NetworksCard(credential)
 
                 // Folder picker.
                 SoftCard {
@@ -230,6 +218,32 @@ fun CredentialPresentScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                    }
+                }
+
+                // Technical details live under Advanced: reference material
+                // for operators, not the first thing a holder should meet.
+                SoftCard {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            stringResource(R.string.present_advanced),
+                            style = MaterialTheme.typography.titleSmall,
+                            modifier = Modifier.weight(1f),
+                        )
+                        IconButton(onClick = { technicalOpen = !technicalOpen }) {
+                            Icon(
+                                if (technicalOpen) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                                contentDescription = if (technicalOpen) stringResource(R.string.present_collapse) else stringResource(R.string.present_expand),
+                            )
+                        }
+                    }
+                    if (technicalOpen) {
+                        TechnicalDetails(credential, modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 16.dp))
                     }
                 }
 
@@ -304,21 +318,13 @@ private fun BadgeMode(credential: ParsedCredential) {
             Kv(stringResource(R.string.present_type), schemaLabel(LocalContext.current, credential.header.schema))
             Kv(stringResource(R.string.present_issued), formatDateUtc(credential.header.iat))
             credential.header.exp?.let { Kv(stringResource(R.string.present_expires), formatDateUtc(it)) }
-            anchors.forEach { a ->
-                Kv(stringResource(R.string.present_anchor_chain, caip2Label(a.chain)), shortHex(a.batchTxHash))
-            }
+            // Anchors are NOT listed here. They have their own screen, with the
+            // chain marks, the explorer links and the add-to-new-networks
+            // action; repeating them as flat rows meant two places to keep in
+            // step and two answers to the same question.
         }
     }
 
-    // The PII-safe reassurance is a green success Banner (the iOS green
-    // "PII stays on this device" lock note).
-    com.elabify.app.maknoon.ui.components.Banner(
-        title = stringResource(R.string.present_pii_stays_title),
-        variant = com.elabify.app.maknoon.ui.components.BannerVariant.SUCCESS,
-        icon = Icons.Filled.Lock,
-        body = stringResource(R.string.present_pii_stays_body),
-        modifier = Modifier.fillMaxWidth(),
-    )
 }
 
 /// A card with the brand soft-shadow elevation + the 18 dp wallet-card radius,
@@ -333,6 +339,53 @@ private fun SoftCard(content: @Composable () -> Unit) {
 }
 
 // MARK: -- Technical details
+
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+private fun NetworksCard(credential: ParsedCredential) {
+    var open by remember { mutableStateOf(false) }
+    // The testnet toggle applies here as it does on the card. The hidden count
+    // travels with the list so a credential anchored only on test networks
+    // never reads as anchored on nothing.
+    val showTestnet = com.elabify.app.maknoon.ui.settings.TestnetAnchorSettings.showTestnetAnchors
+    val all = sortedAnchorsForDisplay(credential.anchor?.anchors ?: emptyList())
+    val anchors = all.filter { isProductionChain(it.chain) || showTestnet }
+    if (open) {
+        ModalBottomSheet(
+            onDismissRequest = { open = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        ) {
+            AnchorListSheet(
+                anchors,
+                hiddenCount = all.size - anchors.size,
+                credentialId = credential.header.cid,
+            )
+        }
+    }
+    SoftCard {
+        Row(
+            modifier = Modifier.fillMaxWidth().clickable { open = true }.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(R.string.anchors_sheet_title),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                anchors.size.toString(),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.width(Spacing.sm))
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
 
 @Composable
 private fun TechnicalDetails(credential: ParsedCredential, modifier: Modifier = Modifier) {
@@ -482,21 +535,42 @@ private fun FolderDialog(
  * anchor reference(s). No claims, no holder pubkey.
  */
 private fun badgePayloadJson(credential: ParsedCredential): String {
-    val all = (credential.anchor?.anchors ?: emptyList()).map { a -> badgeAnchorJson(a) }
-    val o = JSONObject()
-    o.put("v", "elabify-badge-1")
-    o.put("iss", credential.header.iss)
-    o.put("sub", credential.header.sub)
-    o.put("schema", credential.header.schema)
-    o.put("cid", credential.header.cid)
-    o.put("iat", credential.header.iat)
-    credential.header.exp?.let { o.put("exp", it) }
-    // First anchor under `anchor` (back-compat with elabify-badge-1 decoders),
-    // the full list under `anchors` (ADR-0030 multi-network), matching iOS.
-    all.firstOrNull()?.let { o.put("anchor", it) }
-    if (all.isNotEmpty()) o.put("anchors", JSONArray(all))
-    return o.toString()
+    val all = sortedAnchorsForDisplay(credential.anchor?.anchors ?: emptyList())
+        .map { a -> badgeAnchorJson(a) }
+
+    fun build(anchors: List<JSONObject>): String {
+        val o = JSONObject()
+        o.put("v", "elabify-badge-1")
+        o.put("iss", credential.header.iss)
+        o.put("sub", credential.header.sub)
+        o.put("schema", credential.header.schema)
+        o.put("cid", credential.header.cid)
+        o.put("iat", credential.header.iat)
+        credential.header.exp?.let { o.put("exp", it) }
+        // First anchor under `anchor` (back-compat with elabify-badge-1
+        // decoders), the full list under `anchors` (ADR-0030 multi-network),
+        // matching iOS.
+        anchors.firstOrNull()?.let { o.put("anchor", it) }
+        if (anchors.isNotEmpty()) o.put("anchors", JSONArray(anchors))
+        return o.toString()
+    }
+
+    // A QR holds at most 2331 bytes at correction level M, and each anchor
+    // costs roughly 250. Past about eight anchors the payload no longer fits
+    // and the encoder fails, which the UI could only report as a render error.
+    // Anchoring on more networks is exactly what this release encourages, so
+    // the badge has to survive it. A verifier needs only ONE anchor it can
+    // reach, so dropping the tail costs nothing: the full set stays in the
+    // credential and on the Anchored-networks screen. Mirrors iOS BadgeQR.
+    var kept = all
+    while (kept.size > 1 && build(kept).toByteArray(Charsets.UTF_8).size > QR_BYTE_BUDGET) {
+        kept = kept.dropLast(1)
+    }
+    return build(kept)
 }
+
+/** Byte-mode capacity of a version-40 QR at correction level M. */
+private const val QR_BYTE_BUDGET = 2331
 
 private fun badgeAnchorJson(a: AnchorEntry): JSONObject =
     JSONObject()

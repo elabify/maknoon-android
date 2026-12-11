@@ -169,6 +169,10 @@ import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import androidx.compose.runtime.collectAsState
 import kotlinx.coroutines.withContext
+import com.elabify.app.maknoon.ui.components.truncatedDid
+import com.elabify.app.maknoon.ui.components.CopyableIdRow
+import com.elabify.musnad.identity.HolderDid
+import androidx.compose.material.icons.filled.QrCode2
 
 // The passport schema; a self-issued passport credential (issuer == holder) is
 // represented by its saved ID-document card, so we hide its duplicate VC card
@@ -266,6 +270,9 @@ fun IdentityScreen(
     var busy by remember { mutableStateOf(cachedSandwich == null) }
     var error by remember { mutableStateOf<String?>(null) }
     var route by remember { mutableStateOf<IdentityRoute>(IdentityRoute.Hub) }
+    // A credential picked up that names a DIFFERENT subject. Held here, not
+    // saved, until the holder decides (iOS ReceiveView parity).
+    var foreignCred by remember { mutableStateOf<Pair<CredentialEntity, String>?>(null) }
     // Re-tap-to-home: re-tapping the Identity tab while already on it pops any
     // pushed sub-route back to the hub (mirrors iOS clearing the nav path).
     LaunchedEffect(resetKey) {
@@ -327,6 +334,18 @@ fun IdentityScreen(
         }
     }
 
+    // Re-poll for later-landing anchors (ADR-0030), mirroring the iOS
+    // Identity-view .task. The issuer marks a credential deliverable on the
+    // FIRST network to anchor and the set grows afterwards, so without this a
+    // card keeps whatever pickup happened to catch. Only bump reloadKey when
+    // something actually changed, so a quiet refresh does not churn the hub.
+    LaunchedEffect(reloadKey, credentials.size) {
+        if (credentials.isEmpty()) return@LaunchedEffect
+        val refresher = AnchorRefresher(context, knownIssuers)
+        val updated = runCatching { refresher.refresh() }.getOrDefault(0)
+        if (updated > 0) reloadKey++
+    }
+
     // Self-signed passport present sheet. Layered above the Document detail
     // (and the hub) with its own BackHandler so the present QR can be dismissed
     // back to the document. The minted credential is a normal ParsedCredential,
@@ -372,6 +391,7 @@ fun IdentityScreen(
         is IdentityRoute.Receive -> {
             BackHandler { route = IdentityRoute.Hub }
             ReceiveCredentialScreen(
+                holderDid = holderDid,
                 receive = { pickupUrl, onStatus ->
                     // Derive the issuer origin from the pickup URL for the client.
                     val origin = runCatching {
@@ -398,19 +418,42 @@ fun IdentityScreen(
                                     nickname = null,
                                     createdAt = System.currentTimeMillis(),
                                 )
-                                // De-dup (ADR-0037): a credential is identified by its
-                                // content id (cid). If it is already saved, show a
-                                // friendly message instead of silently re-importing.
-                                val alreadySaved = withContext(Dispatchers.IO) {
-                                    MaknoonStore.open(context).credentials().all().any { it.cid == entity.cid }
-                                }
-                                if (alreadySaved) {
-                                    onStatus(context.getString(R.string.credential_already_in_wallet))
+                                // A credential issued to someone else is not an
+                                // error, but storing it silently is: it cannot be
+                                // renewed, re-anchored, or presented as yours, and
+                                // the wallet gave no hint of that until an unrelated
+                                // action failed much later with a misleading message.
+                                val mine = holderDid
+                                if (mine != null && !HolderDid.same(parsed.header.sub, mine)) {
+                                    // Matching iOS: the holder is TOLD and then
+                                    // chooses. Refusing outright would be the
+                                    // app deciding for them; the credential is
+                                    // still theirs to keep for reference even
+                                    // though it can never be used.
+                                    foreignCred = entity to parsed.header.sub
+                                    onStatus(
+                                        context.getString(
+                                            R.string.credential_not_for_this_wallet,
+                                            parsed.header.sub,
+                                            mine,
+                                        )
+                                    )
                                 } else {
-                                    withContext(Dispatchers.IO) {
-                                        MaknoonStore.open(context).credentials().upsertSuperseding(entity)
+                                    // De-dup (ADR-0037): a credential is identified by
+                                    // its content id (cid). If it is already saved, show
+                                    // a friendly message instead of re-importing.
+                                    val alreadySaved = withContext(Dispatchers.IO) {
+                                        MaknoonStore.open(context).credentials().all()
+                                            .any { it.cid == entity.cid }
                                     }
-                                    onStatus(context.getString(R.string.credential_received))
+                                    if (alreadySaved) {
+                                        onStatus(context.getString(R.string.credential_already_in_wallet))
+                                    } else {
+                                        withContext(Dispatchers.IO) {
+                                            MaknoonStore.open(context).credentials().upsertSuperseding(entity)
+                                        }
+                                        onStatus(context.getString(R.string.credential_received))
+                                    }
                                 }
                                 imported = true
                             }
@@ -873,6 +916,7 @@ fun IdentityScreen(
                     document = doc,
                     photo = photo,
                     anchors = matched?.anchors ?: emptyList(),
+                    credentialId = matched?.entity?.cid,
                     passiveAuth = doc.passiveAuthResult,
                     passiveAuthRunning = passiveAuthRunning,
                     canShowQr = remember(doc.id) { LocalCredentialFactory.isPresentable(doc) || matched != null },
@@ -1073,10 +1117,44 @@ fun IdentityScreen(
                     folderStore.assign(CredentialFolderStore.docCardKey(doc.id.toString()), fid)
                     folderVersion++
                 },
+                matchedCredential = matched,
             )
             return
         }
         is IdentityRoute.Hub -> Unit
+    }
+
+    foreignCred?.let { (entity, subject) ->
+        AlertDialog(
+            onDismissRequest = { foreignCred = null },
+            title = { Text(stringResource(R.string.credential_not_for_this_wallet_title)) },
+            text = {
+                Text(
+                    stringResource(
+                        R.string.credential_not_for_this_wallet_body,
+                        subject,
+                        holderDid ?: "",
+                    )
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val e = entity
+                    foreignCred = null
+                    scope.launch {
+                        withContext(Dispatchers.IO) {
+                            MaknoonStore.open(context).credentials().upsertSuperseding(e)
+                        }
+                        reloadKey++
+                    }
+                }) { Text(stringResource(R.string.keep_it_anyway)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { foreignCred = null }) {
+                    Text(stringResource(R.string.discard))
+                }
+            },
+        )
     }
 
     when {
@@ -1086,6 +1164,7 @@ fun IdentityScreen(
 
         else -> IdentityHub(
             error = error,
+            holderDid = holderDid,
             cards = remember(context, credentials, documents, holderDid) {
                 buildHubCards(context, credentials, documents, holderDid)
             },
@@ -1156,6 +1235,7 @@ private fun yymmddToIso(yymmdd: String): String {
 @Composable
 private fun IdentityHub(
     error: String?,
+    holderDid: String?,
     cards: List<HubCard>,
     pendingPickups: List<PendingPickup>,
     pendingErrors: Map<String, String>,
@@ -1176,6 +1256,11 @@ private fun IdentityHub(
     onFoldersChanged: () -> Unit,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
+    var showWalletIdQr by remember { mutableStateOf(false) }
+
+    if (showWalletIdQr && holderDid != null) {
+        WalletIdQrSheet(did = holderDid, onDismiss = { showWalletIdQr = false })
+    }
 
     Scaffold(
         topBar = {
@@ -1237,6 +1322,39 @@ private fun IdentityHub(
         ) {
             error?.let {
                 Banner(title = stringResource(R.string.identity_error), variant = BannerVariant.ERROR, body = it)
+            }
+
+            // The wallet id is what an issuer must issue TO, so it belongs on
+            // the surface the holder is already looking at, not three levels
+            // down in Settings.
+            if (holderDid != null) {
+                Surface(
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm),
+                    ) {
+                        CopyableIdRow(
+                            title = stringResource(R.string.wallet_id),
+                            value = holderDid,
+                            display = truncatedDid(holderDid),
+                            modifier = Modifier.weight(1f),
+                        )
+                        // Showing the code is a separate, deliberate act: the
+                        // wallet id is a stable correlatable handle, so it is
+                        // never on an always-on surface at full size.
+                        IconButton(onClick = { showWalletIdQr = true }) {
+                            Icon(
+                                Icons.Filled.QrCode2,
+                                contentDescription = stringResource(R.string.show_wallet_id_code),
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                    }
+                }
             }
 
             // Pending issuance pickups: credentials minted on the issuer side,
@@ -1594,7 +1712,7 @@ private fun buildHubCards(
     // credential's anchors still drive the document card's pinned-network strip.
     val docKeys = PassportPairing.documentKeys(documents)
     val credentialCards = credentials
-        .filterNot { it.schema == PASSPORT_SCHEMA && it.issuerDid == holderDid }
+        .filterNot { it.schema == PASSPORT_SCHEMA && HolderDid.same(it.issuerDid, holderDid) }
         .filterNot { entity ->
             entity.schema == PASSPORT_SCHEMA &&
                 runCatching { ParsedCredential.parse(entity.credentialJson) }.getOrNull()

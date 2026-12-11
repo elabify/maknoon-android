@@ -50,6 +50,10 @@ import com.elabify.app.maknoon.R
 import com.elabify.app.maknoon.ui.miniapp.MiniAppQrScanner
 import com.elabify.app.maknoon.ui.miniapp.QrPhotoPickerButton
 import com.elabify.app.maknoon.ui.theme.Spacing
+import com.elabify.app.maknoon.ui.settings.KnownIssuersStore
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material.icons.filled.QrCode2
 
 private sealed interface ReceivePhase {
     data object Scan : ReceivePhase
@@ -71,7 +75,12 @@ fun ReceiveCredentialScreen(
     receive: suspend (pickupUrl: String, onStatus: (String) -> Unit) -> Unit,
     onReceived: () -> Unit,
     onClose: () -> Unit,
+    holderDid: String? = null,
 ) {
+    // Issuance usually needs the holder's wallet id BEFORE a pickup QR exists,
+    // and that exchange happens at the same desk, so both directions of the
+    // scan live on one screen.
+    var showWalletIdQr by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val receiveFailedMsg = stringResource(R.string.identity_could_not_receive_credential)
     var phase by remember { mutableStateOf<ReceivePhase>(ReceivePhase.Scan) }
@@ -79,11 +88,93 @@ fun ReceiveCredentialScreen(
     var pickupUrl by remember { mutableStateOf<String?>(null) }
     var photoNoQr by remember { mutableStateOf(false) }
 
+    // Trust gate, matching iOS ReceiveView. A pickup URL whose host is not in
+    // the known-issuers allow-list must not be contacted at all until the
+    // holder says so: anything served from that URL is delivered into their
+    // identity. Android reached the network first and asked nothing.
+    val knownIssuers = remember { KnownIssuersStore(context) }
+    var pendingUntrustedUrl by remember { mutableStateOf<String?>(null) }
+    // Host fetched under one-time trust, kept so a successful pickup can offer
+    // to remember it. Without that offer the credential is orphaned: every
+    // later operation on it asks the known issuers, this host is not among
+    // them, and the wallet answers "no issuer recognises this credential".
+    var oneTimeTrustHost by remember { mutableStateOf<String?>(null) }
+    var showRememberIssuer by remember { mutableStateOf(false) }
+
+    fun hostOf(url: String): String? = runCatching {
+        java.net.URI(url).host
+    }.getOrNull()?.takeIf { it.isNotEmpty() }
+
+    fun isTrusted(url: String): Boolean {
+        val h = hostOf(url)?.lowercase() ?: return false
+        return knownIssuers.hosts.any { it.substringBefore(':').lowercase() == h }
+    }
+
+    fun beginFetch(url: String) {
+        pickupUrl = url
+        phase = ReceivePhase.Working(context.getString(R.string.identity_contacting_issuer))
+    }
+
     fun start(url: String) {
         val trimmed = url.trim()
         if (trimmed.isEmpty()) return
-        pickupUrl = trimmed
-        phase = ReceivePhase.Working("Contacting the issuer…")
+        if (isTrusted(trimmed)) {
+            beginFetch(trimmed)
+        } else {
+            pendingUntrustedUrl = trimmed
+        }
+    }
+
+    pendingUntrustedUrl?.let { url ->
+        val host = hostOf(url) ?: stringResource(R.string.anchors_this_issuer)
+        AlertDialog(
+            onDismissRequest = { pendingUntrustedUrl = null },
+            title = { Text(stringResource(R.string.receive_trust_issuer_title, host)) },
+            text = { Text(stringResource(R.string.receive_trust_issuer_body, host)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    knownIssuers.add(url)
+                    pendingUntrustedUrl = null
+                    beginFetch(url)
+                }) { Text(stringResource(R.string.receive_always_trust)) }
+            },
+            dismissButton = {
+                Row {
+                    TextButton(onClick = { pendingUntrustedUrl = null }) {
+                        Text(stringResource(R.string.common_cancel))
+                    }
+                    TextButton(onClick = {
+                        oneTimeTrustHost = hostOf(url)
+                        pendingUntrustedUrl = null
+                        beginFetch(url)
+                    }) { Text(stringResource(R.string.receive_trust_once)) }
+                }
+            },
+        )
+    }
+
+    if (showRememberIssuer) {
+        val host = oneTimeTrustHost ?: stringResource(R.string.anchors_this_issuer)
+        AlertDialog(
+            onDismissRequest = { showRememberIssuer = false; oneTimeTrustHost = null; onReceived() },
+            title = { Text(stringResource(R.string.receive_remember_issuer_title, host)) },
+            text = { Text(stringResource(R.string.receive_remember_issuer_body)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    oneTimeTrustHost?.let { knownIssuers.add(it) }
+                    showRememberIssuer = false
+                    oneTimeTrustHost = null
+                    onReceived()
+                }) { Text(stringResource(R.string.receive_remember_issuer)) }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    showRememberIssuer = false
+                    oneTimeTrustHost = null
+                    onReceived()
+                }) { Text(stringResource(R.string.receive_not_now)) }
+            },
+        )
     }
 
     if (pickupUrl != null && phase is ReceivePhase.Working) {
@@ -98,7 +189,20 @@ fun ReceiveCredentialScreen(
     }
 
     if (phase is ReceivePhase.Done) {
-        LaunchedEffect(Unit) { onReceived() }
+        LaunchedEffect(Unit) {
+            // Offer AFTER the pickup succeeded: a host that has served a valid
+            // credential has shown more than one that merely claims it will.
+            val host = oneTimeTrustHost
+            if (host != null && !isTrusted("https://$host")) {
+                showRememberIssuer = true
+            } else {
+                onReceived()
+            }
+        }
+    }
+
+    if (showWalletIdQr && holderDid != null) {
+        WalletIdQrSheet(did = holderDid, onDismiss = { showWalletIdQr = false })
     }
 
     Scaffold(
@@ -108,6 +212,16 @@ fun ReceiveCredentialScreen(
                 navigationIcon = {
                     IconButton(onClick = onClose) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_cancel))
+                    }
+                },
+                actions = {
+                    if (holderDid != null) {
+                        IconButton(onClick = { showWalletIdQr = true }) {
+                            Icon(
+                                Icons.Filled.QrCode2,
+                                contentDescription = stringResource(R.string.my_wallet_id),
+                            )
+                        }
                     }
                 },
             )

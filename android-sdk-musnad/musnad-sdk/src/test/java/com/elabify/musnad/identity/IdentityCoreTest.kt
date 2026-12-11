@@ -19,7 +19,7 @@ class IdentityCoreTest {
     @Test
     fun holderDidFormatAndDerivation() {
         val did = HolderDid.fromMasterPublicKey(fakePk)
-        assertTrue(did.startsWith("did:elabify:sepolia:holder:0x"), "prefix")
+        assertTrue(did.startsWith("did:elabify:key:holder:0x"), "prefix")
         val suffix = did.removePrefix(HolderDid.PREFIX)
         assertEquals(40, suffix.length, "20-byte fingerprint = 40 hex chars")
         assertTrue(suffix.all { it in "0123456789abcdef" }, "lowercase hex")
